@@ -26,7 +26,7 @@ describe('quote', () => {
 describe('text decoding', () => {
   test('utf-8 with BOM, utf-16 LE/BE with BOM', () => {
     assert.equal(check.decodeText(Buffer.from([0xef, 0xbb, 0xbf, 0x61])), 'a');
-    assert.equal(check.decodeText(Buffer.from('﻿josé', 'utf16le')), 'josé');
+    assert.equal(check.decodeText(Buffer.from('\uFEFFjosé', 'utf16le')), 'josé');
     assert.equal(check.decodeText(Buffer.from([0xfe, 0xff, 0x00, 0x61])), 'a');
   });
   test('cp1252 is rejected', () => {
@@ -390,7 +390,7 @@ describe('CLI', () => {
   };
 
   test('utf-16 username file is read', (t) => { // PowerShell 5.1 '>' writes UTF-16
-    const [r, log] = runWithFile(tmpDir(t), Buffer.from('﻿josé\r\n@alice\r\n', 'utf16le'));
+    const [r, log] = runWithFile(tmpDir(t), Buffer.from('\uFEFFjosé\r\n@alice\r\n', 'utf16le'));
     assert.equal(r.status, 0, r.stderr);
     assert.match(read(log), /2 usernames x 0 sites/);
   });

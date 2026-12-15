@@ -19,7 +19,7 @@ function setup(t) {
   const tpl = path.join(dir, 'tpl.html');
   fs.writeFileSync(tpl, TPL);
   const write = (name, data) => fs.writeFileSync(path.join(out, name), data);
-  const report = (data, enc = 'utf8') => write('report.json', enc === 'utf16' ? Buffer.from(`﻿${JSON.stringify(data)}`, 'utf16le') : Buffer.from(JSON.stringify(data), enc));
+  const report = (data, enc = 'utf8') => write('report.json', enc === 'utf16' ? Buffer.from(`\uFEFF${JSON.stringify(data)}`, 'utf16le') : Buffer.from(JSON.stringify(data), enc));
   const run = (args = [], template = true) => runSync('render_report', [out, ...(template ? ['--template', tpl] : []), ...args]);
   const html = () => read(path.join(out, 'report.html'));
   return { out, write, report, run, html };
@@ -91,7 +91,7 @@ describe('render CLI', () => {
 
   test('partial and utf-16 log', (t) => {
     const s = setup(t);
-    s.write('check.log', Buffer.from('﻿Findings (after calibration): PARTIAL: 10/20 checked\ntook 0m05s\n', 'utf16le'));
+    s.write('check.log', Buffer.from('\uFEFFFindings (after calibration): PARTIAL: 10/20 checked\ntook 0m05s\n', 'utf16le'));
     s.report({});
     assert.equal(s.run().status, 0);
     assert.equal(extract(s.html()).method.bulk_check, 'done in 0m05s (partial: stopped early)');

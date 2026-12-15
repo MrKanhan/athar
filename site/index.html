@@ -282,7 +282,7 @@ footer a{color:var(--text);font-weight:600}
     <div class="term" aria-label="Example run" role="img">
       <div class="term-bar"><i></i><i></i><i></i><span>osint/bill-gates/check.log</span></div>
 <pre><span class="c">$</span> node check.mjs -f usernames.txt --log check.log
-check.mjs 1.2.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</span>
+check.mjs 1.3.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</span>
 <span class="p">progress</span> 4120/8712 (47%)  13 req/s  ETA 5m53s  potential findings 14
 <span class="y">[?]</span> thisisbillgates  Instagram     <span class="u">instagram.com/thisisbillgates</span>
 <span class="y">[?]</span> billgates        YouTube       <span class="u">youtube.com/@billgates</span>
@@ -424,6 +424,7 @@ node athar/skills/athar/scripts/check.mjs alice --out results.csv</pre><button c
       <details><summary data-i18n="q5">Where do my results go?</summary><p data-i18n="a5">Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.</p></details>
       <details><summary data-i18n="q6">Why Arabic and Kurdish?</summary><p data-i18n="a6">Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.</p></details>
       <details><summary data-i18n="q7">Why does the live search here check fewer sites?</summary><p data-i18n="a7">A web page may only ask the sites that allow it, so the search on this page checks about 30 sites and searches 6 by name, straight from your browser. The full check of about 1,100 sites runs on your computer: run serve.mjs and the same search opens with every site, calibrated.</p></details>
+      <details><summary data-i18n="q8">Does it find Instagram, Facebook, X and TikTok accounts by itself?</summary><p data-i18n="a8">For well-known people, yes: their official accounts are published on Wikidata, and the live search adds them as soon as it knows who the person is. Links to those networks on a matching profile are added too. For anyone else, these networks show profiles only to signed-in visitors, and Athar does not sign in or get around their protections, so it gives you one-click links to check by hand.</p></details>
     </div>
   </div>
 </section>
@@ -500,6 +501,7 @@ const I18N = {
     q4: 'How long does a run take?', a4: 'About a minute and a half per username variant with the default lists on a home connection, so 20 to 25 minutes for 12 variants. For a quick first pass, ask for the Sherlock list only.',
     q5: 'Where do my results go?', a5: 'Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.',
     q7: 'Why does the live search here check fewer sites?', a7: 'A web page may only ask the sites that allow it, so the search on this page checks about 30 sites and searches 6 by name, straight from your browser. The full check of about 1,100 sites runs on your computer: run serve.mjs and the same search opens with every site, calibrated.',
+    q8: 'Does it find Instagram, Facebook, X and TikTok accounts by itself?', a8: 'For well-known people, yes: their official accounts are published on Wikidata, and the live search adds them as soon as it knows who the person is. Links to those networks on a matching profile are added too. For anyone else, these networks show profiles only to signed-in visitors, and Athar does not sign in or get around their protections, so it gives you one-click links to check by hand.',
     q6: 'Why Arabic and Kurdish?', a6: "Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.",
     rs_title: 'Use it responsibly', rs_d: 'Athar is for checking your own footprint, due diligence and legitimate research. Report only what pages actually show, with a source for every fact. Never invent contact details, and never merge two people without evidence.',
     ft_license: 'MIT license', ft_credits: 'Built on', ft_and: 'and',
@@ -554,6 +556,7 @@ const I18N = {
     q4: 'كم يستغرق الفحص؟', a4: 'نحو دقيقة ونصف لكل صيغة اسم مستخدم مع القوائم الافتراضية على اتصال منزلي، أي 20 إلى 25 دقيقة لـ 12 صيغة. لجولة أولى سريعة، اطلب قائمة Sherlock وحدها.',
     q5: 'أين تُحفظ نتائجي؟', a5: 'يبقى كل شيء على جهازك، في مجلد osint داخل مشروعك. التقرير ملف واحد لا يحمّل شيئًا من الإنترنت.',
     q7: 'لماذا يفحص البحث المباشر هنا مواقع أقل؟', a7: 'لا يمكن لصفحة ويب أن تسأل إلا المواقع التي تسمح بذلك، لذا يفحص البحث في هذه الصفحة نحو 30 موقعًا ويبحث بالاسم في 6 مواقع، مباشرةً من متصفحك. أما الفحص الكامل لنحو 1,100 موقع فيعمل على جهازك: شغّل serve.mjs فيُفتح البحث نفسه بكل المواقع، مع المعايرة.',
+    q8: 'هل يجد حسابات إنستغرام وفيسبوك وإكس وتيك توك وحده؟', a8: 'للمشاهير نعم: حساباتهم الرسمية منشورة على ويكي بيانات، ويضيفها البحث المباشر فور أن يعرف الشخص المقصود. وتُضاف أيضًا الروابط إلى هذه الشبكات الموجودة في ملف شخصي مطابق. أما غيرهم، فهذه الشبكات لا تعرض الملفات إلا للزوار المسجلين، وأثر لا يسجّل الدخول ولا يتحايل على حمايتها، لذا يعطيك روابط بنقرة واحدة لتتحقق بنفسك.',
     q6: 'لماذا العربية والكردية؟', a6: 'للأسماء المكتوبة بالحرف العربي كتابات لاتينية كثيرة. تغطي قواعد الصيغ في أثر الكتابة اللاتينية للعربية والكردية، ويُقرأ التقرير بسلاسة باللغتين.',
     rs_title: 'استخدمه بمسؤولية', rs_d: 'أثر مخصص لفحص بصمتك الرقمية والتحقق الواجب والبحث المشروع. اذكر فقط ما تعرضه الصفحات فعلًا، مع مصدر لكل معلومة. لا تختلق بيانات اتصال أبدًا، ولا تدمج شخصين دون دليل.',
     ft_license: 'رخصة MIT', ft_credits: 'مبني على', ft_and: 'و',
@@ -608,6 +611,7 @@ const I18N = {
     q4: 'پشکنینێک چەند دەخایەنێت؟', a4: 'نزیکەی خولەکێک و نیو بۆ هەر شێوەیەکی ناوی بەکارهێنەر لەگەڵ لیستە بنەڕەتییەکان لەسەر هێڵێکی ماڵەوە، واتە 20 بۆ 25 خولەک بۆ 12 شێوە. بۆ گەڕێکی یەکەمی خێرا، تەنها لیستی Sherlock داوا بکە.',
     q5: 'ئەنجامەکانم بۆ کوێ دەچن؟', a5: 'هەموو شتێک لەسەر کۆمپیوتەرەکەی خۆت دەمێنێتەوە، لە بوخچەیەکی osint لە پڕۆژەکەتدا. ڕاپۆرتەکە یەک فایلە و هیچ شتێک لە ئینتەرنێتەوە بار ناکات.',
     q7: 'بۆچی گەڕانی ڕاستەوخۆی ئێرە ماڵپەڕی کەمتر دەپشکنێت؟', a7: 'پەڕەیەکی وێب تەنها دەتوانێت لەو ماڵپەڕانە بپرسێت کە ڕێگە دەدەن، بۆیە گەڕانی ئەم پەڕەیە نزیکەی 30 ماڵپەڕ دەپشکنێت و لە 6 ماڵپەڕدا بە ناو دەگەڕێت، ڕاستەوخۆ لە وێبگەڕەکەتەوە. پشکنینی تەواوی نزیکەی 1,100 ماڵپەڕ لەسەر کۆمپیوتەرەکەت کار دەکات: serve.mjs کار پێبکە و هەمان گەڕان بە هەموو ماڵپەڕەکان و لەگەڵ ڕێکخستن دەکرێتەوە.',
+    q8: 'ئایا خۆی هەژماری ئینستاگرام، فەیسبووک، ئێکس و تیکتۆک دەدۆزێتەوە؟', a8: 'بۆ کەسە ناسراوەکان بەڵێ: هەژمارە فەرمییەکانیان لە ویکیدراوە بڵاوکراونەتەوە، و گەڕانی ڕاستەوخۆ هەر کە زانی کەسەکە کێیە زیادیان دەکات. بەستەرەکانی ئەم تۆڕانە لە پرۆفایلێکی گونجاودا زیاد دەکرێن. بۆ کەسانی تر، ئەم تۆڕانە پرۆفایل تەنها بە سەردانکەرانی چوونەژوورەوە پیشان دەدەن، و ئاسەوار چوونەژوورەوە ناکات و بە دەوری پاراستنەکانیاندا ناسوڕێتەوە، بۆیە بەستەری یەک کرتەت دەداتێ بۆ ئەوەی خۆت بپشکنیت.',
     q6: 'بۆچی عەرەبی و کوردی؟', a6: 'ناوە نووسراوەکان بە پیتی عەرەبی چەندین نووسینی لاتینییان هەیە. یاساکانی شێوەی ناو لە ئاسەواردا نووسینی لاتینی عەرەبی و کوردی دەگرنەوە، و ڕاپۆرتەکە بە هەردوو زمان بە ئاسانی دەخوێنرێتەوە.',
     rs_title: 'بە بەرپرسیارییەوە بەکاری بهێنە', rs_d: 'ئاسەوار بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوایە. تەنها ئەوە بنووسە کە پەڕەکان بەڕاستی پیشانی دەدەن، لەگەڵ سەرچاوە بۆ هەموو زانیارییەک. هەرگیز زانیاری پەیوەندی دامەتاشە، و هەرگیز دوو کەس بەبێ بەڵگە تێکەڵ مەکە.',
     ft_license: 'مۆڵەتی MIT', ft_credits: 'دروستکراوە لەسەر', ft_and: 'و',

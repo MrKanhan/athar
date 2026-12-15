@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.3.0 (2026-12-15)
+
+The live search now works out who the person is and finds their social media accounts by itself.
+
+### Who it is
+
+- Before checking usernames, the live search looks the name up on **Wikidata** and reads each person's **Wikipedia** summary. Your description picks the right one among namesakes. "Bill Gates, Microsoft co-founder" is the 1955 businessman, not his father or the footballer. People whose name is exactly the one typed come first.
+- A **Who it is** section shows the people found, each with a photo, years, description, the matching words and the accounts listed for them, plus links to Wikipedia and Wikidata. When the description fits more than one person, or there is no description, the best-known person is picked and the page says to make sure. If nobody stands out, nobody is picked.
+- Arabic and Kurdish names are looked up in their own language and in Latin letters, so "محمد صلاح" finds the footballer.
+- Only people are kept: no namesake companies, films or places.
+
+### Social media accounts, found automatically
+
+- The picked person's **official accounts** from Wikidata are added at once and rated **high**, with the source: X, Instagram, Facebook, TikTok, YouTube, LinkedIn, Reddit, Threads, Bluesky, Mastodon, Telegram, Twitch, GitHub, Snapchat, Pinterest, VK, SoundCloud, Medium, Tumblr, Patreon, Linktree, Truth Social, Spotify, IMDb, their website and more. Only current values are used: none marked deprecated or ended.
+- Their usernames become search chips (marked "From Wikidata"), so every other site is checked for them too.
+- **Linked accounts:** links on a matching profile to X, Instagram, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, GitHub, Bluesky, Mastodon and others become results, rated by how well the profile that links to them matches.
+- **Second round** on the website: new usernames found in linked accounts are checked too.
+- **Check by hand** marks the networks where an account was already found and links to it.
+- The JSON download records who was identified, and how certain that is.
+- OnlyFans accounts listed on Wikidata appear only when **Include adult sites** is ticked.
+
 ## 1.2.0 (2026-12-15)
 
 Adult sites, all of them, and a search of every site on your computer.

@@ -85,7 +85,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
 export const FALLBACK = 'https://raw.githubusercontent.com/sherlock-project/sherlock/master/sherlock_project/resources/data.json';
 export const EXCLUSIONS = 'https://raw.githubusercontent.com/sherlock-project/sherlock/refs/heads/exclusions/false_positive_exclusions.txt';
@@ -1196,7 +1196,7 @@ if (isMain()) {
   } else relaunch();
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 0fe5a52a2c1e9fc65f0e0c1716cbd6364594f92f66fd6e65dfc1c64a939b817f "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 3de7029d0430c975688309ba4c79bc1a8ffaf7202847d8529f498fe6a6e2cfd2 "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (20–25 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
@@ -1981,7 +1981,7 @@ import { parseArgs } from 'node:util';
 
 import { SOURCES, UA, closeAgents, decodeText, request } from './check.mjs';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_TEMPLATE = path.join(HERE, '..', 'assets', 'template.html');
 const OBJECTS = ['subject', 'method'];
@@ -2230,7 +2230,7 @@ if (isMain()) {
   });
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" dd40d89360361f8933e64fc7ee8d9410ae65c93dbe4d4c33233ea99f85c95f64 "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" 5e207b74f085691e39383789847820b650f26873975d77e0e135d37421bd139a "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Render only if every check line printed nothing. The renderer needs `check.mjs` from step 3 next to it; write that file first if you skipped step 3. If the check ran through `--proxy`, pass the same `--proxy` here, because the photo download uses it.

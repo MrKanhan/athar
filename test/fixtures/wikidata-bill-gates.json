@@ -1,0 +1,929 @@
+{
+ "recorded": "2026-12-15",
+ "search": {
+  "search": [
+   {
+    "id": "Q5284",
+    "label": "Bill Gates",
+    "description": "American businessman, investor, and philanthropist (born 1955)"
+   },
+   {
+    "id": "Q123411797",
+    "label": "Bill Gates",
+    "description": "English footballer (1944–2023)"
+   },
+   {
+    "id": "Q684014",
+    "label": "Bill Gates Sr.",
+    "description": "American attorney and philanthropist (1925–2020)"
+   },
+   {
+    "id": "Q1181671",
+    "label": "Bill Gates",
+    "description": "Wikimedia disambiguation page"
+   },
+   {
+    "id": "Q100794547",
+    "label": "Bill Gates",
+    "description": "college basketball player (1959–1959) Boston University"
+   },
+   {
+    "id": "Q371973",
+    "label": "Bill Gates's house",
+    "description": "building"
+   },
+   {
+    "id": "Q1953052",
+    "label": "Bill Gates' flower fly",
+    "description": "flower fly species"
+   }
+  ]
+ },
+ "entities": {
+  "entities": {
+   "Q5284": {
+    "id": "Q5284",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates"
+     },
+     "ar": {
+      "language": "ar",
+      "value": "بل غيتس"
+     },
+     "ckb": {
+      "language": "ckb",
+      "value": "بیل گەیتس"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "American businessman, investor, and philanthropist (born 1955)"
+     },
+     "ar": {
+      "language": "ar",
+      "value": "رائد أعمال ومبرمج أمريكي ومؤسس شركة مايكروسوفت"
+     }
+    },
+    "sitelinks": {
+     "afwiki": {},
+     "alswiki": {},
+     "amwiki": {},
+     "angwiki": {},
+     "anpwiki": {},
+     "anwiki": {},
+     "arwiki": {
+      "title": "بيل غيتس"
+     },
+     "arwikiquote": {},
+     "arywiki": {},
+     "arzwiki": {},
+     "astwiki": {},
+     "aswiki": {},
+     "aswikiquote": {},
+     "awawiki": {},
+     "azbwiki": {},
+     "azwiki": {},
+     "azwikiquote": {},
+     "banwiki": {},
+     "barwiki": {},
+     "bat_smgwiki": {},
+     "bawiki": {},
+     "bclwiki": {},
+     "be_x_oldwiki": {},
+     "bewiki": {},
+     "bewikiquote": {},
+     "bgwiki": {},
+     "bgwikiquote": {},
+     "biwiki": {},
+     "bjnwiki": {},
+     "bjnwikiquote": {},
+     "bnwiki": {},
+     "bnwikiquote": {},
+     "brwiki": {},
+     "brwikiquote": {},
+     "bswiki": {},
+     "bswikiquote": {},
+     "btmwiki": {},
+     "cawiki": {},
+     "cawikiquote": {},
+     "ckbwiki": {
+      "title": "بیل گەیتس"
+     },
+     "commonswiki": {},
+     "cswiki": {},
+     "cswikiquote": {},
+     "cvwiki": {},
+     "cywiki": {},
+     "dawiki": {},
+     "dewiki": {},
+     "dewikinews": {},
+     "dewikiquote": {},
+     "diqwiki": {},
+     "dtywiki": {},
+     "dzwiki": {},
+     "eewiki": {},
+     "elwiki": {},
+     "enwiki": {
+      "title": "Bill Gates"
+     },
+     "enwikinews": {},
+     "enwikiquote": {},
+     "enwikisource": {},
+     "eowiki": {},
+     "eowikinews": {},
+     "eowikiquote": {},
+     "eswiki": {},
+     "eswikiquote": {},
+     "etwiki": {},
+     "etwikiquote": {},
+     "euwiki": {},
+     "extwiki": {},
+     "fawiki": {},
+     "fawikiquote": {},
+     "fiu_vrowiki": {},
+     "fiwiki": {},
+     "fowiki": {},
+     "frwiki": {},
+     "frwikinews": {},
+     "frwikiquote": {},
+     "frwikisource": {},
+     "furwiki": {},
+     "fywiki": {},
+     "gawiki": {},
+     "gdwiki": {},
+     "glwiki": {},
+     "glwikiquote": {},
+     "gomwiki": {},
+     "guwiki": {},
+     "guwwikiquote": {},
+     "hakwiki": {},
+     "hawiki": {},
+     "hewiki": {},
+     "hewikiquote": {},
+     "hiwiki": {},
+     "hiwikiquote": {},
+     "hrwiki": {},
+     "hrwikiquote": {},
+     "huwiki": {},
+     "huwikiquote": {},
+     "hywiki": {},
+     "hywikiquote": {},
+     "hywwiki": {},
+     "iawiki": {},
+     "ibawiki": {},
+     "idwiki": {},
+     "idwikiquote": {},
+     "iewiki": {},
+     "igwiki": {},
+     "ilowiki": {},
+     "iowiki": {},
+     "iswiki": {},
+     "itwiki": {},
+     "itwikiquote": {},
+     "jawiki": {},
+     "jawikiquote": {},
+     "jbowiki": {},
+     "jvwiki": {},
+     "kaawiki": {},
+     "kabwiki": {},
+     "kawiki": {},
+     "kawikiquote": {},
+     "kiwiki": {},
+     "kkwiki": {},
+     "kmwiki": {},
+     "knwiki": {},
+     "knwikiquote": {},
+     "kowiki": {},
+     "kowikiquote": {},
+     "kswiki": {},
+     "kuwiki": {},
+     "kwwiki": {},
+     "kywiki": {},
+     "lawiki": {},
+     "lbwiki": {},
+     "lfnwiki": {},
+     "lijwiki": {},
+     "liwiki": {},
+     "liwikiquote": {},
+     "lmowiki": {},
+     "lowiki": {},
+     "ltwiki": {},
+     "ltwikiquote": {},
+     "lvwiki": {},
+     "madwiki": {},
+     "maiwiki": {},
+     "map_bmswiki": {},
+     "mgwiki": {},
+     "mkwiki": {},
+     "mlwiki": {},
+     "mniwiki": {},
+     "mnwiki": {},
+     "mnwwiki": {},
+     "mrwiki": {},
+     "mrwikiquote": {},
+     "mswiki": {},
+     "mswikiquote": {},
+     "mtwiki": {},
+     "mwlwiki": {},
+     "mywiki": {},
+     "mznwiki": {},
+     "ndswiki": {},
+     "newiki": {},
+     "newwiki": {},
+     "nlwiki": {},
+     "nlwikiquote": {},
+     "nnwiki": {},
+     "nowiki": {},
+     "nowikiquote": {},
+     "ocwiki": {},
+     "omwiki": {},
+     "orwiki": {},
+     "oswiki": {},
+     "pamwiki": {},
+     "pawiki": {},
+     "plwiki": {},
+     "plwikiquote": {},
+     "pnbwiki": {},
+     "pswiki": {},
+     "ptwiki": {},
+     "ptwikinews": {},
+     "ptwikiquote": {},
+     "ptwikisource": {},
+     "quwiki": {},
+     "rkiwiki": {},
+     "rowiki": {},
+     "rowikiquote": {},
+     "ruwiki": {},
+     "ruwikinews": {},
+     "ruwikiquote": {},
+     "rwwiki": {},
+     "sahwiki": {},
+     "sawiki": {},
+     "scnwiki": {},
+     "scowiki": {},
+     "scwiki": {},
+     "sdwiki": {},
+     "shnwiki": {},
+     "shwiki": {},
+     "simplewiki": {},
+     "simplewikiquote": {},
+     "siwiki": {},
+     "skwiki": {},
+     "skwikiquote": {},
+     "slwiki": {},
+     "slwikiquote": {},
+     "sowiki": {},
+     "sqwiki": {},
+     "srwiki": {},
+     "srwikiquote": {},
+     "suwiki": {},
+     "svwiki": {},
+     "svwikinews": {},
+     "svwikiquote": {},
+     "swwiki": {},
+     "sylwiki": {},
+     "szlwiki": {},
+     "tawiki": {},
+     "tewiki": {},
+     "tewikiquote": {},
+     "tgwiki": {},
+     "thwiki": {},
+     "thwikiquote": {},
+     "tkwiki": {},
+     "tlwiki": {},
+     "tokwiki": {},
+     "trwiki": {},
+     "trwikiquote": {},
+     "tswiki": {},
+     "ttwiki": {},
+     "tumwiki": {},
+     "ugwiki": {},
+     "ukwiki": {},
+     "ukwikiquote": {},
+     "urwiki": {},
+     "urwikiquote": {},
+     "uzwiki": {},
+     "vecwiki": {},
+     "viwiki": {},
+     "viwikiquote": {},
+     "vowiki": {},
+     "warwiki": {},
+     "wuuwiki": {},
+     "xmfwiki": {},
+     "yiwiki": {},
+     "yowiki": {},
+     "zghwiki": {},
+     "zh_min_nanwiki": {},
+     "zh_min_nanwikiquote": {},
+     "zh_yuewiki": {},
+     "zhwiki": {},
+     "zhwikiquote": {}
+    },
+    "claims": {
+     "P345": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "nm0309540"
+        }
+       }
+      }
+     ],
+     "P18": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "Bill Gates at the European Commission - 2025 - P067383-987995 (cropped).jpg"
+        }
+       }
+      }
+     ],
+     "P569": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "time": "+1955-10-28T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 11,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+         }
+        }
+       }
+      }
+     ],
+     "P856": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "http://www.thegatesnotes.com/"
+        }
+       }
+      }
+     ],
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 5,
+          "id": "Q5"
+         }
+        }
+       }
+      }
+     ],
+     "P2002": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "BillGates"
+        }
+       }
+      }
+     ],
+     "P2013": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "BillGates"
+        }
+       }
+      }
+     ],
+     "P2397": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "UCnEiGCE13SUI7ZvojTAVBKw"
+        }
+       }
+      }
+     ],
+     "P2003": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "thisisbillgates"
+        }
+       }
+      }
+     ],
+     "P4265": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "thisisbillgates"
+        }
+       }
+      }
+     ],
+     "P3579": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "gates"
+        }
+       }
+      }
+     ],
+     "P6634": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "williamhgates"
+        }
+       }
+      }
+     ],
+     "P11245": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "billgates"
+        }
+       }
+      }
+     ],
+     "P7085": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "thisisbillgates"
+        }
+       }
+      }
+     ],
+     "P12361": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "billgates.bsky.social"
+        }
+       }
+      }
+     ],
+     "P11892": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "thisisbillgates"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q123411797": {
+    "id": "Q123411797",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "English footballer (1944–2023)"
+     }
+    },
+    "sitelinks": {
+     "enwiki": {
+      "title": "Bill Gates (footballer)"
+     }
+    },
+    "claims": {
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 5,
+          "id": "Q5"
+         }
+        }
+       }
+      }
+     ],
+     "P569": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "time": "+1944-05-08T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 11,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+         }
+        }
+       }
+      }
+     ],
+     "P570": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "time": "+2023-10-21T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 11,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q684014": {
+    "id": "Q684014",
+    "labels": {
+     "ar": {
+      "language": "ar",
+      "value": "ويليام هنري غيتس الأب"
+     },
+     "en": {
+      "language": "en",
+      "value": "Bill Gates Sr."
+     }
+    },
+    "descriptions": {
+     "ar": {
+      "language": "ar",
+      "value": "محامي وفاعل خير أمريكي ووالد بيل غيتس"
+     },
+     "en": {
+      "language": "en",
+      "value": "American attorney and philanthropist (1925–2020)"
+     }
+    },
+    "sitelinks": {
+     "arwiki": {
+      "title": "ويليام هنري غيتس الأب"
+     },
+     "arzwiki": {},
+     "commonswiki": {},
+     "dewiki": {},
+     "enwiki": {
+      "title": "Bill Gates Sr."
+     },
+     "eswiki": {},
+     "fawiki": {},
+     "frwiki": {},
+     "hewiki": {},
+     "hiwiki": {},
+     "idwiki": {},
+     "jawiki": {},
+     "mswiki": {},
+     "ptwiki": {},
+     "ruwiki": {},
+     "simplewiki": {},
+     "trwiki": {},
+     "viwiki": {},
+     "zh_yuewiki": {},
+     "zhwiki": {}
+    },
+    "claims": {
+     "P18": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "William-H-Gates-Senior-New-Delhi-Hi-Res.jpg"
+        }
+       }
+      }
+     ],
+     "P569": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "time": "+1925-11-30T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 11,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+         }
+        }
+       }
+      }
+     ],
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 5,
+          "id": "Q5"
+         }
+        }
+       }
+      }
+     ],
+     "P570": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "time": "+2020-09-14T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 11,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q1181671": {
+    "id": "Q1181671",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "Wikimedia disambiguation page"
+     },
+     "ar": {
+      "language": "ar",
+      "value": "صفحة توضيح لويكيميديا"
+     },
+     "ckb": {
+      "language": "ckb",
+      "value": "پەڕەی ڕوونکردنەوەی ویکیمیدیا"
+     }
+    },
+    "sitelinks": {
+     "enwiki": {
+      "title": "Bill Gates (disambiguation)"
+     },
+     "eswiki": {},
+     "idwiki": {},
+     "itwiki": {}
+    },
+    "claims": {
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 22808320,
+          "id": "Q22808320"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q100794547": {
+    "id": "Q100794547",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "college basketball player (1959–1959) Boston University"
+     }
+    },
+    "sitelinks": {},
+    "claims": {
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 5,
+          "id": "Q5"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q371973": {
+    "id": "Q371973",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates's house"
+     },
+     "ar": {
+      "language": "ar",
+      "value": "منزل بيل غيتس"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "building"
+     }
+    },
+    "sitelinks": {
+     "arwiki": {
+      "title": "منزل بيل غيتس"
+     },
+     "bnwiki": {},
+     "commonswiki": {},
+     "enwiki": {
+      "title": "Bill Gates's house"
+     },
+     "eswiki": {},
+     "fawiki": {},
+     "fiwiki": {},
+     "frwiki": {},
+     "huwiki": {},
+     "idwiki": {},
+     "itwiki": {},
+     "plwiki": {},
+     "simplewiki": {},
+     "svwiki": {},
+     "thwiki": {}
+    },
+    "claims": {
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 1802963,
+          "id": "Q1802963"
+         }
+        }
+       }
+      },
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 110453750,
+          "id": "Q110453750"
+         }
+        }
+       }
+      }
+     ],
+     "P18": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "Residence of Bill Gates.jpg"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Q1953052": {
+    "id": "Q1953052",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Bill Gates' flower fly"
+     }
+    },
+    "descriptions": {
+     "en": {
+      "language": "en",
+      "value": "flower fly species"
+     }
+    },
+    "sitelinks": {
+     "astwiki": {},
+     "cebwiki": {},
+     "enwiki": {
+      "title": "Bill Gates' flower fly"
+     },
+     "eswiki": {},
+     "frwiki": {},
+     "idwiki": {},
+     "jawiki": {},
+     "kowiki": {},
+     "minwiki": {},
+     "mswiki": {},
+     "plwiki": {},
+     "ruwiki": {},
+     "specieswiki": {},
+     "svwiki": {},
+     "thwiki": {},
+     "warwiki": {},
+     "zhwiki": {}
+    },
+    "claims": {
+     "P31": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "numeric-id": 16521,
+          "id": "Q16521"
+         }
+        }
+       }
+      }
+     ],
+     "P18": [
+      {
+       "rank": "normal",
+       "mainsnak": {
+        "snaktype": "value",
+        "datavalue": {
+         "value": "MP - eristalis gatesi.jpg"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

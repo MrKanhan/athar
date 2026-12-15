@@ -169,6 +169,98 @@ describe('sites', () => {
   });
 });
 
+describe('Wikidata', () => {
+  // Recorded answers for "Bill Gates", trimmed to the fields the page reads.
+  const WD = JSON.parse(read(path.join(ROOT, 'test', 'fixtures', 'wikidata-bill-gates.json')));
+  const entities = WD.entities.entities;
+  const people = WD.search.search.map((r) => S.wdPerson(entities[r.id])).filter(Boolean);
+  const parts = S.nameParts('Bill Gates');
+  const claim = (value, extra = {}) => ({ rank: 'normal', mainsnak: { snaktype: 'value', datavalue: { value } }, ...extra });
+
+  test('only people: not the disambiguation page, the house or the fly', () => {
+    assert.deepEqual(plain(people.map((p) => p.id)), ['Q5284', 'Q123411797', 'Q684014', 'Q100794547']);
+    for (const id of ['Q1181671', 'Q371973', 'Q1953052']) assert.equal(S.wdPerson(entities[id]), null, id);
+  });
+
+  test('published accounts become profile links, and usernames where they are usernames', () => {
+    const gates = people[0];
+    assert.equal(gates.born, 1955);
+    assert.ok(gates.links > 100 && gates.wiki.en === 'Bill Gates' && gates.wiki.ar && gates.wiki.ckb);
+    const by = (site) => plain(gates.accounts.filter((a) => a.site === site).map((a) => [a.url, a.username, a.kind]));
+    assert.deepEqual(by('X'), [['https://x.com/BillGates', 'BillGates', 'user']]);
+    assert.deepEqual(by('Instagram'), [['https://www.instagram.com/thisisbillgates/', 'thisisbillgates', 'user']]);
+    assert.deepEqual(by('TikTok'), [['https://www.tiktok.com/@thisisbillgates', 'thisisbillgates', 'user']]);
+    assert.deepEqual(by('LinkedIn'), [['https://www.linkedin.com/in/williamhgates/', 'williamhgates', 'user']]);
+    assert.deepEqual(by('Bluesky'), [['https://bsky.app/profile/billgates.bsky.social', 'billgates', 'user']]);
+    assert.deepEqual(by('IMDb'), [['https://www.imdb.com/name/nm0309540/', null, 'id']]);
+    assert.ok(by('YouTube').some(([url, user, kind]) => url.includes('/channel/UC') && user === null && kind === 'id'));
+    assert.deepEqual(by('Website').map(([, user, kind]) => [user, kind]), [['thegatesnotes.com', 'web']]);
+  });
+
+  test('deprecated and ended accounts are left out; a preferred one wins', () => {
+    assert.deepEqual(plain(S.bestValues([claim('old', { rank: 'deprecated' }), claim('gone', { qualifiers: { P582: [{}] } }), claim('now')])), ['now']);
+    assert.deepEqual(plain(S.bestValues([claim('a'), claim('b', { rank: 'preferred' })])), ['b']);
+    assert.deepEqual(plain(S.bestValues([{ rank: 'normal', mainsnak: { snaktype: 'novalue' } }])), []);
+  });
+
+  test('values that are not usernames or safe addresses are dropped', () => {
+    const e = { id: 'Q1', claims: {
+      P31: [claim({ id: 'Q5' })], P2002: [claim('has space')], P856: [claim('javascript:alert(1)')], P4033: [claim('@ann@fosstodon.org')],
+      P8604: [claim('ann')],
+    } };
+    const p = S.wdPerson(e);
+    assert.deepEqual(plain(p.accounts.map((a) => [a.site, a.url, a.username])), [['Mastodon · fosstodon.org', 'https://fosstodon.org/@ann', 'ann']]);
+    assert.ok(S.wdPerson(e, 'en', { adult: true }).accounts.some((a) => a.site === 'OnlyFans'), 'adult accounts only when asked for');
+    assert.equal(S.mastodonUrl('ann@not a host'), null);
+  });
+
+  test('picking the person: a description decides, or fame when there is none', () => {
+    const exact = new Set(WD.search.search.filter((r) => S.sameName(r.label, 'Bill Gates')).map((r) => r.id));
+    assert.ok(exact.has('Q5284') && !exact.has('Q684014'), '"Bill Gates Sr." is another name');
+    const EXTRACTS = {
+      Q5284: 'He co-founded the software company Microsoft.',
+      // A relative's summary can share more of the words: only the people named exactly as typed can be picked.
+      Q684014: 'An attorney in Seattle and the father of Microsoft co-founder Bill Gates; co-chair of the foundation.',
+    };
+    const withExtract = people.map((p) => ({ ...p, exact: exact.has(p.id), extract: EXTRACTS[p.id] || '' }));
+    const pick = (desc, list = withExtract) => {
+      const r = S.pickPerson(list, { kw: S.keywords(desc, parts) });
+      return [r.best && r.best.id, r.strong];
+    };
+    assert.deepEqual(plain(pick('Microsoft co-founder, lives in Seattle')), ['Q5284', true]);
+    assert.deepEqual(plain(pick('a footballer from England, English league')), ['Q123411797', true]);
+    assert.deepEqual(plain(pick('')), ['Q5284', false], 'far better known than the namesakes');
+    assert.deepEqual(plain(pick('plumber in Leeds')), [null, false], 'a description that fits no one adds no one');
+    const twins = [{ id: 'Q1', description: 'singer', links: 10 }, { id: 'Q2', description: 'singer', links: 9 }];
+    assert.deepEqual(plain(pick('', twins)), [null, false], 'namesakes of similar fame: none is picked');
+    assert.deepEqual(plain(pick('singer', twins)), [null, false], 'a tie is not a match');
+    const star = [{ id: 'Q1', description: 'Egyptian footballer', links: 150 }, { id: 'Q2', description: 'Egyptian footballer and coach', links: 6 }];
+    assert.deepEqual(plain(pick('Egyptian footballer', star)), ['Q1', false], 'a tie on the description: the far better-known one, not certain');
+  });
+
+  test('published and linked accounts are scored without a profile to compare', () => {
+    const ctx = { parts, kw: [], known: new Set() };
+    assert.equal(S.assess({ bare: true, username: 'BillGates', wd: { person: 'Bill Gates', strong: true } }, ctx).conf, 'high');
+    assert.equal(S.assess({ bare: true, username: 'BillGates', wd: { person: 'Bill Gates', strong: false } }, ctx).conf, 'medium');
+    const linked = S.assess({ bare: true, username: 'bg', linked: { from: 'GitHub @bg', strong: true } }, ctx);
+    assert.deepEqual(plain([linked.conf, linked.why]), ['high', [['why_linked', 'GitHub @bg']]]);
+    assert.equal(S.assess({ bare: true, username: 'bg' }, ctx).conf, 'unverified');
+  });
+
+  test('links on profiles: accounts on known networks, not their other pages', () => {
+    const a = (u) => plain(S.accountFromUrl(u));
+    assert.deepEqual(a('https://x.com/BillGates'), { site: 'X', username: 'BillGates', url: 'https://x.com/BillGates' });
+    assert.deepEqual(a('twitter.com/gatesnotes/').username, 'gatesnotes');
+    assert.deepEqual(a('https://bsky.app/profile/billgates.bsky.social').username, 'billgates');
+    assert.equal(a('https://fosstodon.org/@ann').site, 'Mastodon · fosstodon.org');
+    assert.equal(a('https://www.linkedin.com/in/williamhgates/').site, 'LinkedIn');
+    for (const u of ['https://x.com/intent/follow', 'https://www.instagram.com/p/Cx1/', 'https://github.com/orgs/x', 'https://www.facebook.com/profile.php',
+      'javascript:alert(1)', 'https://example.com/about', 'https://www.youtube.com/watch?v=1']) {
+      assert.equal(a(u), null, u);
+    }
+  });
+});
+
 describe('website', () => {
   test('the site runs the same search script', () => {
     const file = path.join(ROOT, 'site', 'search.js');

@@ -57,6 +57,16 @@
       deeper_agent: 'Or let your AI agent do everything, with verification and a report',
       agent_name: 'Read {guide} and follow it to find the online accounts of {name}.', agent_desc: 'What I know: {desc}',
       agent_users: 'They may use: {users}.', download: 'Download',
+      identity: 'Looking the name up on Wikidata…',
+      who: 'Who this may be',
+      who_sub: 'Well-known people with this name on Wikidata, with the accounts published for them. Only public figures are there.',
+      who_best: 'Best match',
+      who_fame: 'You gave no description, so the best-known person with this name was picked. Make sure it is the one you mean.',
+      who_unsure: 'Nothing in your description points to one of them, so their accounts were not added to the search.',
+      who_tie: 'Your description fits more than one of them, so the best-known was picked. Make sure it is the one you mean.',
+      who_accounts: 'Accounts listed:', who_wiki: 'Wikipedia', who_wd: 'Wikidata',
+      why_wikidata: 'listed on Wikidata for {w}', why_linked: 'linked from {w}', chip_wd: 'From Wikidata',
+      round2: 'Also checking usernames from linked accounts: {users}', manual_found: 'found',
     },
     ar: {
       kicker: 'بحث مباشر', title: 'ابحث عن شخص مباشرةً',
@@ -104,6 +114,16 @@
       deeper_agent: 'أو دع وكيل الذكاء الاصطناعي يتولى كل شيء، مع التحقق وتقرير',
       agent_name: 'اقرأ {guide} واتبع التعليمات للعثور على حسابات {name} على الإنترنت.', agent_desc: 'ما أعرفه: {desc}',
       agent_users: 'قد يستخدم: {users}.', download: 'تنزيل',
+      identity: 'جارٍ البحث عن الاسم في ويكي بيانات…',
+      who: 'من قد يكون',
+      who_sub: 'أشخاص معروفون بهذا الاسم في ويكي بيانات، مع الحسابات المنشورة لهم. لا يوجد هناك إلا المشاهير.',
+      who_best: 'أفضل تطابق',
+      who_fame: 'لم تكتب وصفًا، لذا اختير أشهر شخص بهذا الاسم. تأكد أنه الشخص الذي تقصده.',
+      who_unsure: 'لا شيء في وصفك يشير إلى أحدهم، لذا لم تُضف حساباتهم إلى البحث.',
+      who_tie: 'وصفك ينطبق على أكثر من واحد منهم، لذا اختير الأشهر. تأكد أنه الشخص الذي تقصده.',
+      who_accounts: 'الحسابات المدرجة:', who_wiki: 'ويكيبيديا', who_wd: 'ويكي بيانات',
+      why_wikidata: 'مدرج في ويكي بيانات لـ {w}', why_linked: 'مرتبط من {w}', chip_wd: 'من ويكي بيانات',
+      round2: 'يجري أيضًا فحص أسماء مستخدمين من الحسابات المرتبطة: {users}', manual_found: 'وُجد',
     },
     ckb: {
       kicker: 'گەڕانی ڕاستەوخۆ', title: 'بە ڕاستەوخۆ بەدوای کەسێکدا بگەڕێ',
@@ -151,6 +171,16 @@
       deeper_agent: 'یان با بریکاری زیرەکی دەستکردەکەت هەموو شتێک بکات، لەگەڵ پشتڕاستکردنەوە و ڕاپۆرت',
       agent_name: '{guide} بخوێنەرەوە و جێبەجێی بکە بۆ دۆزینەوەی هەژمارە ئۆنلاینەکانی {name}.', agent_desc: 'ئەوەی دەیزانم: {desc}',
       agent_users: 'لەوانەیە ئەمانە بەکاربهێنێت: {users}.', download: 'داگرتن',
+      identity: 'گەڕان بەدوای ناوەکە لە ویکیدراوە…',
+      who: 'لەوانەیە کێ بێت',
+      who_sub: 'کەسانی ناسراو بەم ناوە لە ویکیدراوە، لەگەڵ ئەو هەژمارانەی بۆیان بڵاوکراونەتەوە. تەنها کەسایەتییە گشتییەکان لەوێن.',
+      who_best: 'باشترین گونجان',
+      who_fame: 'وەسفێکت نەنووسی، بۆیە ناسراوترین کەس بەم ناوە هەڵبژێردرا. دڵنیابە کە ئەو کەسەیە کە مەبەستتە.',
+      who_unsure: 'هیچ شتێک لە وەسفەکەتدا ئاماژە بە یەکێکیان ناکات، بۆیە هەژمارەکانیان نەخرانە ناو گەڕانەکە.',
+      who_tie: 'وەسفەکەت لە زیاتر لە یەکێکیان دەچێت، بۆیە ناسراوترینیان هەڵبژێردرا. دڵنیابە کە ئەو کەسەیە کە مەبەستتە.',
+      who_accounts: 'هەژمارە تۆمارکراوەکان:', who_wiki: 'ویکیپیدیا', who_wd: 'ویکیدراوە',
+      why_wikidata: 'لە ویکیدراوە بۆ {w} تۆمارکراوە', why_linked: 'لە {w}ەوە بەستراوە', chip_wd: 'لە ویکیدراوەوە',
+      round2: 'هەروەها ناوی بەکارهێنەری هەژمارە بەستراوەکان دەپشکنرێن: {users}', manual_found: 'دۆزرایەوە',
     },
   };
 
@@ -471,6 +501,184 @@
     ['Google', (n, kw) => `https://www.google.com/search?q=${enc(`"${n}" ${kw.slice(0, 3).join(' ')}`.trim())}`],
   ];
 
+  // ------------------------------------------------------------------------------------------ Wikidata
+  // Well-known people have their official accounts recorded on Wikidata, an open database anyone can read.
+  // [property, site, profile URL from the value, kind]: 'user' values are usernames worth checking elsewhere too.
+
+  const handle = (re) => (v) => (re.test(v) ? v : null);
+  const USERISH = /^[A-Za-z0-9._-]{1,60}$/;
+  const WD_PROPS = [
+    ['P2002', 'X', (v) => handle(/^\w{1,15}$/)(v) && `https://x.com/${v}`, 'user'],
+    ['P2003', 'Instagram', (v) => handle(/^[\w.]{1,30}$/)(v) && `https://www.instagram.com/${v}/`, 'user'],
+    ['P2013', 'Facebook', (v) => USERISH.test(v) && `https://www.facebook.com/${v}`, 'user'],
+    ['P7085', 'TikTok', (v) => handle(/^[\w.]{2,24}$/)(v) && `https://www.tiktok.com/@${v}`, 'user'],
+    ['P11245', 'YouTube', (v) => USERISH.test(v) && `https://www.youtube.com/@${v}`, 'user'],
+    ['P2397', 'YouTube', (v) => /^UC[\w-]{22}$/.test(v) && `https://www.youtube.com/channel/${v}`, 'id'],
+    ['P6634', 'LinkedIn', (v) => USERISH.test(v) && `https://www.linkedin.com/in/${v}/`, 'user'],
+    ['P4265', 'Reddit', (v) => handle(/^[\w-]{3,20}$/)(v) && `https://www.reddit.com/user/${v}`, 'user'],
+    ['P11892', 'Threads', (v) => handle(/^[\w.]{1,30}$/)(v) && `https://www.threads.com/@${v}`, 'user'],
+    ['P12361', 'Bluesky', (v) => /^[a-z0-9.-]{3,253}$/i.test(v) && `https://bsky.app/profile/${v}`, 'user'],
+    ['P4033', 'Mastodon', (v) => mastodonUrl(v), 'user'],
+    ['P3789', 'Telegram', (v) => handle(/^\w{4,32}$/)(v) && `https://t.me/${v}`, 'user'],
+    ['P5797', 'Twitch', (v) => handle(/^\w{3,25}$/)(v) && `https://www.twitch.tv/${v}`, 'user'],
+    ['P2037', 'GitHub', (v) => handle(/^[A-Za-z0-9-]{1,39}$/)(v) && `https://github.com/${v}`, 'user'],
+    ['P2984', 'Snapchat', (v) => USERISH.test(v) && `https://www.snapchat.com/add/${v}`, 'user'],
+    ['P3836', 'Pinterest', (v) => USERISH.test(v) && `https://www.pinterest.com/${v}/`, 'user'],
+    ['P3185', 'VK', (v) => USERISH.test(v) && `https://vk.com/${v}`, 'user'],
+    ['P3040', 'SoundCloud', (v) => USERISH.test(v) && `https://soundcloud.com/${v}`, 'user'],
+    ['P3899', 'Medium', (v) => USERISH.test(v) && `https://medium.com/@${v}`, 'user'],
+    ['P3943', 'Tumblr', (v) => /^[a-z0-9-]{1,32}$/i.test(v) && `https://${v}.tumblr.com/`, 'user'],
+    ['P4175', 'Patreon', (v) => USERISH.test(v) && `https://www.patreon.com/${v}`, 'user'],
+    ['P11079', 'Linktree', (v) => USERISH.test(v) && `https://linktr.ee/${v}`, 'user'],
+    ['P10858', 'Truth Social', (v) => USERISH.test(v) && `https://truthsocial.com/@${v}`, 'user'],
+    ['P6451', 'Zhihu', (v) => USERISH.test(v) && `https://www.zhihu.com/people/${v}`, 'user'],
+    ['P3579', 'Weibo', (v) => USERISH.test(v) && `https://weibo.com/${v}`, 'id'],
+    ['P11962', 'Rumble', (v) => USERISH.test(v) && `https://rumble.com/c/${v}`, 'id'],
+    ['P1902', 'Spotify', (v) => /^\w{22}$/.test(v) && `https://open.spotify.com/artist/${v}`, 'id'],
+    ['P2850', 'Apple Music', (v) => /^\d{1,12}$/.test(v) && `https://music.apple.com/artist/${v}`, 'id'],
+    ['P4015', 'Vimeo', (v) => USERISH.test(v) && `https://vimeo.com/${v}`, 'id'],
+    ['P3267', 'Flickr', (v) => /^[\w@.-]{1,60}$/.test(v) && `https://www.flickr.com/people/${v}`, 'id'],
+    ['P345', 'IMDb', (v) => /^nm\d{5,10}$/.test(v) && `https://www.imdb.com/name/${v}/`, 'id'],
+    ['P856', 'Website', (v) => safeUrl(v), 'web'],
+    ['P1581', 'Blog', (v) => safeUrl(v), 'web'],
+    ['P8604', 'OnlyFans', (v) => USERISH.test(v) && `https://onlyfans.com/${v}`, 'user', 'adult'],
+  ];
+
+  /** user@server (with or without a leading @) as a profile URL on that server. */
+  function mastodonUrl(v) {
+    const m = /^@?([A-Za-z0-9_]{1,30})@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i.exec(String(v));
+    return m ? `https://${m[2].toLowerCase()}/@${m[1]}` : null;
+  }
+
+  /** The values of one property in their best rank, as Wikidata's own "truthy" view: no deprecated or ended ones. */
+  function bestValues(claims) {
+    const ok = (claims || []).filter((c) => c && c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value'
+      && c.mainsnak.datavalue && !(c.qualifiers && c.qualifiers.P582));
+    const pref = ok.filter((c) => c.rank === 'preferred');
+    return (pref.length ? pref : ok).map((c) => c.mainsnak.datavalue.value);
+  }
+
+  /** The username a Wikidata account value stands for elsewhere, or null when it is an ID or a web address. */
+  function wdUsername(pid, v) {
+    if (pid === 'P12361') return /\.bsky\.social$/i.test(v) ? v.replace(/\.bsky\.social$/i, '') : null;
+    if (pid === 'P4033') return /^@?([A-Za-z0-9_]{1,30})@/.exec(v)?.[1] || null;
+    return /^[A-Za-z0-9._-]{2,40}$/.test(v) && !/^\d+$/.test(v) ? v : null;
+  }
+
+  /**
+   * A human on Wikidata, from a wbgetentities entity: { id, label, description, born, died, image, links, wiki, accounts }.
+   * null for anything that is not a person (instance of Q5: no namesake companies, houses or species).
+   */
+  function wdPerson(e, lang = 'en', { adult = false } = {}) {
+    const c = (e && e.claims) || {};
+    if (!(c.P31 || []).some((x) => x.mainsnak?.datavalue?.value?.id === 'Q5')) return null;
+    const pick = (o) => o && (o[lang] || o.en || o.ar || o.ckb || Object.values(o)[0]);
+    const year = (pid) => {
+      const t = bestValues(c[pid])[0]?.time;
+      const m = /^([+-]\d{1,6})-/.exec(t || '');
+      return m ? Number(m[1]) : null;
+    };
+    const accounts = [];
+    for (const [pid, site, toUrl, kind, flag] of WD_PROPS) {
+      if (flag === 'adult' && !adult) continue;
+      for (const v of bestValues(c[pid])) {
+        if (typeof v !== 'string') continue;
+        const url = toUrl(v.trim());
+        if (!url) continue;
+        let username = kind === 'user' ? wdUsername(pid, v.trim()) : null;
+        if (kind === 'web') { try { username = new URL(url).hostname.replace(/^www\./, ''); } catch { continue; } }
+        accounts.push({ pid, site: pid === 'P4033' ? `Mastodon · ${new URL(url).hostname}` : site, value: v.trim(), url, username, kind });
+      }
+    }
+    const image = bestValues(c.P18)[0];
+    const sl = e.sitelinks || {};
+    return {
+      id: e.id, label: pick(e.labels)?.value || e.id, description: pick(e.descriptions)?.value || '',
+      descriptions: Object.values(e.descriptions || {}).map((d) => d.value),
+      born: year('P569'), died: year('P570'),
+      image: typeof image === 'string' ? `https://commons.wikimedia.org/wiki/Special:FilePath/${enc(image)}?width=160` : null,
+      links: Object.keys(sl).length, wiki: { en: sl.enwiki?.title, ar: sl.arwiki?.title, ckb: sl.ckbwiki?.title }, accounts,
+    };
+  }
+
+  /** The same name, ignoring case, accents and punctuation: "Bill Gates" is not "Bill Gates Sr.". */
+  function sameName(a, b) {
+    const key = (s) => norm(String(s || '')).split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
+    return Boolean(key(a)) && key(a) === key(b);
+  }
+
+  /**
+   * Which of the people is the one searched for: { best, strong, people (ranked, with ev = matching words) }.
+   * People whose name is exactly the one typed (p.exact) come first, and when there are any, only they can be picked:
+   * a relative's biography mentions the same company and city. With a description, only a person whose
+   * Wikidata/Wikipedia text shares more of its words than any other counts (strong). Without one, a single person,
+   * or one far better known than the rest, is picked (not strong).
+   */
+  function pickPerson(people, { kw = [] } = {}) {
+    const rated = people.map((p) => {
+      const hay = norm([p.description, ...(p.descriptions || []), p.extract || ''].join(' '));
+      return { ...p, ev: kw.filter((k) => wordIn(hay, k)) };
+    }).sort((a, b) => Number(Boolean(b.exact)) - Number(Boolean(a.exact)) || b.ev.length - a.ev.length || b.links - a.links);
+    const pool = rated.some((p) => p.exact) ? rated.filter((p) => p.exact) : rated;
+    const [a, b] = pool;
+    if (!a) return { best: null, strong: false, people: rated };
+    const famous = !b || (a.links >= 30 && a.links >= 3 * b.links);
+    if (kw.length) {
+      const clear = a.ev.length > 0 && (!b || a.ev.length > b.ev.length);
+      if (clear) return { best: a, strong: true, people: rated };
+      // The description fits two or more equally: the far better-known one, without certainty.
+      const tie = a.ev.length > 0 && famous;
+      return { best: tie ? a : null, strong: false, people: rated };
+    }
+    return { best: famous ? a : null, strong: false, people: rated };
+  }
+
+  // A link on a profile to an account elsewhere: [host, path with the username, site].
+  const LINK_SITES = [
+    [/^(?:www\.|mobile\.)?(?:x|twitter)\.com$/, /^\/(\w{1,15})\/?$/, 'X'],
+    [/^(?:www\.)?instagram\.com$/, /^\/([\w.]{1,30})\/?$/, 'Instagram'],
+    [/^(?:www\.|m\.)?tiktok\.com$/, /^\/@([\w.]{2,24})\/?$/, 'TikTok'],
+    [/^(?:www\.|m\.|web\.)?facebook\.com$/, /^\/([A-Za-z0-9.]{5,50})\/?$/, 'Facebook'],
+    [/^(?:www\.|m\.)?youtube\.com$/, /^\/@([\w.-]{3,30})\/?$/, 'YouTube'],
+    [/^(?:www\.)?threads\.(?:net|com)$/, /^\/@([\w.]{1,30})\/?$/, 'Threads'],
+    [/^(?:[a-z]{2,3}\.)?linkedin\.com$/, /^\/in\/([\w-]{3,100})\/?$/, 'LinkedIn'],
+    [/^(?:www\.|old\.)?reddit\.com$/, /^\/(?:user|u)\/([\w-]{3,20})\/?$/, 'Reddit'],
+    [/^(?:www\.)?twitch\.tv$/, /^\/(\w{3,25})\/?$/, 'Twitch'],
+    [/^(?:t\.me|telegram\.me)$/, /^\/(\w{4,32})\/?$/, 'Telegram'],
+    [/^(?:www\.)?github\.com$/, /^\/([A-Za-z0-9-]{1,39})\/?$/, 'GitHub'],
+    [/^(?:www\.)?gitlab\.com$/, /^\/([\w.-]{2,255})\/?$/, 'GitLab'],
+    [/^bsky\.app$/, /^\/profile\/([a-z0-9.-]{3,253})\/?$/i, 'Bluesky'],
+    [/^(?:[a-z]{2}\.|www\.)?pinterest\.[a-z.]{2,6}$/, /^\/(\w{3,30})\/?$/, 'Pinterest'],
+    [/^(?:www\.)?snapchat\.com$/, /^\/add\/([\w.-]{3,15})\/?$/, 'Snapchat'],
+    [/^medium\.com$/, /^\/@([\w.]{1,30})\/?$/, 'Medium'],
+    [/^(?:www\.|m\.)?soundcloud\.com$/, /^\/([\w-]{3,25})\/?$/, 'SoundCloud'],
+    [/^keybase\.io$/, /^\/(\w{2,16})\/?$/, 'Keybase'],
+    [/^(?:www\.)?patreon\.com$/, /^\/([\w-]{2,64})\/?$/, 'Patreon'],
+  ];
+  // Paths on those sites that are pages, not people.
+  const NOT_PEOPLE = new Set(['home', 'explore', 'search', 'intent', 'share', 'sharer', 'login', 'signup', 'about', 'settings', 'i', 'hashtag',
+    'watch', 'channel', 'c', 'user', 'p', 'reel', 'reels', 'stories', 'groups', 'pages', 'events', 'messages', 'notifications', 'privacy',
+    'terms', 'help', 'legal', 'jobs', 'company', 'school', 'feed', 'r', 'topics', 'features', 'marketplace', 'tos', 'policies', 'profile.php',
+    'people', 'login.php', 'directory', 'trending', 'videos', 'live', 'gaming', 'music', 'sponsors', 'orgs', 'organizations', 'join']);
+
+  /** { site, username, url } for a link to an account on a known network (or a Mastodon-style /@user page), else null. */
+  function accountFromUrl(href) {
+    const url = safeUrl(href);
+    if (!url) return null;
+    let u;
+    try { u = new URL(url); } catch { return null; }
+    const host = u.hostname.toLowerCase();
+    for (const [hostRe, pathRe, site] of LINK_SITES) {
+      if (!hostRe.test(host)) continue;
+      const m = pathRe.exec(u.pathname);
+      if (!m || NOT_PEOPLE.has(m[1].toLowerCase())) return null;
+      const username = site === 'Bluesky' ? m[1].replace(/\.bsky\.social$/i, '') : m[1];
+      return { site, username, url };
+    }
+    const m = /^\/@(\w{1,30})\/?$/.exec(u.pathname);
+    return m && host.includes('.') ? { site: `Mastodon · ${host}`, username: m[1], url } : null;
+  }
+
   // ------------------------------------------------------------------------------------------ names
 
   const ARABIC = /[\u0600-\u06FF]/;
@@ -608,12 +816,16 @@
     const m = nameMatch(p.name, ctx.parts);
     if (m === 2) { score += 3; why.push(['why_name']); } else if (m === 1) { score += 1; why.push(['why_name_part']); }
     if (p.username && ctx.known.has(String(p.username).toLowerCase())) { score += 2; why.push(['why_known']); }
+    // Published by a source: on the person's Wikidata entry, or linked from a profile that already matches.
+    if (p.wd) { score += p.wd.strong ? 4.5 : 2.5; why.push(['why_wikidata', p.wd.person]); }
+    if (p.linked) { score += p.linked.strong ? 4.5 : 2.5; why.push(['why_linked', p.linked.from]); }
     // The name is scored above; a description word only counts where the person wrote about themselves.
     const hay = norm([p.bio, p.location, p.org, p.web, ...(p.links || []).map((l) => l[1])].filter(Boolean).join(' '));
     const kws = ctx.kw.filter((k) => wordIn(hay, k)).slice(0, 4);
     score += Math.min(kws.length, 3) * 1.5;
     for (const k of kws) why.push(['why_kw', k]);
     if (p.bare) { // only an address answered: nothing to compare yet
+      if (p.wd || p.linked) return { conf: score >= 4.5 ? 'high' : 'medium', why, score };
       why.push(['why_open']);
       return { conf: 'unverified', why, score };
     }
@@ -638,6 +850,7 @@
   const core = {
     I18N, SITES, PEOPLE, MANUAL, BY_NAME, safeUrl, htmlText, mdText, norm, translitWord, nameParts, nameVariants,
     handlesIn, knownList, keywords, nameMatch, assess, shellWord, csvCell, fmtTime, MAX_BROWSER, MAX_LOCAL,
+    WD_PROPS, bestValues, wdPerson, wdUsername, pickPerson, sameName, accountFromUrl, mastodonUrl,
   };
   if (typeof document === 'undefined') { // loaded by the tests
     globalThis.AtharSearchCore = core;
@@ -688,6 +901,7 @@
     down: 'M12 3v12M7 10l5 5 5-5M5 21h14',
     plus: 'M12 5v14M5 12h14',
     x: 'M18 6 6 18M6 6l12 12',
+    check: 'M5 12.5l4.5 4.5L19 7.5',
     pin: 'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   };
 
@@ -754,7 +968,12 @@
   o.manual = h('section', { class: 'as-block' }, h('h3', { 'data-s': 'manual' }), h('p', { class: 'as-hint', 'data-s': 'manual_sub' }), o.manualBody);
   o.deeperBody = h('div', { class: 'as-deeper' });
   o.deeper = h('section', { class: 'as-block' }, LOCAL ? null : h('h3', { 'data-s': 'deeper' }), LOCAL ? null : h('p', { class: 'as-hint', 'data-s': 'deeper_sub' }), o.deeperBody);
-  o.out = h('div', { class: 'as-out', hidden: true }, o.progress, o.accounts, o.people, o.manual, o.deeper);
+  o.wcards = h('div', { class: 'as-cards' });
+  o.wnote = h('p', { class: 'as-hint', hidden: true });
+  o.who = h('section', { class: 'as-block', hidden: true },
+    h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'who' })), h('p', { class: 'as-hint', 'data-s': 'who_sub' }), o.wnote, o.wcards);
+  o.round2 = h('p', { class: 'as-hint', hidden: true });
+  o.out = h('div', { class: 'as-out', hidden: true }, o.progress, o.accounts, o.round2, o.who, o.people, o.manual, o.deeper);
 
   mount.classList.add('as');
   mount.replaceChildren(
@@ -770,14 +989,14 @@
 
   // ------------------------------------------------------------------------------------------ usernames
 
-  const chips = { removed: new Set(), manual: [] };
+  const chips = { removed: new Set(), manual: [], wd: [] }; // wd: usernames published on the person's Wikidata entry
   let translitUsed = false;
 
   function currentUsers() {
     const name = f.name.value;
     const parts = nameParts(name);
     translitUsed = parts.some((p) => ARABIC.test(p.orig));
-    const list = [...knownList(f.known.value), ...handlesIn(f.desc.value), ...chips.manual, ...nameVariants(name).slice(0, LOCAL ? 12 : 8)];
+    const list = [...knownList(f.known.value), ...handlesIn(f.desc.value), ...chips.wd, ...chips.manual, ...nameVariants(name).slice(0, LOCAL ? 12 : 8)];
     const seen = new Set();
     const out = [];
     for (const u of list) {
@@ -792,7 +1011,9 @@
   function renderChips() {
     const users = currentUsers();
     const max = LOCAL ? MAX_LOCAL : MAX_BROWSER;
-    f.chips.replaceChildren(...(users.length ? users.map((u, i) => h('span', { class: `as-chip${i >= max ? ' as-over' : ''}`, role: 'listitem' },
+    const wd = new Set(chips.wd.map((u) => u.toLowerCase()));
+    f.chips.replaceChildren(...(users.length ? users.map((u, i) => h('span', {
+      class: `as-chip${i >= max ? ' as-over' : ''}${wd.has(u.toLowerCase()) ? ' as-chip-wd' : ''}`, role: 'listitem', title: wd.has(u.toLowerCase()) ? tr('chip_wd') : null },
       h('span', { class: 'ltr', text: u }),
       h('button', { type: 'button', 'aria-label': tr('remove', { u }), title: tr('remove', { u }), onclick: () => { chips.removed.add(u.toLowerCase()); renderChips(); } }, svg(ICON.x))))
       : [h('span', { class: 'as-hint', text: tr('variants_none') })]));
@@ -811,6 +1032,7 @@
 
   let chipTimer;
   for (const el of [f.name, f.known, f.desc]) el.addEventListener('input', () => { clearTimeout(chipTimer); chipTimer = setTimeout(renderChips, 200); });
+  f.name.addEventListener('input', () => { chips.wd = []; }); // another person: their published usernames no longer apply
   f.addBtn.addEventListener('click', addChip);
   f.add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addChip(); } });
 
@@ -827,19 +1049,19 @@
     return {
       users, name, desc, parts, known, kw: keywords(desc, parts), ctl: new AbortController(), started: Date.now(),
       found: new Map(), people: [], missing: [], limited: [], dropped: 0, done: 0, total: 0, eta: null, phase: 'running',
-      engineCounts: null, peopleSites: [], took: null, error: null, adult: f.adult.checked,
+      engineCounts: null, peopleSites: [], took: null, error: null, adult: f.adult.checked, who: null, round2: [],
     };
   }
 
   function score(rec) {
-    Object.assign(rec, assess({ ...rec.profile, username: rec.username }, run));
+    Object.assign(rec, assess({ ...rec.profile, username: rec.username, wd: rec.wd, linked: rec.linked }, run));
   }
 
   function card(rec, people) {
     const p = rec.profile || {};
     const url = safeUrl(p.url) || safeUrl(rec.url);
     const avatar = safeUrl(p.avatar);
-    const title = (p.name && String(p.name).trim()) || rec.username || p.username || rec.site;
+    const title = (p.name && String(p.name).trim()) || (p.bare && rec.wd ? rec.wd.person : '') || rec.username || p.username || rec.site;
     const ava = h('div', { class: 'as-ava', 'aria-hidden': 'true' }, h('span', { text: (rec.site || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 1).toUpperCase() }));
     if (avatar && avatar.startsWith('https:')) {
       const img = h('img', { src: avatar, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
@@ -864,6 +1086,7 @@
           rec.username && !people ? h('span', { class: 'as-user ltr', text: `@${rec.username}` }) : null,
           people && p.username ? h('span', { class: 'as-user ltr', text: `@${p.username}` }) : null),
         p.bio ? h('p', { class: 'as-bio', dir: 'auto', text: String(p.bio).slice(0, 240) }) : null,
+        !p.bio && p.bare && rec.wd?.about ? h('p', { class: 'as-bio', dir: 'auto', text: rec.wd.about }) : null,
         facts.length ? h('div', { class: 'as-facts' }, facts) : null,
         links.length ? h('div', { class: 'as-links' }, h('span', { text: tr('linked') }), links.map(([label, href]) => h('a', { href, target: '_blank', rel: 'noopener noreferrer nofollow', text: label }))) : null,
         why.length ? h('div', { class: 'as-why' }, why) : null,
@@ -910,7 +1133,8 @@
     o.progress.dataset.phase = run.phase;
     const found = counts().all;
     const bits = [];
-    if (run.phase === 'loading') bits.push(tr('loading'));
+    if (run.phase === 'identity') bits.push(tr('identity'));
+    else if (run.phase === 'loading') bits.push(tr('loading'));
     else if (run.phase === 'running') {
       bits.push(tr('checking', { n: fmtNum(run.done), total: fmtNum(run.total) }), tr('found_n', { n: found }));
       const possible = [...run.found.values()].filter((r) => r.state === 'potential').length;
@@ -955,8 +1179,15 @@
 
   function renderManual() {
     const users = run.users;
+    const done = (u, label) => [...run.found.values()].find((r) => r.state === 'found' && r.conf !== 'low' && String(r.username).toLowerCase() === u.toLowerCase()
+      && (r.site === label || r.site.toLowerCase().startsWith(`${label.toLowerCase()} `)));
     const row = (u) => h('div', { class: 'as-mrow' }, h('b', { class: 'ltr', text: u }),
-      h('div', { class: 'as-mlinks' }, MANUAL.map(([label, fn]) => h('a', { href: fn(u), target: '_blank', rel: 'noopener noreferrer nofollow', text: label }))));
+      h('div', { class: 'as-mlinks' }, MANUAL.map(([label, fn]) => {
+        const rec = done(u, label);
+        return h('a', {
+          href: (rec && safeUrl(rec.url)) || fn(u), target: '_blank', rel: 'noopener noreferrer nofollow', class: rec ? 'as-mfound' : null, title: rec ? tr('manual_found') : null,
+        }, rec ? svg(ICON.check) : null, label);
+      })));
     const rows = users.slice(0, 4).map(row);
     if (users.length > 4) {
       const rest = h('div', { hidden: true }, users.slice(4).map(row));
@@ -987,6 +1218,8 @@
 
   function renderAll() {
     if (!run) return;
+    renderWho();
+    renderRound2();
     for (const rec of run.found.values()) if (rec.el) place(rec);
     renderProgress();
     renderSummary();
@@ -1032,6 +1265,7 @@
       data = JSON.stringify({
         tool: 'athar', engine: LOCAL ? 'local' : 'browser', generated: stamp,
         query: { name: run.name, description: run.desc, usernames: run.users },
+        identity: run.who?.best ? { wikidata: run.who.best.id, name: run.who.best.label, description: run.who.best.description, certain: run.who.strong } : null,
         accounts: found.map(prof), people: run.people.filter((r) => r.match === 2).map(prof),
         not_found: run.missing.map((r) => ({ site: r.site, username: r.username })),
         could_not_check: run.limited.map((r) => ({ site: r.site, username: r.username })),
@@ -1130,13 +1364,131 @@
     const rec = run.found.get(key) || { site, username, url };
     if (adult) rec.adult = true;
     rec.profile = profile || rec.profile || { bare: true };
-    rec.state = state;
+    rec.state = state === 'potential' && (rec.wd || rec.linked) ? 'found' : state; // published accounts stay found
     if (url) rec.url = url;
     score(rec);
     run.found.set(key, rec);
     place(rec);
+    if (profile) harvest(rec);
     renderSummary();
     return rec;
+  }
+
+  /** An account published by a source rather than checked: { wd } (Wikidata) or { linked } (a link on a profile). */
+  function addPublished(site, username, url, how) {
+    const key = `${username.toLowerCase()}|${site}`;
+    const rec = run.found.get(key);
+    if (rec) {
+      if (how.wd && (!rec.wd || (how.wd.strong && !rec.wd.strong))) rec.wd = how.wd;
+      if (how.linked && (!rec.linked || (how.linked.strong && !rec.linked.strong))) rec.linked = how.linked;
+      if (rec.state === 'potential') rec.state = 'found';
+      score(rec);
+      place(rec);
+    } else {
+      const nrec = { site, username, url, profile: { bare: true }, state: 'found', ...how };
+      score(nrec);
+      run.found.set(key, nrec);
+      place(nrec);
+    }
+    renderSummary();
+  }
+
+  /** Links on a profile that matches (high or medium) to accounts on other networks become found accounts too. */
+  function harvest(rec) {
+    if (rec.state !== 'found' || (rec.conf !== 'high' && rec.conf !== 'medium')) return;
+    const from = `${rec.site} @${rec.username}`;
+    for (const [, href] of rec.profile?.links || []) {
+      const a = accountFromUrl(href);
+      if (!a || (a.site === rec.site && a.username.toLowerCase() === String(rec.username).toLowerCase())) continue;
+      addPublished(a.site, a.username, a.url, { linked: { from, strong: rec.conf === 'high' } });
+    }
+  }
+
+  const WIKIDATA = 'https://www.wikidata.org/w/api.php';
+  const SORANI = /[ڕۆێڵەڤ]/;
+
+  /**
+   * Look the name up on Wikidata. The people found are shown; when one of them is clearly the person, their published
+   * accounts become found accounts and their usernames join the search.
+   */
+  async function identify(signal) {
+    const queries = [];
+    if (ARABIC.test(run.name)) {
+      queries.push([run.name, SORANI.test(run.name) ? 'ckb' : 'ar']);
+      const latin = run.parts.map((p) => p.latin || p.orig).join(' ');
+      if (latin && !ARABIC.test(latin)) queries.push([latin, 'en']);
+    } else queries.push([run.name, 'en']);
+    const ids = [];
+    const exact = new Set(); // found under exactly the name typed (its label, or an alias such as a full legal name)
+    for (const [q, l] of queries) {
+      const r = await get(`${WIKIDATA}?action=wbsearchentities&search=${enc(q)}&language=${l}&uselang=${l}&type=item&limit=7&format=json&origin=*`, signal);
+      for (const it of r.json?.search || []) {
+        if (!/^Q\d+$/.test(it.id)) continue;
+        if (!ids.includes(it.id)) ids.push(it.id);
+        if (sameName(it.label, q) || sameName(it.match?.text, q)) exact.add(it.id);
+      }
+    }
+    if (!ids.length || signal.aborted) return;
+    const r = await get(`${WIKIDATA}?action=wbgetentities&ids=${ids.slice(0, 10).join('%7C')}&props=claims%7Cdescriptions%7Clabels%7Csitelinks&languages=en%7Car%7Cckb&format=json&origin=*`, signal);
+    const people = ids.map((id) => r.json?.entities?.[id]).map((e) => (e ? wdPerson(e, lang, { adult: run.adult }) : null)).filter(Boolean).slice(0, 4);
+    for (const p of people) p.exact = exact.has(p.id);
+    if (!people.length || signal.aborted) return;
+    // The Wikipedia summary says more than Wikidata's one line, for telling namesakes apart.
+    await Promise.all(people.map(async (p) => {
+      const wiki = [lang, 'en', 'ar', 'ckb'].find((l) => p.wiki[l]);
+      if (!wiki) return;
+      const s = await get(`https://${wiki}.wikipedia.org/api/rest_v1/page/summary/${enc(p.wiki[wiki].replace(/ /g, '_'))}`, signal);
+      if (s.status !== 200 || !s.json) return;
+      p.extract = typeof s.json.extract === 'string' ? s.json.extract : '';
+      p.thumb = safeUrl(s.json.thumbnail?.source);
+      p.page = safeUrl(s.json.content_urls?.desktop?.page);
+    }));
+    if (signal.aborted) return;
+    run.who = pickPerson(people, run);
+    const best = run.who.best;
+    if (best) {
+      const about = [best.label, best.description].filter(Boolean).join(', ');
+      for (const a of best.accounts) {
+        if (a.kind === 'id' || !a.username) continue;
+        addPublished(a.site, a.username, a.url, { wd: { person: best.label, strong: run.who.strong, about } });
+      }
+      chips.wd = [...new Set(best.accounts.filter((a) => a.kind === 'user' && a.username).map((a) => a.username))];
+      renderChips();
+    }
+    renderWho();
+  }
+
+  function renderWho() {
+    const who = run?.who;
+    o.who.hidden = !who || !who.people.length;
+    if (o.who.hidden) return;
+    o.wnote.hidden = Boolean(who.best && who.strong);
+    o.wnote.textContent = who.best ? tr(run.kw.length ? 'who_tie' : 'who_fame') : tr('who_unsure');
+    o.wcards.replaceChildren(...who.people.map((p) => {
+      const best = who.best && who.best.id === p.id;
+      const img = safeUrl(p.thumb || p.image);
+      const ava = h('div', { class: 'as-ava', 'aria-hidden': 'true' }, h('span', { text: String(p.label).slice(0, 1).toUpperCase() }));
+      if (img && img.startsWith('https:')) {
+        const el = h('img', { src: img, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
+        el.addEventListener('error', () => el.remove());
+        ava.append(el);
+      }
+      const years = p.born ? ` (${p.born}${p.died ? `–${p.died}` : ''})` : '';
+      const wikiPage = p.page || null;
+      return h('article', { class: `as-card as-person${best ? ' as-best' : ''}`, 'data-conf': best ? 'high' : 'low' },
+        ava,
+        h('div', { class: 'as-body' },
+          h('div', { class: 'as-top' }, h('b', { class: 'as-name', dir: 'auto', text: `${p.label}${years}` }),
+            best ? h('span', { class: 'as-badge c-high', text: tr('who_best') }) : null),
+          p.description ? h('p', { class: 'as-bio', dir: 'auto', text: p.description }) : null,
+          p.extract && (best || !who.best) ? h('p', { class: 'as-hint', dir: 'auto', text: p.extract.length > 260 ? `${p.extract.slice(0, 257)}…` : p.extract }) : null,
+          p.ev && p.ev.length ? h('div', { class: 'as-why' }, p.ev.map((w) => h('span', { class: 'as-why-ok', text: tr('why_kw', { w }) }))) : null,
+          p.accounts.length ? h('div', { class: 'as-links' }, h('span', { text: tr('who_accounts') }),
+            p.accounts.slice(0, 24).map((a) => h('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer nofollow', text: a.username && a.kind !== 'web' ? `${a.site} @${a.username}` : a.site }))) : null,
+          h('div', { class: 'as-acts' },
+            wikiPage ? h('a', { class: 'copy as-open', href: wikiPage, target: '_blank', rel: 'noopener noreferrer' }, svg(ICON.open), h('span', { text: tr('who_wiki') })) : null,
+            h('a', { class: 'copy as-open', href: `https://www.wikidata.org/wiki/${p.id}`, target: '_blank', rel: 'noopener noreferrer' }, svg(ICON.open), h('span', { text: tr('who_wd') })))));
+    }));
   }
 
   async function peopleSearch(signal) {
@@ -1173,18 +1525,36 @@
     }
     run.total = tasks.length + (run.parts.length && run.name.length >= 3 ? PEOPLE.length : 0);
     renderProgress();
-    await Promise.all([
-      peopleSearch(signal),
-      pool(tasks, async ({ site, user }) => {
-        const p = await checkSite(site, user, signal);
-        if (signal.aborted) return;
-        if (p === null) run.missing.push({ site: site.name, username: user, url: site.page(user) });
-        else if (p === undefined) run.limited.push({ site: site.name, username: user, url: site.page(user) });
-        else addFound(site.name, user, p, p.url || site.page(user));
-        tick();
-        renderSummary();
-      }, signal),
-    ]);
+    const work = async ({ site, user }) => {
+      const p = await checkSite(site, user, signal);
+      if (signal.aborted) return;
+      if (p === null) run.missing.push({ site: site.name, username: user, url: site.page(user) });
+      else if (p === undefined) run.limited.push({ site: site.name, username: user, url: site.page(user) });
+      else addFound(site.name, user, p, p.url || site.page(user));
+      tick();
+      renderSummary();
+    };
+    await Promise.all([peopleSearch(signal), pool(tasks, work, signal)]);
+    // A second round: usernames learned from links on matching profiles, checked on the same sites.
+    const seen = new Set(run.users.map((u) => u.toLowerCase()));
+    const fresh = [...new Set([...run.found.values()].filter((r) => r.linked && r.state === 'found').map((r) => String(r.username)))]
+      .filter((u) => /^[A-Za-z0-9._-]{2,40}$/.test(u) && !seen.has(u.toLowerCase())).slice(0, 4);
+    if (!fresh.length || signal.aborted) return;
+    run.round2 = fresh;
+    run.users.push(...fresh);
+    const more = [];
+    for (const user of fresh) for (const site of SITES) if (site.re.test(user)) more.push({ site, user, host: site.host, gap: site.gap });
+    run.total += more.length;
+    renderRound2();
+    renderManual();
+    renderDeeper();
+    renderProgress();
+    await pool(more, work, signal);
+  }
+
+  function renderRound2() {
+    o.round2.hidden = !run.round2.length;
+    o.round2.textContent = run.round2.length ? tr('round2', { users: run.round2.join(', ') }) : '';
   }
 
   /** Engine rows on a site with a public API get its profile, so they can be scored like the rest. */
@@ -1290,8 +1660,22 @@
     renderAll();
     o.progress.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     try {
-      if (LOCAL) await runLocal();
-      else await runBrowser();
+      if (mine.name.length >= 3 && mine.parts.length) { // first, who the name may belong to; their published accounts join in
+        mine.phase = 'identity';
+        renderProgress();
+        try { await identify(mine.ctl.signal); } catch { /* Wikidata only adds to the search */ }
+        if (run !== mine) return;
+        if (!mine.ctl.signal.aborted) {
+          const next = currentUsers().slice(0, LOCAL ? MAX_LOCAL : MAX_BROWSER);
+          if (next.length) mine.users = next;
+          mine.phase = LOCAL ? 'loading' : 'running';
+          renderAll();
+        }
+      }
+      if (!mine.ctl.signal.aborted) {
+        if (LOCAL) await runLocal();
+        else await runBrowser();
+      }
       if (mine.phase !== 'stopped') mine.phase = mine.ctl.signal.aborted ? 'stopped' : 'done';
     } catch (e) {
       mine.phase = 'failed';
@@ -1379,6 +1763,11 @@
 .as-check{display:inline-flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;width:fit-content}
 .as-check input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
 .as-18{font:700 11px/1.6 var(--mono);color:#b42318;background:color-mix(in srgb,#b42318 12%,transparent);border-radius:6px;padding:0 6px}
+.as-chip.as-chip-wd{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 55%,transparent)}
+.as-mlinks a.as-mfound{color:var(--ok,#15803d);display:inline-flex;align-items:center;gap:3px}
+.as-mlinks a.as-mfound svg.i{width:14px;height:14px}
+.as-person.as-best{border-color:color-mix(in srgb,var(--ok,#15803d) 55%,var(--line))}
+.as-person .as-links a{white-space:nowrap}
 .as-chips{display:contents}
 .as-chip{display:inline-flex;align-items:center;gap:2px;background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:3px 4px 3px 12px;font:600 13.5px/1.6 var(--mono)}
 .as-chip.as-over{opacity:.45;text-decoration:line-through}

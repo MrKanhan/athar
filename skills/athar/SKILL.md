@@ -27,6 +27,7 @@ Outputs in `<OUT>`:
 
 1. Sort the user's description into **names** (native script plus any spellings given), **known usernames**, **platforms where the person was already seen**, and **other context** (city, job, age, school, photo).
 2. If the brief is thin, do a quick draft search: web-search the name and each known username, open the profiles the user mentioned, and collect extra handles, links and facts.
+   For a public figure, search the name on Wikidata (`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=NAME&language=en&type=item&format=json`) and read the matching person's item: its official accounts (X P2002, Instagram P2003, Facebook P2013, TikTok P7085, YouTube P11245, LinkedIn P6634, Reddit P4265, Threads P11892, Bluesky P12361, website P856 and more) are published, sourced handles. Make sure it is the right person (birth year, job, country) before you use them.
 3. Write back a short understanding that separates what the user said from what you assume or found (with sources). Ask the questions that matter **one at a time**, for example "Is the Bill Gates in Seattle, the Microsoft co-founder, the right one?", and stop. Continue only once the user confirms the brief.
 
 Check for Node.js 18.3 or newer:

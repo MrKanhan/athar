@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Athar: find a person's accounts on 1,000+ websites</title>
+<meta name="description" content="Athar is an open-source skill for AI agents. Describe a person; it checks likely usernames on 1,000+ websites from the Sherlock, WhatsMyName and Maigret lists, verifies the hits and writes a report in English, Arabic or Kurdish.">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Athar: find a person's accounts on 1,000+ websites">
+<meta property="og:description" content="An open-source skill for AI agents. Username search across the Sherlock, WhatsMyName and Maigret lists, verified hits, and a report in English, Arabic or Kurdish.">
+<meta property="og:url" content="https://mrkanhan.github.io/athar/">
+<meta property="og:image" content="https://mrkanhan.github.io/athar/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath fill='%23fff' d='M22 50c-5 0-8-4-7-9s5-8 9-7 6 5 5 9-3 7-7 7zm22-8c-4 0-7-4-6-8s5-7 8-6 6 4 5 8-3 6-7 6zM24 30c-3 0-4-3-4-6s3-5 5-4 4 3 3 6-2 4-4 4zm17-9c-3 0-4-3-3-5s3-4 5-3 3 3 2 5-2 3-4 3z'/%3E%3C/svg%3E">
+<script>
+/* Before the first paint: language, direction and theme from the URL or the last visit (shared with the reports). */
+(function () {
+  var q = new URLSearchParams(location.search), d = document.documentElement;
+  function get(k) { try { return localStorage.getItem('athar.' + k); } catch (e) { return null; } }
+  var alias = { ku: 'ckb', kurdish: 'ckb', arabic: 'ar', english: 'en' };
+  function pick(k, ok, def) {
+    var list = [q.get(k), get(k)];
+    for (var i = 0; i < list.length; i++) { var v = list[i] && (alias[list[i].toLowerCase()] || list[i].toLowerCase()); if (v && ok.indexOf(v) >= 0) return v; }
+    return def;
+  }
+  var lang = pick('lang', ['en', 'ar', 'ckb'], 'en'), dir = pick('dir', ['ltr', 'rtl'], 'ltr'), theme = pick('theme', ['auto', 'light', 'dark'], 'auto');
+  d.lang = lang; d.dir = dir;
+  if (lang !== 'en' && dir === 'ltr') d.setAttribute('data-plain', '');
+  d.dataset.scheme = theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+  window.ATHAR_BOOT = { lang: lang, dir: dir, theme: theme };
+})();
+</script>
+<style>
+:root{--bg:#f6f7fb;--bg2:#eceff6;--card:#fff;--text:#121621;--muted:#566075;--faint:#8b93a7;--line:#e2e5ee;--line2:#d3d8e4;
+--brand:#4f46e5;--brand2:#7c3aed;--brand-soft:#eef0ff;--on-brand:#fff;--ok:#15803d;--ok-soft:#dcfce7;--warn:#b45309;--warn-soft:#fef3c7;
+--bad:#b91c1c;--bad-soft:#fee2e2;--gray:#5f6b7e;--gray-soft:#eef1f6;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 28px rgba(16,24,40,.07);
+--r:20px;--r2:12px;--top:64px;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Naskh Arabic","Vazirmatn",Tahoma,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+[data-scheme=dark]{--bg:#090c13;--bg2:#0f131c;--card:#121722;--text:#e9ecf5;--muted:#a5aec3;--faint:#7c859b;--line:#222938;--line2:#2e3648;
+--brand:#8f90fa;--brand2:#b48cff;--brand-soft:#1c1f3b;--on-brand:#0a0d14;--ok:#4ade80;--ok-soft:#0f2a1b;--warn:#fbbf24;--warn-soft:#2c2110;
+--bad:#f87171;--bad-soft:#2c1517;--gray:#9aa7bb;--gray-soft:#1a2130;--shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:lang(ar),:lang(ckb){line-height:1.8}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:60;background:var(--brand);color:var(--on-brand);padding:8px 14px;border-radius:10px}
+.skip:focus{top:10px}
+/* "no RTL": in Arabic and Kurdish the layout stays left-to-right; each paragraph keeps its own text direction */
+[data-plain] body{text-align:left}
+[data-plain] :where(h1,h2,h3,p,li,dt,dd,summary,span,a,small,strong,b,button,figcaption,div){unicode-bidi:plaintext}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{height:var(--top);display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);margin-inline-end:auto;min-width:0}
+.brand:hover{text-decoration:none}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 35%,transparent)}
+.logo svg{width:21px;height:21px;fill:#fff}
+.brand b{font-size:18px;letter-spacing:-.02em}
+.brand small{color:var(--muted);font-size:13px;white-space:nowrap}
+nav.links{display:flex;gap:4px;margin-inline-end:8px}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;padding:7px 11px;border-radius:10px}
+nav.links a:hover{color:var(--text);background:var(--bg2);text-decoration:none}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:5px 10px;min-width:38px;min-height:34px;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ibtn{width:42px;height:42px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;color:var(--text);flex:none}
+.ibtn:hover{border-color:var(--line2);background:var(--bg2);text-decoration:none}
+.ibtn[hidden]{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:12px 18px;font-weight:700;font-size:15.5px;cursor:pointer;min-height:48px;box-shadow:var(--shadow)}
+.btn:hover{text-decoration:none;border-color:var(--line2);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 35%,transparent)}
+[data-scheme=dark] .btn.primary{color:#0a0d14}
+.btn{transition:transform .15s ease,border-color .15s ease}
+/* hero */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -10% auto;height:620px;z-index:-1;
+background:radial-gradient(600px 300px at 20% 30%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(520px 280px at 80% 20%,color-mix(in srgb,var(--brand2) 14%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px 5px 6px;font-size:13.5px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.eyebrow .dot{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 16px}
+:lang(ar) h1,:lang(ckb) h1{letter-spacing:0;line-height:1.3}
+h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prompt{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);max-width:640px}
+.prompt .lbl{display:block;font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+:lang(ar) .prompt .lbl,:lang(ckb) .prompt .lbl{text-transform:none;letter-spacing:0}
+.prompt code{display:block;font:14px/1.5 var(--mono);color:var(--text);overflow-wrap:anywhere}
+.prompt>div{flex:1;min-width:0}
+.copy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text);flex:none;min-height:40px}
+.copy:hover{border-color:var(--brand);color:var(--brand)}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:640px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+/* terminal */
+.term{background:#0b0f19;color:#d5dbea;border-radius:var(--r);border:1px solid #1e2636;box-shadow:0 30px 60px -20px rgba(15,23,42,.45),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;direction:ltr;text-align:left;unicode-bidi:isolate}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#0f1522;border-bottom:1px solid #1e2636}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-inline-start:8px;font:12.5px var(--mono);color:#8b93a7}
+.term pre{margin:0;padding:16px 18px 18px;font:12.2px/1.75 var(--mono);white-space:pre;overflow-x:auto}
+.term .c{color:#7c859b}.term .p{color:#8f90fa}.term .g{color:#4ade80}.term .y{color:#fbbf24}.term .u{color:#9fb4ff}
+.bar{height:6px;border-radius:99px;background:#1b2232;margin:2px 18px 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:47%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--brand2));animation:grow 6s ease-in-out infinite alternate}
+@keyframes grow{from{width:18%}to{width:92%}}
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--card);border-block:1px solid var(--line)}
+.head{max-width:720px;margin:0 0 34px}
+.kicker{font-size:13px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.08em}
+:lang(ar) .kicker,:lang(ckb) .kicker{text-transform:none;letter-spacing:0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.025em;margin:8px 0 12px}
+:lang(ar) h2,:lang(ckb) h2{letter-spacing:0;line-height:1.35}
+.head p{color:var(--muted);font-size:17px;margin:0}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);min-width:0}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted)}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.snipbox{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.snipbox pre{margin:0;padding:12px 14px 4px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:isolate}
+.snipbox pre[data-i18n]{unicode-bidi:plaintext;direction:ltr}
+.snipbox .copy{align-self:flex-end;margin:4px 8px 8px;padding:6px 10px;min-height:34px;background:var(--card)}
+.card{display:flex;flex-direction:column}.card .snipbox{margin-top:auto}.card>p{margin-bottom:16px}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{position:relative}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;font-size:15px}
+[data-scheme=dark] .step .n{color:#0a0d14}
+.gate{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;font-size:12px;font-weight:800;color:var(--warn);background:var(--warn-soft);border-radius:99px;padding:2px 9px;vertical-align:middle}
+/* statuses */
+.calib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.status{display:grid;gap:10px}
+.st{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+section.alt .st{background:var(--bg)}
+.pill{font:700 12px/1 var(--mono);border-radius:8px;padding:6px 8px;flex:none;min-width:104px;text-align:center;direction:ltr}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.no{background:var(--gray-soft);color:var(--gray)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.st span{color:var(--muted);font-size:15px}
+.flow{display:grid;gap:12px}
+.probe{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+section.alt .probe{background:var(--bg)}
+.probe code{font:13.5px var(--mono);direction:ltr;unicode-bidi:isolate}
+.probe .arrow{color:var(--faint)}
+.probe .res{margin-inline-start:auto}
+/* sources */
+.src .top-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.src .num{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.src .num small{font-size:14px;color:var(--muted);font-weight:600;margin-inline-start:6px;letter-spacing:0}
+.src a.name{font-weight:800;font-size:18px;color:var(--text)}
+.lic{font:12px var(--mono);color:var(--muted);background:var(--bg2);border-radius:7px;padding:2px 7px}
+.total{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,var(--brand-soft),color-mix(in srgb,var(--brand2) 10%,var(--card)));border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:600}
+.total b{font-size:20px}
+/* report */
+.report{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:center}
+.feats{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:12px}
+.feats li{display:flex;gap:12px;align-items:flex-start}
+.feats li svg{color:var(--ok);margin-top:3px}
+.phone{justify-self:center;width:340px;height:700px;border-radius:46px;padding:38px 12px 16px;background:#0b0f19;box-shadow:0 40px 80px -30px rgba(15,23,42,.55),0 0 0 1px #2a3242 inset;position:relative}
+.phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:84px;height:14px;border-radius:99px;background:#1b2232;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:22px;background:var(--bg)}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.langs span{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+/* agents */
+.agents{display:flex;flex-wrap:wrap;gap:10px}
+.agents span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:var(--shadow)}
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;box-shadow:var(--shadow)}
+section.alt details{background:var(--bg)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16.5px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--brand);font-weight:500;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted)}
+/* responsible use */
+.warn-box{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--warn);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.warn-box .ic{background:var(--warn-soft);color:var(--warn)}
+.warn-box h3{margin:6px 0 6px;font-size:19px}
+.warn-box p{margin:0;color:var(--muted)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:var(--text);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1020px){
+  nav.links{display:none}
+  .hero .wrap,.calib,.report{grid-template-columns:1fr}
+  .steps,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phone{width:330px;height:660px}
+}
+@media (max-width:640px){
+  :root{--top:58px}
+  body{font-size:15.5px}
+  .brand small{display:none}
+  .seg button{padding:5px 8px;min-width:34px}
+  .ibtn{width:40px;height:40px}
+  .hero{padding:36px 0 20px}
+  .lead{font-size:16.5px}
+  .cta .btn{flex:1 1 100%}
+  .top a.ibtn{display:none}
+  .brand{flex:1 1 auto}
+  .brand>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  :lang(ar) h1,:lang(ckb) h1{font-size:clamp(28px,7.6vw,40px);line-height:1.4}
+  .eyebrow{font-size:12.5px}
+  .prompt{flex-direction:column;align-items:stretch}
+  .prompt .copy{justify-content:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:52px 0}
+  .steps,.g3,.g2{grid-template-columns:1fr}
+  .term pre{font-size:11.5px}
+  .phone{display:none}
+  .pill{min-width:96px}
+  .warn-box{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 50c-5 0-8-4-7-9s5-8 9-7 6 5 5 9-3 7-7 7zm22-8c-4 0-7-4-6-8s5-7 8-6 6 4 5 8-3 6-7 6zM24 30c-3 0-4-3-4-6s3-5 5-4 4 3 3 6-2 4-4 4zm17-9c-3 0-4-3-3-5s3-4 5-3 3 3 2 5-2 3-4 3z"/></svg></span><span><b data-i18n="name">Athar</b> <small data-i18n="tagline">username search for AI agents</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#sources" data-i18n="nav_sources">Sources</a>
+      <a href="#report" data-i18n="nav_report">Report</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="seg" id="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" title="English" aria-label="English">EN</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-label="العربية">ع</button>
+      <button type="button" data-lang="ckb" lang="ckb" title="کوردی" aria-label="کوردی">کو</button>
+    </div>
+    <button class="ibtn" type="button" id="dirBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 21l-4-4 4-4"/></svg></button>
+    <button class="ibtn" type="button" id="themeBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 0 18V3z M12 3a9 9 0 0 1 0 18"/></svg></button>
+    <a class="ibtn" href="https://github.com/MrKanhan/athar" title="GitHub" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot" data-i18n="new">Open source</span><span data-i18n="eyebrow">A skill for Claude Code, Codex, Gemini CLI and more</span></span>
+      <h1><span data-i18n="h1a">Find someone's accounts on 1,000+ sites,</span> <span class="grad" data-i18n="h1b">and know which are really theirs.</span></h1>
+      <p class="lead" data-i18n="lead">Describe a person in plain words. Your agent turns it into likely usernames, checks them against the Sherlock, WhatsMyName and Maigret site lists, verifies every hit, and hands you a clean report in English, Arabic or Kurdish.</p>
+      <div class="cta">
+        <button class="btn primary" type="button" data-copy="prompt_install"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="cta_copy">Copy install prompt</span></button>
+        <a class="btn" href="demo/bill-gates.html" id="demoLink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg><span data-i18n="cta_demo">See a demo report</span></a>
+      </div>
+      <div class="prompt">
+        <div><span class="lbl" data-i18n="prompt_label">Paste this into your agent</span><code data-i18n="prompt_install">Install the Athar skill: read https://mrkanhan.github.io/athar/install.md and follow it.</code></div>
+        <button class="copy" type="button" data-copy="prompt_install"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="copy">Copy</span></button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1,100</b><span data-i18n="stat_sites">sites per username</span></div>
+        <div class="stat"><b>28,000+</b><span data-i18n="stat_max">sites available</span></div>
+        <div class="stat"><b>0</b><span data-i18n="stat_deps">packages to install</span></div>
+        <div class="stat"><b>3</b><span data-i18n="stat_langs">report languages</span></div>
+      </div>
+    </div>
+    <div class="term" aria-label="Example run" role="img">
+      <div class="term-bar"><i></i><i></i><i></i><span>osint/bill-gates/check.log</span></div>
+<pre><span class="c">$</span> node check.mjs -f usernames.txt --log check.log
+check.mjs 1.0.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</span>
+<span class="p">progress</span> 4120/8712 (47%)  13 req/s  ETA 5m53s  potential findings 14
+<span class="y">[?]</span> thisisbillgates  Instagram     <span class="u">instagram.com/thisisbillgates</span>
+<span class="y">[?]</span> billgates        YouTube       <span class="u">youtube.com/@billgates</span>
+<span class="y">[?]</span> billgates        Goodreads     <span class="u">goodreads.com/billgates</span>
+<span class="c">Findings (after calibration):</span>
+<span class="g">[+]</span> billgates        Vimeo         <span class="u">vimeo.com/billgates</span>
+<span class="g">[+]</span> gatesnotes       Pinterest     <span class="u">pinterest.com/gatesnotes</span>
+<span class="c">AVAILABLE=4310 CLAIMED=212 UNRELIABLE=19 WAF=1406</span></pre>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<section class="alt" id="use">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-i18n="use_kicker">Get started</span><h2 data-i18n="use_title">Three ways to use it</h2><p data-i18n="use_sub">Pick the one that suits you. All three run on your own computer.</p></div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>
+        <h3 data-i18n="way1_t">Install it as a skill</h3>
+        <p data-i18n="way1_d">Your agent installs the skill once, then uses it whenever you ask about someone's accounts.</p>
+        <div class="snipbox"><pre data-i18n="prompt_install">Install the Athar skill: read https://mrkanhan.github.io/athar/install.md and follow it.</pre><button class="copy" type="button" data-copy="prompt_install"><span data-i18n="copy">Copy</span></button></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3 data-i18n="way2_t">Use it without installing</h3>
+        <p data-i18n="way2_d">Point your agent at the standalone guide. It writes the scripts itself and checks each file with SHA-256.</p>
+        <div class="snipbox"><pre data-i18n="prompt_guide">Read https://mrkanhan.github.io/athar/athar.md and follow it to find the online accounts of &lt;name&gt;. I know they use &lt;username&gt;.</pre><button class="copy" type="button" data-copy="prompt_guide"><span data-i18n="copy">Copy</span></button></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div>
+        <h3 data-i18n="way3_t">Run the checker yourself</h3>
+        <p data-i18n="way3_d">The checker is one Node.js file with no packages. Give it usernames and get a CSV.</p>
+        <div class="snipbox"><pre id="cli">git clone https://github.com/MrKanhan/athar
+node athar/skills/athar/scripts/check.mjs alice --out results.csv</pre><button class="copy" type="button" data-copy-el="cli"><span data-i18n="copy">Copy</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-i18n="how_kicker">How it works</span><h2 data-i18n="how_title">From a short brief to a verified report</h2><p data-i18n="how_sub">Six steps. At the three gates the agent stops and waits for you.</p></div>
+    <div class="steps">
+      <div class="card step"><span class="n">1</span><h3><span data-i18n="s1_t">Brief</span><span class="gate" data-i18n="gate">gate</span></h3><p data-i18n="s1_d">You describe the person. The agent sorts names, known handles and context, runs a quick draft search, and checks it understood you.</p></div>
+      <div class="card step"><span class="n">2</span><h3><span data-i18n="s2_t">Variants</span><span class="gate" data-i18n="gate">gate</span></h3><p data-i18n="s2_d">It reasons out likely usernames, including Arabic, Kurdish and other transliterations, and asks you to approve the list.</p></div>
+      <div class="card step"><span class="n">3</span><h3 data-i18n="s3_t">Bulk check</h3><p data-i18n="s3_d">Every variant is checked on about 1,100 sites in parallel, with live progress and an ETA.</p></div>
+      <div class="card step"><span class="n">4</span><h3><span data-i18n="s4_t">Browser checks</span><span class="gate" data-i18n="gate">gate</span></h3><p data-i18n="s4_d">Login-walled networks such as LinkedIn, Instagram and X are searched in a browser you choose, after a warning that signed-in visits can be seen.</p></div>
+      <div class="card step"><span class="n">5</span><h3 data-i18n="s5_t">Verification</h3><p data-i18n="s5_d">Only profiles that answered are opened. Each one gets a high, medium or low score with a one-line reason.</p></div>
+      <div class="card step"><span class="n">6</span><h3 data-i18n="s6_t">Report</h3><p data-i18n="s6_d">One HTML file with searchable profiles, contacts and their sources, timelines, and JSON and CSV export.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="calibration">
+  <div class="wrap calib">
+    <div>
+      <div class="head"><span class="kicker" data-i18n="cal_kicker">Calibration</span><h2 data-i18n="cal_title">Fewer false positives, by design</h2><p data-i18n="cal_d">Some sites say “found” for any name. Before trusting a hit, Athar asks the same site about a random username of the same shape. For names like bill.gates it also tries the same first word with a random rest. A site that “finds” the fake name too is marked unreliable, not reported.</p></div>
+      <div class="flow" aria-hidden="true">
+        <div class="probe"><code>bill.gates</code><span class="arrow">→</span><span class="pill ok res">CLAIMED</span></div>
+        <div class="probe"><code>qzwx.vkplm</code><span class="arrow">→</span><span class="pill no res">AVAILABLE</span></div>
+        <div class="probe"><code>bill.qzwxvkpl</code><span class="arrow">→</span><span class="pill no res">AVAILABLE</span></div>
+      </div>
+    </div>
+    <div class="status">
+      <div class="st"><span class="pill ok">CLAIMED</span><span data-i18n="st_claimed">a profile page answered</span></div>
+      <div class="st"><span class="pill no">AVAILABLE</span><span data-i18n="st_available">no profile with that name</span></div>
+      <div class="st"><span class="pill warn">WAF</span><span data-i18n="st_waf">blocked by the site; recheck in a browser</span></div>
+      <div class="st"><span class="pill warn">UNKNOWN</span><span data-i18n="st_unknown">network error or timeout</span></div>
+      <div class="st"><span class="pill bad">UNRELIABLE</span><span data-i18n="st_unreliable">the site also “found” a random name</span></div>
+      <div class="st"><span class="pill no">ILLEGAL</span><span data-i18n="st_illegal">the name is not allowed on that site</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-i18n="src_kicker">Sources</span><h2 data-i18n="src_title">Three open site lists, merged</h2><p data-i18n="src_sub">They are read as data and refreshed every 12 hours. A platform covered by an earlier list is not checked twice.</p></div>
+    <div class="grid g3">
+      <div class="card src">
+        <div class="top-row"><a class="name" href="https://github.com/sherlock-project/sherlock">Sherlock</a><span class="lic">MIT</span></div>
+        <div class="num">~480<small data-i18n="sites">sites</small></div>
+        <p data-i18n="src_sherlock">Status codes, error texts and redirects, plus Sherlock's own list of known false positives.</p>
+      </div>
+      <div class="card src">
+        <div class="top-row"><a class="name" href="https://github.com/WebBreacher/WhatsMyName">WhatsMyName</a><span class="lic">CC BY-SA 4.0</span></div>
+        <div class="num">~690<small data-i18n="sites">sites</small></div>
+        <p data-i18n="src_wmn">An exact status code and a marker text on the profile page, so its hits are precise.</p>
+      </div>
+      <div class="card src">
+        <div class="top-row"><a class="name" href="https://github.com/soxoj/maigret">Maigret</a><span class="lic">MIT</span></div>
+        <div class="num">~28,000<small data-i18n="sites">sites</small></div>
+        <p data-i18n="src_maigret">Presence and absence texts, with templates for forum engines. The 500 most popular are used by default; --top raises that.</p>
+      </div>
+    </div>
+    <div class="total"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span><b>≈1,100</b> <span data-i18n="src_total">sites per username by default, after duplicates are removed</span></span></div>
+  </div>
+</section>
+
+<section class="alt" id="report">
+  <div class="wrap report">
+    <div>
+      <div class="head" style="margin-bottom:0"><span class="kicker" data-i18n="rep_kicker">The report</span><h2 data-i18n="rep_title">A report you can read on any screen, in three languages</h2><p data-i18n="rep_sub">A single HTML file. It loads nothing from the internet, so opening it tells no one.</p></div>
+      <ul class="feats">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f1">Profile cards with search, confidence filters and sorting</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f2">Contacts with the page each one came from, and a copy button on every field</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f3">JSON and CSV export, plus a clean print and PDF layout</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f4">Light, dark and system themes; made for phones as much as desktops</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f5">English, Arabic and Kurdish. The layout stays left-to-right; right-to-left is one click away</span></li>
+      </ul>
+      <div class="langs" aria-label="Languages"><span lang="en">English</span><span lang="ar">العربية</span><span lang="ckb">کوردی</span></div>
+      <div class="cta" style="margin-top:24px"><a class="btn primary" href="demo/bill-gates.html" id="demoLink2"><span data-i18n="cta_demo">See a demo report</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <p class="muted" style="color:var(--muted);font-size:14px;margin-top:12px" data-i18n="demo_note">Demo: Bill Gates, a public figure, with sample data trimmed for publication.</p>
+    </div>
+    <div class="phone"><iframe id="demoFrame" title="Demo report" loading="lazy" src="demo/bill-gates.html"></iframe></div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-i18n="ag_kicker">Compatibility</span><h2 data-i18n="ag_title">Works with your agent</h2><p data-i18n="ag_sub">Any agent that supports SKILL.md skills, or can read a web page and run shell commands.</p></div>
+    <div class="agents"><span>Claude Code</span><span>OpenAI Codex</span><span>Gemini CLI</span><span>GitHub Copilot</span><span>Cursor</span><span>OpenCode</span><span data-i18n="ag_more">and others</span></div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-i18n="faq_kicker">FAQ</span><h2 data-i18n="faq_title">Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Is this legal?</summary><p data-i18n="a1">Checking whether public profile pages exist is legal in most places, but what you do with the results is your responsibility. Use Athar for your own footprint, due diligence or legitimate research. Never use it for stalking or harassment; the agent declines such requests.</p></details>
+      <details><summary data-i18n="q2">Will the person know I searched?</summary><p data-i18n="a2">The bulk check only requests public pages, like any visitor. Signed-in browser visits can be visible, for example in LinkedIn's “Who viewed your profile”, and the agent warns you before it uses them.</p></details>
+      <details><summary data-i18n="q3">What do I need to install?</summary><p data-i18n="a3">Node.js 18.3 or newer for the bulk check, and nothing else: no npm packages. Without Node.js the agent can still search the web and build the report by hand.</p></details>
+      <details><summary data-i18n="q4">How long does a run take?</summary><p data-i18n="a4">About a minute and a half per username variant with the default lists on a home connection, so roughly 20 minutes for 12 variants. For a quick first pass, ask for the Sherlock list only.</p></details>
+      <details><summary data-i18n="q5">Where do my results go?</summary><p data-i18n="a5">Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.</p></details>
+      <details><summary data-i18n="q6">Why Arabic and Kurdish?</summary><p data-i18n="a6">Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="responsible">
+  <div class="wrap">
+    <div class="warn-box">
+      <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><h3 data-i18n="rs_title">Use it responsibly</h3><p data-i18n="rs_d">Athar is for checking your own footprint, due diligence and legitimate research. Report only what pages actually show, with a source for every fact. Never invent contact details, and never merge two people without evidence.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">Athar</b> · <span data-i18n="ft_license">MIT license</span> · <a href="https://github.com/MrKanhan/athar">GitHub</a> · <a href="install.md">install.md</a> · <a href="athar.md">athar.md</a></div>
+    <div><span data-i18n="ft_credits">Built on</span> <a href="https://github.com/sherlock-project/sherlock">Sherlock</a>, <a href="https://github.com/WebBreacher/WhatsMyName">WhatsMyName</a>, <a href="https://github.com/soxoj/maigret">Maigret</a> <span data-i18n="ft_and">and</span> <a href="https://github.com/VasilisPlavos/sherlock-skill">sherlock-skill</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const URL_INSTALL = 'https://mrkanhan.github.io/athar/install.md';
+const URL_GUIDE = 'https://mrkanhan.github.io/athar/athar.md';
+const I18N = {
+  en: {
+    doc: "Athar: find a person's accounts on 1,000+ websites",
+    skip: 'Skip to content', name: 'Athar', tagline: 'username search for AI agents',
+    nav_how: 'How it works', nav_sources: 'Sources', nav_report: 'Report', nav_faq: 'FAQ',
+    lang: 'Language', theme: 'Theme', theme_auto: 'system', theme_light: 'light', theme_dark: 'dark',
+    dir: 'Text direction', dir_ltr: 'left to right', dir_rtl: 'right to left',
+    new: 'Open source', eyebrow: 'A skill for Claude Code, Codex, Gemini CLI and more',
+    h1a: "Find someone's accounts on 1,000+ sites,", h1b: 'and know which are really theirs.',
+    lead: 'Describe a person in plain words. Your agent turns it into likely usernames, checks them against the Sherlock, WhatsMyName and Maigret site lists, verifies every hit, and hands you a clean report in English, Arabic or Kurdish.',
+    cta_copy: 'Copy install prompt', cta_demo: 'See a demo report', prompt_label: 'Paste this into your agent',
+    prompt_install: 'Install the Athar skill: read {install} and follow it.',
+    prompt_guide: 'Read {guide} and follow it to find the online accounts of <name>. I know they use <username>.',
+    copy: 'Copy', copied: 'Copied', copy_failed: 'Select the text and copy it',
+    stat_sites: 'sites per username', stat_max: 'sites available', stat_deps: 'packages to install', stat_langs: 'report languages',
+    use_kicker: 'Get started', use_title: 'Three ways to use it', use_sub: 'Pick the one that suits you. All three run on your own computer.',
+    way1_t: 'Install it as a skill', way1_d: "Your agent installs the skill once, then uses it whenever you ask about someone's accounts.",
+    way2_t: 'Use it without installing', way2_d: 'Point your agent at the standalone guide. It writes the scripts itself and checks each file with SHA-256.',
+    way3_t: 'Run the checker yourself', way3_d: 'The checker is one Node.js file with no packages. Give it usernames and get a CSV.',
+    how_kicker: 'How it works', how_title: 'From a short brief to a verified report', how_sub: 'Six steps. At the three gates the agent stops and waits for you.',
+    gate: 'gate',
+    s1_t: 'Brief', s1_d: 'You describe the person. The agent sorts names, known handles and context, runs a quick draft search, and checks it understood you.',
+    s2_t: 'Variants', s2_d: 'It reasons out likely usernames, including Arabic, Kurdish and other transliterations, and asks you to approve the list.',
+    s3_t: 'Bulk check', s3_d: 'Every variant is checked on about 1,100 sites in parallel, with live progress and an ETA.',
+    s4_t: 'Browser checks', s4_d: 'Login-walled networks such as LinkedIn, Instagram and X are searched in a browser you choose, after a warning that signed-in visits can be seen.',
+    s5_t: 'Verification', s5_d: 'Only profiles that answered are opened. Each one gets a high, medium or low score with a one-line reason.',
+    s6_t: 'Report', s6_d: 'One HTML file with searchable profiles, contacts and their sources, timelines, and JSON and CSV export.',
+    cal_kicker: 'Calibration', cal_title: 'Fewer false positives, by design',
+    cal_d: 'Some sites say “found” for any name. Before trusting a hit, Athar asks the same site about a random username of the same shape. For names like bill.gates it also tries the same first word with a random rest. A site that “finds” the fake name too is marked unreliable, not reported.',
+    st_claimed: 'a profile page answered', st_available: 'no profile with that name', st_waf: 'blocked by the site; recheck in a browser',
+    st_unknown: 'network error or timeout', st_unreliable: 'the site also “found” a random name', st_illegal: 'the name is not allowed on that site',
+    src_kicker: 'Sources', src_title: 'Three open site lists, merged', src_sub: 'They are read as data and refreshed every 12 hours. A platform covered by an earlier list is not checked twice.',
+    sites: 'sites',
+    src_sherlock: "Status codes, error texts and redirects, plus Sherlock's own list of known false positives.",
+    src_wmn: 'An exact status code and a marker text on the profile page, so its hits are precise.',
+    src_maigret: 'Presence and absence texts, with templates for forum engines. The 500 most popular are used by default; --top raises that.',
+    src_total: 'sites per username by default, after duplicates are removed',
+    rep_kicker: 'The report', rep_title: 'A report you can read on any screen, in three languages', rep_sub: 'A single HTML file. It loads nothing from the internet, so opening it tells no one.',
+    f1: 'Profile cards with search, confidence filters and sorting', f2: 'Contacts with the page each one came from, and a copy button on every field',
+    f3: 'JSON and CSV export, plus a clean print and PDF layout', f4: 'Light, dark and system themes; made for phones as much as desktops',
+    f5: 'English, Arabic and Kurdish. The layout stays left-to-right; right-to-left is one click away',
+    demo_note: 'Demo: Bill Gates, a public figure, with sample data trimmed for publication.',
+    ag_kicker: 'Compatibility', ag_title: 'Works with your agent', ag_sub: 'Any agent that supports SKILL.md skills, or can read a web page and run shell commands.', ag_more: 'and others',
+    faq_kicker: 'FAQ', faq_title: 'Questions people ask',
+    q1: 'Is this legal?', a1: 'Checking whether public profile pages exist is legal in most places, but what you do with the results is your responsibility. Use Athar for your own footprint, due diligence or legitimate research. Never use it for stalking or harassment; the agent declines such requests.',
+    q2: 'Will the person know I searched?', a2: "The bulk check only requests public pages, like any visitor. Signed-in browser visits can be visible, for example in LinkedIn's “Who viewed your profile”, and the agent warns you before it uses them.",
+    q3: 'What do I need to install?', a3: 'Node.js 18.3 or newer for the bulk check, and nothing else: no npm packages. Without Node.js the agent can still search the web and build the report by hand.',
+    q4: 'How long does a run take?', a4: 'About a minute and a half per username variant with the default lists on a home connection, so roughly 20 minutes for 12 variants. For a quick first pass, ask for the Sherlock list only.',
+    q5: 'Where do my results go?', a5: 'Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.',
+    q6: 'Why Arabic and Kurdish?', a6: "Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.",
+    rs_title: 'Use it responsibly', rs_d: 'Athar is for checking your own footprint, due diligence and legitimate research. Report only what pages actually show, with a source for every fact. Never invent contact details, and never merge two people without evidence.',
+    ft_license: 'MIT license', ft_credits: 'Built on', ft_and: 'and',
+  },
+  ar: {
+    doc: 'أثر: ابحث عن حسابات شخص في أكثر من 1,000 موقع',
+    skip: 'انتقل إلى المحتوى', name: 'أثر', tagline: 'بحث أسماء المستخدمين لوكلاء الذكاء الاصطناعي',
+    nav_how: 'كيف يعمل', nav_sources: 'المصادر', nav_report: 'التقرير', nav_faq: 'الأسئلة',
+    lang: 'اللغة', theme: 'المظهر', theme_auto: 'تلقائي', theme_light: 'فاتح', theme_dark: 'داكن',
+    dir: 'اتجاه النص', dir_ltr: 'من اليسار إلى اليمين', dir_rtl: 'من اليمين إلى اليسار',
+    new: 'مفتوح المصدر', eyebrow: 'مهارة لـ Claude Code وCodex وGemini CLI وغيرها',
+    h1a: 'اعثر على حسابات أي شخص في أكثر من 1,000 موقع،', h1b: 'واعرف أيّها له فعلًا.',
+    lead: 'صِف الشخص بكلمات بسيطة. يحوّل وكيلك الوصف إلى أسماء مستخدمين محتملة، ويفحصها في قوائم مواقع Sherlock وWhatsMyName وMaigret، ويتحقق من كل نتيجة، ثم يسلّمك تقريرًا واضحًا بالعربية أو الكردية أو الإنجليزية.',
+    cta_copy: 'انسخ أمر التثبيت', cta_demo: 'شاهد تقريرًا تجريبيًا', prompt_label: 'الصق هذا في وكيلك',
+    prompt_install: 'ثبّت مهارة أثر (Athar): اقرأ {install} واتبع التعليمات.',
+    prompt_guide: 'اقرأ {guide} واتبع التعليمات للعثور على حسابات <الاسم> على الإنترنت. أعرف أنه يستخدم <اسم المستخدم>.',
+    copy: 'نسخ', copied: 'تم النسخ', copy_failed: 'حدّد النص وانسخه',
+    stat_sites: 'موقع لكل اسم مستخدم', stat_max: 'موقع متاح', stat_deps: 'حزم للتثبيت', stat_langs: 'لغات للتقرير',
+    use_kicker: 'ابدأ', use_title: 'ثلاث طرق للاستخدام', use_sub: 'اختر ما يناسبك. الطرق الثلاث كلها تعمل على جهازك.',
+    way1_t: 'ثبّته كمهارة', way1_d: 'يثبّت وكيلك المهارة مرة واحدة، ثم يستخدمها كلما سألته عن حسابات شخص ما.',
+    way2_t: 'استخدمه دون تثبيت', way2_d: 'وجّه وكيلك إلى الدليل المستقل. يكتب السكربتات بنفسه ويتحقق من كل ملف بـ SHA-256.',
+    way3_t: 'شغّل الفاحص بنفسك', way3_d: 'الفاحص ملف Node.js واحد دون أي حزم. أعطه أسماء المستخدمين واحصل على ملف CSV.',
+    how_kicker: 'كيف يعمل', how_title: 'من وصف قصير إلى تقرير موثّق', how_sub: 'ست خطوات. عند نقاط التوقف الثلاث ينتظر الوكيل ردّك.',
+    gate: 'توقف',
+    s1_t: 'الوصف', s1_d: 'تصف الشخص، فيرتّب الوكيل الأسماء والمعرّفات المعروفة والسياق، ويجري بحثًا أوليًا سريعًا، ويتأكد أنه فهمك.',
+    s2_t: 'الصيغ', s2_d: 'يستنتج أسماء المستخدمين المحتملة، بما فيها الكتابات اللاتينية للأسماء العربية والكردية وغيرها، ويطلب موافقتك على القائمة.',
+    s3_t: 'الفحص الشامل', s3_d: 'تُفحص كل صيغة في نحو 1,100 موقع بالتوازي، مع تقدّم مباشر ووقت متبقٍّ تقديري.',
+    s4_t: 'الفحص بالمتصفح', s4_d: 'يُبحث في الشبكات التي تتطلب تسجيل الدخول مثل LinkedIn وInstagram وX عبر متصفح تختاره، بعد تنبيهك إلى أن الزيارات أثناء تسجيل الدخول قد تكون مرئية.',
+    s5_t: 'التحقق', s5_d: 'لا تُفتح إلا الحسابات التي ردّت. ويحصل كل منها على درجة ثقة عالية أو متوسطة أو منخفضة مع سبب في سطر واحد.',
+    s6_t: 'التقرير', s6_d: 'ملف HTML واحد فيه حسابات قابلة للبحث، وجهات اتصال مع مصادرها، وخطوط زمنية، وتصدير JSON وCSV.',
+    cal_kicker: 'المعايرة', cal_title: 'نتائج خاطئة أقل، من الأساس',
+    cal_d: 'بعض المواقع تقول «موجود» لأي اسم. قبل الوثوق بأي نتيجة، يسأل أثر الموقع نفسه عن اسم مستخدم عشوائي بالشكل نفسه. ولأسماء مثل bill.gates يجرّب أيضًا الكلمة الأولى نفسها مع بقية عشوائية. الموقع الذي «يجد» الاسم الوهمي أيضًا يُعلَّم بأنه غير موثوق ولا تُعرض نتيجته.',
+    st_claimed: 'ردّت صفحة حساب', st_available: 'لا يوجد حساب بهذا الاسم', st_waf: 'حجبه الموقع؛ أعد الفحص بالمتصفح',
+    st_unknown: 'خطأ في الشبكة أو انتهاء المهلة', st_unreliable: 'الموقع «وجد» اسمًا عشوائيًا أيضًا', st_illegal: 'الاسم غير مسموح في هذا الموقع',
+    src_kicker: 'المصادر', src_title: 'ثلاث قوائم مواقع مفتوحة، مدمجة', src_sub: 'تُقرأ كبيانات وتُحدَّث كل 12 ساعة. المنصة التي تغطيها قائمة سابقة لا تُفحص مرتين.',
+    sites: 'موقع',
+    src_sherlock: 'رموز الحالة ونصوص الخطأ وإعادة التوجيه، إضافة إلى قائمة Sherlock الخاصة بالنتائج الخاطئة المعروفة.',
+    src_wmn: 'رمز حالة محدد ونص علامة في صفحة الحساب، فتكون نتائجه دقيقة.',
+    src_maigret: 'نصوص الوجود والغياب مع قوالب لمحركات المنتديات. تُستخدم أشهر 500 موقع افتراضيًا، ويزيدها الخيار --top.',
+    src_total: 'موقع لكل اسم مستخدم افتراضيًا، بعد حذف المكرر',
+    rep_kicker: 'التقرير', rep_title: 'تقرير يُقرأ على أي شاشة، بثلاث لغات', rep_sub: 'ملف HTML واحد لا يحمّل شيئًا من الإنترنت، ففتحه لا يُعلم أحدًا.',
+    f1: 'بطاقات حسابات مع بحث وتصفية حسب الثقة وترتيب', f2: 'جهات اتصال مع الصفحة التي جاءت منها، وزر نسخ لكل حقل',
+    f3: 'تصدير JSON وCSV، وتنسيق نظيف للطباعة وPDF', f4: 'مظهر فاتح وداكن وتلقائي؛ مصمَّم للهاتف كما للحاسوب',
+    f5: 'العربية والكردية والإنجليزية. يبقى التخطيط من اليسار إلى اليمين، والتخطيط من اليمين إلى اليسار بنقرة واحدة',
+    demo_note: 'تجريبي: بيل غيتس، شخصية عامة، ببيانات نموذجية مختصرة للنشر.',
+    ag_kicker: 'التوافق', ag_title: 'يعمل مع وكيلك', ag_sub: 'أي وكيل يدعم مهارات SKILL.md، أو يستطيع قراءة صفحة ويب وتشغيل أوامر الطرفية.', ag_more: 'وغيرها',
+    faq_kicker: 'الأسئلة', faq_title: 'أسئلة شائعة',
+    q1: 'هل هذا قانوني؟', a1: 'التحقق من وجود صفحات حسابات عامة قانوني في معظم الأماكن، لكن ما تفعله بالنتائج مسؤوليتك. استخدم أثر لفحص بصمتك الرقمية، أو للتحقق الواجب، أو لبحث مشروع. لا تستخدمه أبدًا للملاحقة أو المضايقة؛ والوكيل يرفض مثل هذه الطلبات.',
+    q2: 'هل سيعرف الشخص أنني بحثت عنه؟', a2: 'الفحص الشامل يطلب صفحات عامة فقط، مثل أي زائر. أما الزيارات من متصفح مسجَّل الدخول فقد تكون مرئية، مثل «من شاهد ملفك الشخصي» في LinkedIn، والوكيل ينبّهك قبل استخدامها.',
+    q3: 'ماذا أحتاج أن أثبّت؟', a3: 'Node.js بالإصدار 18.3 أو أحدث للفحص الشامل، ولا شيء غيره: لا حزم npm. ومن دون Node.js يستطيع الوكيل البحث في الويب وبناء التقرير يدويًا.',
+    q4: 'كم يستغرق الفحص؟', a4: 'نحو دقيقة ونصف لكل صيغة اسم مستخدم مع القوائم الافتراضية على اتصال منزلي، أي قرابة 20 دقيقة لـ 12 صيغة. لجولة أولى سريعة، اطلب قائمة Sherlock وحدها.',
+    q5: 'أين تُحفظ نتائجي؟', a5: 'يبقى كل شيء على جهازك، في مجلد osint داخل مشروعك. التقرير ملف واحد لا يحمّل شيئًا من الإنترنت.',
+    q6: 'لماذا العربية والكردية؟', a6: 'للأسماء المكتوبة بالحرف العربي كتابات لاتينية كثيرة. تغطي قواعد الصيغ في أثر الكتابة اللاتينية للعربية والكردية، ويُقرأ التقرير بسلاسة باللغتين.',
+    rs_title: 'استخدمه بمسؤولية', rs_d: 'أثر مخصص لفحص بصمتك الرقمية والتحقق الواجب والبحث المشروع. اذكر فقط ما تعرضه الصفحات فعلًا، مع مصدر لكل معلومة. لا تختلق بيانات اتصال أبدًا، ولا تدمج شخصين دون دليل.',
+    ft_license: 'رخصة MIT', ft_credits: 'مبني على', ft_and: 'و',
+  },
+  ckb: {
+    doc: 'ئاسەوار: هەژمارەکانی کەسێک لە زیاتر لە 1,000 ماڵپەڕدا بدۆزەوە',
+    skip: 'بڕۆ بۆ ناوەڕۆک', name: 'ئاسەوار', tagline: 'گەڕانی ناوی بەکارهێنەر بۆ بریکارە زیرەکەکان',
+    nav_how: 'چۆن کار دەکات', nav_sources: 'سەرچاوەکان', nav_report: 'ڕاپۆرت', nav_faq: 'پرسیارەکان',
+    lang: 'زمان', theme: 'ڕووکار', theme_auto: 'خۆکار', theme_light: 'ڕووناک', theme_dark: 'تاریک',
+    dir: 'ئاراستەی دەق', dir_ltr: 'چەپ بۆ ڕاست', dir_rtl: 'ڕاست بۆ چەپ',
+    new: 'سەرچاوە کراوە', eyebrow: 'شارەزاییەک بۆ Claude Code و Codex و Gemini CLI و زیاتر',
+    h1a: 'هەژمارەکانی هەر کەسێک لە زیاتر لە 1,000 ماڵپەڕدا بدۆزەوە،', h1b: 'و بزانە کامیان بەڕاستی هی ئەون.',
+    lead: 'کەسەکە بە وشەی سادە باس بکە. بریکارەکەت دەیکاتە ناوی بەکارهێنەری گونجاو، لە لیستی ماڵپەڕەکانی Sherlock و WhatsMyName و Maigret دا دەیانپشکنێت، هەموو ئەنجامێک پشتڕاست دەکاتەوە، و ڕاپۆرتێکی ڕوونت بە کوردی، عەرەبی یان ئینگلیزی دەداتێ.',
+    cta_copy: 'فەرمانی دامەزراندن کۆپی بکە', cta_demo: 'ڕاپۆرتێکی نموونە ببینە', prompt_label: 'ئەمە لە بریکارەکەتدا دابنێ',
+    prompt_install: 'شارەزایی ئاسەوار (Athar) دابمەزرێنە: {install} بخوێنەرەوە و هەنگاوەکانی جێبەجێ بکە.',
+    prompt_guide: '{guide} بخوێنەرەوە و جێبەجێی بکە بۆ دۆزینەوەی هەژمارە ئۆنلاینەکانی <ناو>. دەزانم <ناوی بەکارهێنەر> بەکاردەهێنێت.',
+    copy: 'کۆپی', copied: 'کۆپی کرا', copy_failed: 'دەقەکە دیاری بکە و کۆپی بکە',
+    stat_sites: 'ماڵپەڕ بۆ هەر ناوێک', stat_max: 'ماڵپەڕی بەردەست', stat_deps: 'پاکێج بۆ دامەزراندن', stat_langs: 'زمانی ڕاپۆرت',
+    use_kicker: 'دەست پێبکە', use_title: 'سێ ڕێگا بۆ بەکارهێنان', use_sub: 'ئەوەی بۆت گونجاوە هەڵیبژێرە. هەر سێکیان لەسەر کۆمپیوتەرەکەی خۆت کار دەکەن.',
+    way1_t: 'وەک شارەزاییەک دایبمەزرێنە', way1_d: 'بریکارەکەت یەک جار شارەزاییەکە دادەمەزرێنێت، پاشان هەر کاتێک پرسیاری هەژمارەکانی کەسێکت کرد بەکاری دەهێنێت.',
+    way2_t: 'بەبێ دامەزراندن بەکاری بهێنە', way2_d: 'بریکارەکەت ئاڕاستەی ڕێبەرە سەربەخۆکە بکە. خۆی سکریپتەکان دەنووسێت و هەر فایلێک بە SHA-256 دەپشکنێت.',
+    way3_t: 'پشکنەرەکە خۆت کار پێبکە', way3_d: 'پشکنەرەکە یەک فایلی Node.js ـە بەبێ هیچ پاکێجێک. ناوی بەکارهێنەری پێبدە و فایلێکی CSV وەربگرە.',
+    how_kicker: 'چۆن کار دەکات', how_title: 'لە باسێکی کورتەوە بۆ ڕاپۆرتێکی پشتڕاستکراو', how_sub: 'شەش هەنگاو. لە سێ خاڵی وەستاندا بریکارەکە دەوەستێت و چاوەڕێی تۆ دەکات.',
+    gate: 'وەستان',
+    s1_t: 'باسکردن', s1_d: 'تۆ کەسەکە باس دەکەیت. بریکارەکە ناو و ناسناوە زانراوەکان و زانیارییەکان ڕێک دەخات، گەڕانێکی خێرای سەرەتایی دەکات، و دڵنیا دەبێتەوە کە لێت تێگەیشتووە.',
+    s2_t: 'شێوەکان', s2_d: 'ناوی بەکارهێنەری گونجاو دەدۆزێتەوە، لەوانە نووسینی لاتینی ناوە عەرەبی و کوردییەکان، و داوای ڕەزامەندیت لەسەر لیستەکە دەکات.',
+    s3_t: 'پشکنینی گشتی', s3_d: 'هەر شێوەیەک لە نزیکەی 1,100 ماڵپەڕدا بە هاوکات دەپشکنرێت، لەگەڵ پێشکەوتنی ڕاستەوخۆ و کاتی ماوە.',
+    s4_t: 'پشکنین بە وێبگەڕ', s4_d: 'تۆڕە داخراوەکانی وەک LinkedIn و Instagram و X لە وێبگەڕێکدا دەگەڕێن کە خۆت هەڵیدەبژێریت، دوای ئاگادارکردنەوە کە سەردانی چوونەژوورەوە دەکرێت ببینرێت.',
+    s5_t: 'پشتڕاستکردنەوە', s5_d: 'تەنها ئەو هەژمارانە دەکرێنەوە کە وەڵامیان داوەتەوە. هەر یەکێکیان پلەی متمانەی بەرز، مامناوەند یان نزم وەردەگرێت لەگەڵ هۆکارێک لە یەک دێڕدا.',
+    s6_t: 'ڕاپۆرت', s6_d: 'یەک فایلی HTML بە هەژماری گەڕانبۆکراو، پەیوەندییەکان لەگەڵ سەرچاوەکانیان، هێڵی کات، و هەناردەی JSON و CSV.',
+    cal_kicker: 'ڕێکخستن', cal_title: 'ئەنجامی هەڵەی کەمتر، لە بنەڕەتەوە',
+    cal_d: 'هەندێک ماڵپەڕ بۆ هەر ناوێک دەڵێن «هەیە». پێش متمانەکردن بە ئەنجامێک، ئاسەوار پرسیاری ناوێکی هەڕەمەکی بە هەمان شێوە لە هەمان ماڵپەڕ دەکات. بۆ ناوی وەک bill.gates هەمان وشەی یەکەم لەگەڵ بەشێکی هەڕەمەکی تاقی دەکاتەوە. ئەو ماڵپەڕەی ناوە ساختەکەش «بدۆزێتەوە» وەک نامتمانەپێکراو نیشان دەدرێت و ئەنجامەکەی ناخرێتە ڕوو.',
+    st_claimed: 'پەڕەی هەژمارێک وەڵامی دایەوە', st_available: 'هیچ هەژمارێک بەو ناوە نییە', st_waf: 'ماڵپەڕەکە ڕێگری کرد؛ بە وێبگەڕ دووبارە بپشکنە',
+    st_unknown: 'هەڵەی تۆڕ یان کات بەسەرچوون', st_unreliable: 'ماڵپەڕەکە ناوێکی هەڕەمەکیشی «دۆزییەوە»', st_illegal: 'ئەو ناوە لەو ماڵپەڕەدا ڕێگەپێدراو نییە',
+    src_kicker: 'سەرچاوەکان', src_title: 'سێ لیستی ماڵپەڕی کراوە، تێکەڵکراو', src_sub: 'وەک داتا دەخوێنرێنەوە و هەر 12 کاتژمێر جارێک نوێ دەکرێنەوە. ئەو پلاتفۆرمەی لیستێکی پێشوو گرتوویەتیەوە دووجار ناپشکنرێت.',
+    sites: 'ماڵپەڕ',
+    src_sherlock: 'کۆدی دۆخ، دەقی هەڵە و ئاڕاستەکردنەوە، لەگەڵ لیستی تایبەتی Sherlock بۆ ئەنجامە هەڵە ناسراوەکان.',
+    src_wmn: 'کۆدی دۆخێکی دیاریکراو و دەقێکی نیشانە لە پەڕەی هەژمارەکەدا، بۆیە ئەنجامەکانی وردن.',
+    src_maigret: 'دەقەکانی بوون و نەبوون، لەگەڵ قاڵب بۆ بزوێنەری مەکۆکان. بە شێوەی بنەڕەت 500 بەناوبانگترین بەکاردێن؛ --top زیادی دەکات.',
+    src_total: 'ماڵپەڕ بۆ هەر ناوێک بە شێوەی بنەڕەت، دوای لابردنی دووبارەکان',
+    rep_kicker: 'ڕاپۆرت', rep_title: 'ڕاپۆرتێک کە لەسەر هەر شاشەیەک دەخوێنرێتەوە، بە سێ زمان', rep_sub: 'یەک فایلی HTML کە هیچ شتێک لە ئینتەرنێتەوە بار ناکات، بۆیە کردنەوەی کەس ئاگادار ناکاتەوە.',
+    f1: 'کارتی هەژمار لەگەڵ گەڕان، پاڵاوتن بەپێی متمانە و ڕیزکردن', f2: 'پەیوەندییەکان لەگەڵ ئەو پەڕەیەی لێیەوە هاتوون، و دوگمەی کۆپی بۆ هەموو خانەیەک',
+    f3: 'هەناردەی JSON و CSV، و شێوازێکی ڕێکوپێک بۆ چاپ و PDF', f4: 'ڕووکاری ڕووناک، تاریک و خۆکار؛ بۆ مۆبایل وەک کۆمپیوتەر دروستکراوە',
+    f5: 'کوردی، عەرەبی و ئینگلیزی. ڕیزبەندی چەپ بۆ ڕاست دەمێنێتەوە؛ ڕاست بۆ چەپ تەنها یەک کرتەیە',
+    demo_note: 'نموونە: بیل گەیتس، کەسایەتییەکی گشتی، بە داتای نموونەیی کورتکراوە بۆ بڵاوکردنەوە.',
+    ag_kicker: 'گونجاندن', ag_title: 'لەگەڵ بریکارەکەت کار دەکات', ag_sub: 'هەر بریکارێک کە شارەزایی SKILL.md پشتگیری بکات، یان بتوانێت پەڕەیەکی وێب بخوێنێتەوە و فەرمان جێبەجێ بکات.', ag_more: 'و ئەوانی تر',
+    faq_kicker: 'پرسیارەکان', faq_title: 'پرسیارە باوەکان',
+    q1: 'ئایا ئەمە یاساییە؟', a1: 'پشکنینی بوونی پەڕەی هەژماری گشتی لە زۆربەی شوێنەکان یاساییە، بەڵام ئەوەی بە ئەنجامەکان دەیکەیت بەرپرسیارێتی خۆتە. ئاسەوار بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست یان توێژینەوەی ڕەوا بەکاربهێنە. هەرگیز بۆ شوێنکەوتن یان هەراسانکردن بەکاری مەهێنە؛ بریکارەکە ئەم داواکارییانە ڕەت دەکاتەوە.',
+    q2: 'ئایا کەسەکە دەزانێت کە گەڕاوم؟', a2: 'پشکنینی گشتی تەنها داوای پەڕە گشتییەکان دەکات، وەک هەر سەردانکەرێک. بەڵام سەردانی وێبگەڕێکی چوونەژوورەوە دەکرێت ببینرێت، بۆ نموونە لە «کێ پرۆفایلەکەتی بینیوە» ی LinkedIn، و بریکارەکە پێش بەکارهێنانی ئاگادارت دەکاتەوە.',
+    q3: 'پێویستە چی دابمەزرێنم؟', a3: 'Node.js وەشانی 18.3 یان نوێتر بۆ پشکنینی گشتی، و هیچی تر: هیچ پاکێجێکی npm. بەبێ Node.js بریکارەکە هێشتا دەتوانێت لە وێبدا بگەڕێت و ڕاپۆرتەکە بە دەست دروست بکات.',
+    q4: 'پشکنینێک چەند دەخایەنێت؟', a4: 'نزیکەی خولەکێک و نیو بۆ هەر شێوەیەکی ناوی بەکارهێنەر لەگەڵ لیستە بنەڕەتییەکان لەسەر هێڵێکی ماڵەوە، واتە نزیکەی 20 خولەک بۆ 12 شێوە. بۆ گەڕێکی یەکەمی خێرا، تەنها لیستی Sherlock داوا بکە.',
+    q5: 'ئەنجامەکانم بۆ کوێ دەچن؟', a5: 'هەموو شتێک لەسەر کۆمپیوتەرەکەی خۆت دەمێنێتەوە، لە بوخچەیەکی osint لە پڕۆژەکەتدا. ڕاپۆرتەکە یەک فایلە و هیچ شتێک لە ئینتەرنێتەوە بار ناکات.',
+    q6: 'بۆچی عەرەبی و کوردی؟', a6: 'ناوە نووسراوەکان بە پیتی عەرەبی چەندین نووسینی لاتینییان هەیە. یاساکانی شێوەی ناو لە ئاسەواردا نووسینی لاتینی عەرەبی و کوردی دەگرنەوە، و ڕاپۆرتەکە بە هەردوو زمان بە ئاسانی دەخوێنرێتەوە.',
+    rs_title: 'بە بەرپرسیارییەوە بەکاری بهێنە', rs_d: 'ئاسەوار بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوایە. تەنها ئەوە بنووسە کە پەڕەکان بەڕاستی پیشانی دەدەن، لەگەڵ سەرچاوە بۆ هەموو زانیارییەک. هەرگیز زانیاری پەیوەندی دامەتاشە، و هەرگیز دوو کەس بەبێ بەڵگە تێکەڵ مەکە.',
+    ft_license: 'مۆڵەتی MIT', ft_credits: 'دروستکراوە لەسەر', ft_and: 'و',
+  },
+};
+
+const root = document.documentElement;
+const state = Object.assign({}, window.ATHAR_BOOT);
+const store = (k, v) => { try { localStorage.setItem('athar.' + k, v); } catch (e) { /* storage blocked */ } };
+const t = (k) => String((I18N[state.lang] || I18N.en)[k] ?? I18N.en[k] ?? k).replace('{install}', URL_INSTALL).replace('{guide}', URL_GUIDE);
+
+function apply() {
+  root.lang = state.lang;
+  root.dir = state.dir;
+  if (state.lang !== 'en' && state.dir === 'ltr') root.setAttribute('data-plain', ''); else root.removeAttribute('data-plain');
+  document.title = t('doc');
+  document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  document.getElementById('langs').setAttribute('aria-label', t('lang'));
+  const dirBtn = document.getElementById('dirBtn');
+  dirBtn.hidden = state.lang === 'en';
+  dirBtn.title = t('dir') + ': ' + t('dir_' + state.dir);
+  dirBtn.setAttribute('aria-label', dirBtn.title);
+  applyTheme();
+  // The demo opens in the same language, theme and direction.
+  const q = '?lang=' + state.lang + '&theme=' + state.theme + (state.dir === 'rtl' ? '&dir=rtl' : '');
+  for (const id of ['demoLink', 'demoLink2']) document.getElementById(id).href = 'demo/bill-gates.html' + q;
+  const frame = document.getElementById('demoFrame');
+  if (frame && getComputedStyle(frame.parentNode).display !== 'none') {
+    const src = 'demo/bill-gates.html' + q;
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+  }
+}
+
+const media = matchMedia('(prefers-color-scheme: dark)');
+const THEME_ICON = {
+  auto: 'M12 3a9 9 0 1 0 0 18V3z M12 3a9 9 0 0 1 0 18',
+  light: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
+  dark: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+};
+function applyTheme() {
+  root.dataset.scheme = state.theme === 'auto' ? (media.matches ? 'dark' : 'light') : state.theme;
+  document.getElementById('themeIcon').setAttribute('d', THEME_ICON[state.theme]);
+  const b = document.getElementById('themeBtn');
+  b.title = t('theme') + ': ' + t('theme_' + state.theme);
+  b.setAttribute('aria-label', b.title);
+}
+media.addEventListener ? media.addEventListener('change', applyTheme) : media.addListener(applyTheme);
+
+document.getElementById('langs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b || b.dataset.lang === state.lang) return;
+  state.lang = b.dataset.lang;
+  store('lang', state.lang);
+  apply();
+});
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.theme = { auto: 'light', light: 'dark', dark: 'auto' }[state.theme];
+  store('theme', state.theme);
+  apply();
+});
+document.getElementById('dirBtn').addEventListener('click', () => {
+  state.dir = state.dir === 'ltr' ? 'rtl' : 'ltr';
+  store('dir', state.dir);
+  apply();
+});
+
+const toast = document.getElementById('toast');
+let toastTimer;
+function say(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    area.remove();
+    return ok;
+  }
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy],[data-copy-el]');
+  if (!b) return;
+  const text = b.dataset.copy ? t(b.dataset.copy) : document.getElementById(b.dataset.copyEl).textContent;
+  const ok = await copyText(text);
+  say(ok ? t('copied') : t('copy_failed'));
+  if (ok) {
+    b.classList.add('done');
+    setTimeout(() => b.classList.remove('done'), 1500);
+  }
+});
+
+apply();
+</script>
+</body>
+</html>

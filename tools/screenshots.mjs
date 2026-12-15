@@ -1,4 +1,4 @@
-// Capture README screenshots of the site, the demo report and the dashboard with the locally installed Chrome
+// Capture README screenshots of the site and the demo report (and the social card, site/og.png) with the local Chrome
 // (or Edge). Dev only: needs `npm install` for playwright-core. Usage: node tools/screenshots.mjs [--only name] [--out dir]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,9 @@ const file = (rel, query = '') => `${pathToFileURL(path.join(ROOT, rel)).href}${
 const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
 const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
-/** name -> [url, context options, full page?, clip height] */
+const OG = { viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 };
+
+/** name -> [url, context options, full page?, destination (default: <out>/<name>.png)] */
 export const SHOTS = {
   'report-desktop-en': [file('site/demo/bill-gates.html', '?lang=en&theme=light'), DESKTOP, false],
   'report-desktop-dark': [file('site/demo/bill-gates.html', '?lang=en&theme=dark'), DESKTOP, false],
@@ -34,6 +36,7 @@ export const SHOTS = {
   'site-desktop-dark': [file('site/index.html', '?lang=en&theme=dark'), DESKTOP, false],
   'site-mobile-ar': [file('site/index.html', '?lang=ar&theme=light'), MOBILE, false],
   'site-mobile-ckb': [file('site/index.html', '?lang=ckb&theme=dark'), MOBILE, false],
+  og: [file('tools/og-card.html'), OG, false, path.join(ROOT, 'site', 'og.png')],
 };
 
 const browser = await (async () => {
@@ -48,14 +51,14 @@ const browser = await (async () => {
 
 fs.mkdirSync(values.out, { recursive: true });
 const extra = globalThis.ATHAR_EXTRA_SHOTS || {};
-for (const [name, [url, opts, full]] of Object.entries({ ...SHOTS, ...extra })) {
+for (const [name, [url, opts, full, target]] of Object.entries({ ...SHOTS, ...extra })) {
   if (values.only && !name.includes(values.only)) continue;
   if (url.startsWith('file:') && !fs.existsSync(fileURLToPath(url.split('?')[0]))) continue;
   const ctx = await browser.newContext({ ...opts, colorScheme: url.includes('theme=dark') ? 'dark' : 'light', reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(400);
-  const dest = path.join(values.out, `${name}.png`);
+  const dest = target || path.join(values.out, `${name}.png`);
   await page.screenshot({ path: dest, fullPage: Boolean(full) });
   console.log(path.relative(ROOT, dest));
   await ctx.close();

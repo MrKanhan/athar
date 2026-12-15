@@ -25,6 +25,6 @@ The first release of Athar: a skill that lets an AI agent find a person's accoun
 
 ### Agents and website
 
-- Install prompt (`install.md`) for Codex, Gemini CLI, Claude Code, GitHub Copilot, Cursor, OpenCode and other agents that read `SKILL.md` skills.
+- Install prompt (`install.md`) for Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode and other agents that read `SKILL.md` skills.
 - Standalone guide (`athar.md`) that runs without installing anything. Every script is inlined and checked with SHA-256.
 - Website in English, Arabic and Kurdish, with a live demo report: https://mrkanhan.github.io/athar/

@@ -22,6 +22,8 @@ The lists are merged in priority order: Sherlock, then WhatsMyName, then Maigret
 | `--top 2000` | ~2,450 | ~50 min |
 | `--top 0` (every Maigret site) | ~27,000 | hours; only for one or two variants |
 
+`--nsfw` adds every adult site in the chosen lists, about 420 across all three (Maigret's are kept even past `--top`): the default run becomes about 1,480 sites.
+
 Each row in `results.csv` names its list in the `source` column, and the report shows how many sites came from each.
 
 ## Rules the checker applies

@@ -58,7 +58,8 @@ Type a name and what you know about the person, and watch the accounts come in.
 | | On the website | On your computer |
 |---|---|---|
 | **Open it** | [mrkanhan.github.io/athar/#search](https://mrkanhan.github.io/athar/#search) | `node skills/athar/scripts/serve.mjs` |
-| **Sites per username** | 28 whose public APIs answer web pages, plus a name search on 6 | about 1,100 (Sherlock, WhatsMyName, Maigret), up to 2,400 in deep mode |
+| **Sites per username** | 28 whose public APIs answer web pages, plus a name search on 6 | about 1,100 (Sherlock, WhatsMyName, Maigret), 2,400 in deep mode, about 27,000 in everything mode |
+| **Adult sites** | none: no adult site lets a web page ask it | optional: tick **Include adult sites** for all of them, about 420 |
 | **Calibration** | not needed: each API says plainly whether an account exists | yes, as in `check.mjs` |
 | **Who sends the requests** | your browser, straight to each site | your computer, straight to each site |
 
@@ -77,7 +78,7 @@ Both work the same way:
   </tr>
 </table>
 
-`serve.mjs` listens on 127.0.0.1 only and answers only its own page: other websites, other host names and plain form posts are refused. Options: `--port`, `--no-open`, `--source`, `--top`, `--data`, `--proxy`, `--workers`, `--timeout`.
+`serve.mjs` listens on 127.0.0.1 only and answers only its own page: other websites, other host names and plain form posts are refused. Options: `--port`, `--no-open`, `--source`, `--top`, `--nsfw` (tick adult sites when the page opens), `--data`, `--proxy`, `--workers`, `--timeout`.
 
 ## Why Athar
 
@@ -229,7 +230,7 @@ node skills/athar/scripts/check.mjs [usernames ...] [options]
 | `--top N` | Maigret sites to include, most popular first (default 500; `0` = all) |
 | `--site NAME` | only this site (repeatable); also lifts the NSFW, exclusion and search-page filters for it |
 | `--data FILE` | a local site list in any of the three formats (repeatable) |
-| `--nsfw` | include adult sites |
+| `--nsfw` | include adult sites: every one in the chosen lists, also past `--top` |
 | `--proxy URL` | route everything through an HTTP(S) proxy (`HTTPS_PROXY` / `NO_PROXY` are honoured too) |
 | `--timeout S` / `--workers N` | per-request timeout (20) and parallel requests (20) |
 | `--log FILE` | progress and findings as UTF-8, for agents reading it in the background |

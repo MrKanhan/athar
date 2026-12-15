@@ -213,4 +213,36 @@ describe('interrupt', () => {
     assert.match(read(log), /PARTIAL: 1\/2 checked/);
     assert.equal(parseCsv(read(csv)).length, 1);
   });
+
+  // check.mjs runs the check in a child process (see relaunch()). On POSIX nothing ends that child when the parent is
+  // killed outright, so the child must notice and stop by itself. (Windows ends it together with the parent.)
+  test('a hard-killed parent leaves no run behind', { skip: process.platform === 'win32' && 'Windows ends the child with the parent' }, async (t) => {
+    const base = await serve(t, (req, res) => {
+      if (req.url.includes('/slow/')) return; // never answers
+      res.writeHead(404).end();
+    });
+    const dir = tmpDir(t);
+    const data = path.join(dir, 'data.json');
+    fs.writeFileSync(data, JSON.stringify({
+      Fast: { url: `${base}/fast/{}`, errorType: 'status_code' },
+      Slow: { url: `${base}/slow/{}`, errorType: 'status_code' },
+    }));
+    const csv = path.join(dir, 'r.csv');
+    const log = path.join(dir, 'c.log');
+    const { spawn } = await import('node:child_process');
+    const { cleanEnv, script } = await import('./helpers.mjs');
+    const env = cleanEnv();
+    delete env.UV_THREADPOOL_SIZE; // take the relaunch path
+    const parent = spawn(process.execPath, [script('check'), 'alice', '--data', data, '--out', csv, '--log', log, '--timeout', '60'], { env, stdio: 'ignore' });
+    await new Promise((resolve) => {
+      const poll = setInterval(() => {
+        if (fs.existsSync(log) && read(log).includes('check.mjs')) { clearInterval(poll); setTimeout(resolve, 300); }
+      }, 50);
+    });
+    parent.kill('SIGKILL');
+    const deadline = Date.now() + 10000;
+    while (!(fs.existsSync(csv) && read(log).includes('PARTIAL')) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 100));
+    assert.match(read(log), /PARTIAL: 1\/2 checked/);
+    assert.equal(parseCsv(read(csv)).length, 1);
+  });
 });

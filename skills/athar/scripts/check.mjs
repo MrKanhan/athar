@@ -1085,7 +1085,7 @@ function run() {
  */
 function relaunch() {
   const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
-    stdio: 'inherit', env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
+    stdio: ['inherit', 'inherit', 'inherit', 'ipc'], env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
   });
   // Pass on signals sent to this process alone (e.g. kill <pid>). Windows has none to pass on: Ctrl-C reaches the
   // child through the shared console, and kill() there would end it without writing the partial results.
@@ -1102,7 +1102,22 @@ function relaunch() {
   child.on('exit', (code, signal) => process.exit(code ?? (signal ? 128 + (os.constants.signals[signal] || 0) : 1)));
 }
 
+/**
+ * In the child of relaunch(): stop when the parent is gone, e.g. killed with SIGKILL, so no run is left behind.
+ * A run in progress writes its partial results, as on Ctrl-C. (Windows ends the child with the parent anyway.)
+ */
+function watchParent() {
+  if (!process.send) return; // not started with an IPC channel
+  process.channel?.unref(); // the channel must not keep this process alive
+  process.on('disconnect', () => {
+    if (process.listenerCount('SIGINT')) process.emit('SIGINT', 'SIGINT');
+    else process.exit(130);
+  });
+}
+
 if (isMain()) {
-  if (process.env.UV_THREADPOOL_SIZE) run(); // already relaunched, or set by the user
-  else relaunch();
+  if (process.env.UV_THREADPOOL_SIZE) { // already relaunched, or set by the user
+    watchParent();
+    run();
+  } else relaunch();
 }

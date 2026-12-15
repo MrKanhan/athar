@@ -970,7 +970,7 @@
   o.deeper = h('section', { class: 'as-block' }, LOCAL ? null : h('h3', { 'data-s': 'deeper' }), LOCAL ? null : h('p', { class: 'as-hint', 'data-s': 'deeper_sub' }), o.deeperBody);
   o.wcards = h('div', { class: 'as-cards' });
   o.wnote = h('p', { class: 'as-hint', hidden: true });
-  o.who = h('section', { class: 'as-block', hidden: true },
+  o.who = h('section', { class: 'as-block as-who', hidden: true },
     h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'who' })), h('p', { class: 'as-hint', 'data-s': 'who_sub' }), o.wnote, o.wcards);
   o.round2 = h('p', { class: 'as-hint', hidden: true });
   o.out = h('div', { class: 'as-out', hidden: true }, o.progress, o.accounts, o.round2, o.who, o.people, o.manual, o.deeper);
@@ -1433,9 +1433,13 @@
     const people = ids.map((id) => r.json?.entities?.[id]).map((e) => (e ? wdPerson(e, lang, { adult: run.adult }) : null)).filter(Boolean).slice(0, 4);
     for (const p of people) p.exact = exact.has(p.id);
     if (!people.length || signal.aborted) return;
-    // The Wikipedia summary says more than Wikidata's one line, for telling namesakes apart.
+    // The Wikipedia summary says more than Wikidata's one line, for telling namesakes apart. It is read in the
+    // description's language, not the page's: an English description finds nothing in an Arabic article.
+    const said = run.desc || '';
+    const textLang = !said ? lang : !ARABIC.test(said) ? 'en' : SORANI.test(said) ? 'ckb' : 'ar';
+    const order = [...new Set([textLang, ...(textLang === 'ckb' ? ['ar'] : []), lang, 'en', 'ar', 'ckb'])];
     await Promise.all(people.map(async (p) => {
-      const wiki = [lang, 'en', 'ar', 'ckb'].find((l) => p.wiki[l]);
+      const wiki = order.find((l) => p.wiki[l]);
       if (!wiki) return;
       const s = await get(`https://${wiki}.wikipedia.org/api/rest_v1/page/summary/${enc(p.wiki[wiki].replace(/ /g, '_'))}`, signal);
       if (s.status !== 200 || !s.json) return;
@@ -1766,6 +1770,7 @@
 .as-chip.as-chip-wd{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 55%,transparent)}
 .as-mlinks a.as-mfound{color:var(--ok,#15803d);display:inline-flex;align-items:center;gap:3px}
 .as-mlinks a.as-mfound svg.i{width:14px;height:14px}
+.as-who .as-cards{align-items:start}
 .as-person.as-best{border-color:color-mix(in srgb,var(--ok,#15803d) 55%,var(--line))}
 .as-person .as-links a{white-space:nowrap}
 .as-chips{display:contents}

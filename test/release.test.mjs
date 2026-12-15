@@ -206,7 +206,9 @@ describe('build-release', () => {
     const archive = path.join(out, 'athar-skill.zip');
     const dest = tmpDir(t);
     let r = spawnSync('unzip', ['-q', archive, '-d', dest], { encoding: 'utf8' });
-    if (r.error && process.platform === 'win32') r = spawnSync('tar', ['-xf', archive, '-C', dest], { encoding: 'utf8' });
+    // Windows' own tar.exe (bsdtar) reads zips; a GNU tar earlier on PATH (Git for Windows) does not.
+    const winTar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+    if (r.error && process.platform === 'win32' && fs.existsSync(winTar)) r = spawnSync(winTar, ['-xf', archive, '-C', dest], { encoding: 'utf8' });
     if (r.error) {
       t.skip('no unzip tool');
       return;

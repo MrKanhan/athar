@@ -12,7 +12,7 @@ The first release of Athar: a skill that lets an AI agent find a person's accoun
 - Three open site lists, merged and de-duplicated: Sherlock (~480 sites), WhatsMyName (~690) and Maigret (~28,000, the 500 most popular by default). About 1,100 sites per username.
 - Calibration against a random username of the same shape, plus a prefix recheck for names like `bill.gates`, so sites that "find" any name are marked `UNRELIABLE` instead of reported.
 - General search pages are skipped (archive.org search, Zenodo, OP.GG summoner search and about 30 more), because a hit there is not an account.
-- Live progress with an ETA. Ctrl-C (or a killed parent) writes the finished rows and marks the run `PARTIAL`.
+- Live progress with an ETA. Ctrl-C writes the finished rows and marks the run `PARTIAL`; on Linux and macOS, so does a killed parent process.
 - A bigger DNS thread pool, so dead domains no longer stall other requests (a full run of one username: 3m56s → 2m59s).
 - Proxy support (`--proxy`, `HTTPS_PROXY`, `NO_PROXY`), offline lists (`--data`), a 12-hour cache, and UTF-8 logs that agents can read in the background.
 

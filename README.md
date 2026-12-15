@@ -9,6 +9,7 @@
 An open-source skill for AI agents. You describe a person in plain words. Your agent builds likely usernames, checks them against three open site lists, verifies every hit, and writes a self-contained report in **English, Arabic or Kurdish**.
 
 [![Tests](https://github.com/MrKanhan/athar/actions/workflows/pages.yml/badge.svg)](https://github.com/MrKanhan/athar/actions/workflows/pages.yml)
+[![Latest release](https://img.shields.io/github/v/release/MrKanhan/athar?color=16a34a)](https://github.com/MrKanhan/athar/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5)](LICENSE)
 ![Node.js 18.3+](https://img.shields.io/badge/node-18.3%2B-339933?logo=nodedotjs&logoColor=white)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-7c3aed)
@@ -108,7 +109,11 @@ Paste this into your agent:
 Install the Athar skill: read https://mrkanhan.github.io/athar/install.md and follow it.
 ```
 
-The agent asks whether to install for this project or for all projects, downloads `skills/athar` into its skills folder and checks the install. Then ask, in any of the three languages:
+The agent asks whether to install for this project or for all projects, downloads `skills/athar` into its skills folder and checks the install.
+
+To install by hand instead, download **[athar-skill.zip](https://github.com/MrKanhan/athar/releases/latest/download/athar-skill.zip)** from the [latest release](https://github.com/MrKanhan/athar/releases/latest) and unzip it into your agent's skills folder (the folders for each agent are listed in [install.md](install.md)). It holds the `athar` folder, ready to use. `SHA256SUMS.txt` in the release lets you check the download.
+
+Then ask, in any of the three languages:
 
 ```text
 Find the online accounts of <name>. I know they use <username>.
@@ -246,20 +251,23 @@ site/                        the website, published to GitHub Pages
 ├── index.html               landing page (EN / AR / KU)
 ├── athar.md, install.md     generated; served for agents
 └── demo/                    the demo report
-tools/                       build-standalone.mjs, screenshots.mjs, og-card.html
+tools/                       build-standalone.mjs, build-release.mjs, screenshots.mjs, og-card.html
 test/                        node:test suites with local HTTP servers, no network needed
 ```
 
 ## Development
 
 ```bash
-npm test                              # ~125 tests, about 5 s, no npm install needed
+npm test                              # ~140 tests, about 5 s, no npm install needed
 node tools/build-standalone.mjs       # regenerate site/athar.md and site/install.md
 node tools/build-standalone.mjs --check
+node tools/build-release.mjs          # dist/: athar-skill.zip, athar.md, install.md, SHA256SUMS.txt
 npm install && npm run screenshots    # README screenshots and site/og.png (uses your local Chrome or Edge)
 ```
 
 The tests start local HTTP servers that imitate all three list formats, so they never touch the internet. CI runs them on Node 18, 20, 22 and 24 on Linux and on Windows, checks that generated files are fresh, and deploys `site/` to GitHub Pages. A separate workflow runs them on macOS.
+
+To release, set the new version in `package.json`, `check.mjs` and `render_report.mjs`, add it to [CHANGELOG.md](CHANGELOG.md), and push a tag such as `v1.0.1`. The release workflow refuses a tag that does not match, runs the tests, builds `dist/` reproducibly (the zip is dated by the tagged commit) and publishes the files on the release page.
 
 ## FAQ
 

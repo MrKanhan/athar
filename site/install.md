@@ -43,7 +43,7 @@ git -C <tmp>/athar sparse-checkout set skills/athar
 
 Copy `<tmp>/athar/skills/athar` to `<skills folder>/athar`, then delete `<tmp>/athar`.
 
-**b) Zip:** download https://github.com/MrKanhan/athar/archive/refs/heads/main.zip and extract `athar-main/skills/athar` to `<skills folder>/athar`.
+**b) Zip:** download https://github.com/MrKanhan/athar/releases/latest/download/athar-skill.zip and extract it into `<skills folder>`: it holds the `athar` folder. If that link fails, use https://github.com/MrKanhan/athar/archive/refs/heads/main.zip and extract `athar-main/skills/athar` to `<skills folder>/athar`.
 
 **c) File by file:** download each file below from `https://raw.githubusercontent.com/MrKanhan/athar/main/skills/athar/<file>` to `<skills folder>/athar/<file>`.
 

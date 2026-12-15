@@ -1,35 +1,38 @@
 {
-  "name": "sherlock-skill-node",
+  "name": "athar",
   "version": "1.0.0",
-  "description": "Find a person's accounts across ~450 websites with your AI agent. A zero-dependency Node.js port of sherlock-skill with a multilingual, mobile-friendly report.",
+  "description": "Athar (أثر, 'trace'): find a person's accounts across 1,000+ websites with your AI agent. Zero-dependency Node.js; Sherlock, WhatsMyName and Maigret site lists; multilingual, mobile-friendly report.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "MrKanhan",
-  "homepage": "https://mrkanhan.github.io/sherlock-skill-node/",
+  "homepage": "https://mrkanhan.github.io/athar/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MrKanhan/sherlock-skill-node.git"
+    "url": "git+https://github.com/MrKanhan/athar.git"
   },
   "bugs": {
-    "url": "https://github.com/MrKanhan/sherlock-skill-node/issues"
+    "url": "https://github.com/MrKanhan/athar/issues"
   },
   "keywords": [
     "osint",
-    "sherlock",
     "username",
+    "username-search",
     "agent-skill",
-    "claude-code",
-    "skill",
-    "social-media",
-    "digital-footprint"
+    "ai-agents",
+    "sherlock",
+    "whatsmyname",
+    "maigret",
+    "digital-footprint",
+    "arabic",
+    "kurdish"
   ],
   "engines": {
     "node": ">=18.3"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node skills/sherlock/scripts/check.mjs",
-    "report": "node skills/sherlock/scripts/render_report.mjs"
+    "check": "node skills/athar/scripts/check.mjs",
+    "report": "node skills/athar/scripts/render_report.mjs"
   }
 }

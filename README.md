@@ -1,5 +1,5 @@
-# sherlock-skill-node
+# Athar · أثر · ئاسەوار
 
-Find a person's accounts across ~450 websites with your AI agent. A zero-dependency Node.js port of [sherlock-skill](https://github.com/VasilisPlavos/sherlock-skill), with a multilingual (English · العربية · کوردی), mobile-friendly report.
+**Athar** ("trace" in Arabic) helps your AI agent find where a person exists online. It checks usernames across **1,000+ websites** from three open site lists (Sherlock, WhatsMyName and Maigret), filters false positives, verifies which profiles really belong to the person, and produces a report you can read in English, Arabic or Kurdish.
 
-> Work in progress: the port is being built step by step. See the commit history.
+> 🚧 Being built step by step. Follow the commit history.

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0 (2026-12-15)
+
+Live search: type a name and what you know, and watch the accounts come in.
+
+### Live search on the website
+
+- A search section on https://mrkanhan.github.io/athar/: a name, a description and any known usernames become likely usernames (with Latin spellings for Arabic and Kurdish names), which you can edit before you search.
+- Your browser asks 28 sites whose public APIs answer web pages (GitHub, GitLab, Bluesky, four Mastodon servers, Hugging Face, Gravatar, Keybase, Hacker News, Lichess and more), and searches 6 sites by name. There is no server in between, and nothing is stored.
+- Each profile shows its photo, name, bio and links, with a **high**, **medium** or **low** score and the reasons: the name matches, a word from your description appears, or it is a username you gave.
+- Links for the networks that hide profiles from automated checks (Instagram, X, TikTok, Facebook, LinkedIn and more), by username and by name.
+- JSON and CSV downloads, and a ready-made command and agent prompt for the full check.
+
+### Live search on your computer (`serve.mjs`)
+
+- `node skills/athar/scripts/serve.mjs` opens the same page on http://127.0.0.1:7117 and runs the full check behind it: the Sherlock, WhatsMyName and Maigret lists with calibration, about 1,100 sites per username. Possible hits appear as they are found and are confirmed or dropped once calibration ends.
+- Quick (Sherlock only), standard and deep (about 2,400 sites) modes. Sites with a public API are filled in with the profile's photo and details.
+- Only the page it serves can start a search: other websites, other host names (DNS rebinding) and form posts are refused.
+- Zero dependencies, like the rest of Athar.
+
 ## 1.0.0 (2026-12-15)
 
 The first release of Athar: a skill that lets an AI agent find a person's accounts across 1,000+ websites, verify which ones are really theirs, and write a report in English, Arabic or Kurdish.

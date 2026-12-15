@@ -14,7 +14,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
 export const FALLBACK = 'https://raw.githubusercontent.com/sherlock-project/sherlock/master/sherlock_project/resources/data.json';
 export const EXCLUSIONS = 'https://raw.githubusercontent.com/sherlock-project/sherlock/refs/heads/exclusions/false_positive_exclusions.txt';

@@ -63,6 +63,8 @@ Use `--log` rather than shell redirection. **Never kill the run** (no `kill`, `t
 
 Read progress with `tail -n 3 "<OUT>/check.log"` (PowerShell: `Get-Content "<OUT>/check.log" -Tail 3`). The log shows `[?]` potential findings as they arrive, and every 5 s a line like `progress 4120/13400 (30%)  13 req/s  ETA 11m55s  potential findings 9`. Pass the ETA on to the user.
 
+If the user would rather watch the search themselves in a browser, start `node "<SKILL_DIR>/scripts/serve.mjs"` in the background instead. It opens a local page (http://127.0.0.1:7117) where they type the name and what they know, and the same check runs with results arriving live. It does not write `results.csv`; the page offers JSON and CSV downloads.
+
 Potential findings can still turn out `UNRELIABLE`. Use the final `[+]` list after "Findings (after calibration)". Hits that could not be fully verified (a blocked recheck, or a run stopped with Ctrl-C) move to `UNKNOWN`, and the header says how many. Only a stopped run is marked `PARTIAL`.
 
 Options (`references/sources.md` has more on the lists):

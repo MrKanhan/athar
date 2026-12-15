@@ -1,6 +1,6 @@
 {
   "name": "athar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Athar (أثر, 'trace'): find a person's accounts across 1,000+ websites with your AI agent. Zero-dependency Node.js; Sherlock, WhatsMyName and Maigret site lists; multilingual, mobile-friendly report.",
   "private": true,
   "type": "module",
@@ -34,6 +34,7 @@
     "test": "node --test test/*.test.mjs",
     "check": "node skills/athar/scripts/check.mjs",
     "report": "node skills/athar/scripts/render_report.mjs",
+    "serve": "node skills/athar/scripts/serve.mjs",
     "build": "node tools/build-standalone.mjs",
     "release": "node tools/build-release.mjs",
     "screenshots": "node tools/screenshots.mjs"

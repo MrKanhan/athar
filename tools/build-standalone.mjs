@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate site/athar.md from standalone/athar.src.md, and copy install.md into site/.
+// Generate site/athar.md from standalone/athar.src.md, and copy install.md and the live search (search.js) into site/.
 //
 // A placeholder is a whole line {{file:<path from the repo root>}}, the only body line of a
 //   cat > "<path>" <<'EOF' ... EOF
@@ -83,7 +83,11 @@ export function outputs(root = ROOT) {
   } catch (e) {
     throw new BuildError(e.message);
   }
-  return { 'site/athar.md': expand(standalone, root), 'site/install.md': install };
+  const files = { 'site/athar.md': expand(standalone, root), 'site/install.md': install };
+  // The website runs the same live search page as serve.mjs, in its browser-only mode.
+  const search = path.join(root, 'skills', 'athar', 'assets', 'search.js');
+  if (fs.existsSync(search)) files['site/search.js'] = readText(search);
+  return files;
 }
 
 export function main(argv = process.argv.slice(2)) {

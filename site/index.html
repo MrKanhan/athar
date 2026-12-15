@@ -239,6 +239,7 @@ footer a{color:var(--text);font-weight:600}
   <div class="wrap">
     <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 50c-5 0-8-4-7-9s5-8 9-7 6 5 5 9-3 7-7 7zm22-8c-4 0-7-4-6-8s5-7 8-6 6 4 5 8-3 6-7 6zM24 30c-3 0-4-3-4-6s3-5 5-4 4 3 3 6-2 4-4 4zm17-9c-3 0-4-3-3-5s3-4 5-3 3 3 2 5-2 3-4 3z"/></svg></span><span><b data-i18n="name">Athar</b> <small data-i18n="tagline">username search for AI agents</small></span></a>
     <nav class="links" aria-label="Sections">
+      <a href="#search" data-i18n="nav_search">Live search</a>
       <a href="#how" data-i18n="nav_how">How it works</a>
       <a href="#sources" data-i18n="nav_sources">Sources</a>
       <a href="#report" data-i18n="nav_report">Report</a>
@@ -264,6 +265,7 @@ footer a{color:var(--text);font-weight:600}
       <p class="lead" data-i18n="lead">Describe a person in plain words. Your agent turns it into likely usernames, checks them against the Sherlock, WhatsMyName and Maigret site lists, verifies every hit, and hands you a clean report in English, Arabic or Kurdish.</p>
       <div class="cta">
         <button class="btn primary" type="button" data-copy="prompt_install"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="cta_copy">Copy install prompt</span></button>
+        <a class="btn" href="#search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35"/></svg><span data-i18n="cta_search">Search live</span></a>
         <a class="btn" href="demo/bill-gates.html" id="demoLink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg><span data-i18n="cta_demo">See a demo report</span></a>
       </div>
       <div class="prompt">
@@ -280,7 +282,7 @@ footer a{color:var(--text);font-weight:600}
     <div class="term" aria-label="Example run" role="img">
       <div class="term-bar"><i></i><i></i><i></i><span>osint/bill-gates/check.log</span></div>
 <pre><span class="c">$</span> node check.mjs -f usernames.txt --log check.log
-check.mjs 1.0.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</span>
+check.mjs 1.1.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</span>
 <span class="p">progress</span> 4120/8712 (47%)  13 req/s  ETA 5m53s  potential findings 14
 <span class="y">[?]</span> thisisbillgates  Instagram     <span class="u">instagram.com/thisisbillgates</span>
 <span class="y">[?]</span> billgates        YouTube       <span class="u">youtube.com/@billgates</span>
@@ -293,6 +295,10 @@ check.mjs 1.0.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</s
     </div>
   </div>
 </div>
+
+<section id="search">
+  <div class="wrap"><div id="athar-search"><noscript><p data-i18n="nojs">The live search needs JavaScript.</p></noscript></div></div>
+</section>
 
 <section class="alt" id="use">
   <div class="wrap">
@@ -315,6 +321,7 @@ check.mjs 1.0.0: 6 usernames x 1089 sites <span class="c">(+2178 calibration)</s
         <h3 data-i18n="way3_t">Run the checker yourself</h3>
         <p data-i18n="way3_d">The checker is one Node.js file with no packages. Give it usernames and get a CSV.</p>
         <div class="snipbox"><pre id="cli">git clone https://github.com/MrKanhan/athar
+node athar/skills/athar/scripts/serve.mjs
 node athar/skills/athar/scripts/check.mjs alice --out results.csv</pre><button class="copy" type="button" data-copy-el="cli"><span data-i18n="copy">Copy</span></button></div>
       </div>
     </div>
@@ -416,6 +423,7 @@ node athar/skills/athar/scripts/check.mjs alice --out results.csv</pre><button c
       <details><summary data-i18n="q4">How long does a run take?</summary><p data-i18n="a4">About a minute and a half per username variant with the default lists on a home connection, so 20 to 25 minutes for 12 variants. For a quick first pass, ask for the Sherlock list only.</p></details>
       <details><summary data-i18n="q5">Where do my results go?</summary><p data-i18n="a5">Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.</p></details>
       <details><summary data-i18n="q6">Why Arabic and Kurdish?</summary><p data-i18n="a6">Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.</p></details>
+      <details><summary data-i18n="q7">Why does the live search here check fewer sites?</summary><p data-i18n="a7">A web page may only ask the sites that allow it, so the search on this page checks about 30 sites and searches 6 by name, straight from your browser. The full check of about 1,100 sites runs on your computer: run serve.mjs and the same search opens with every site, calibrated.</p></details>
     </div>
   </div>
 </section>
@@ -445,6 +453,7 @@ const I18N = {
   en: {
     doc: "Athar: find a person's accounts on 1,000+ websites",
     skip: 'Skip to content', name: 'Athar', tagline: 'username search for AI agents',
+    nav_search: 'Live search', cta_search: 'Search live', nojs: 'The live search needs JavaScript.',
     nav_how: 'How it works', nav_sources: 'Sources', nav_report: 'Report', nav_faq: 'FAQ',
     lang: 'Language', theme: 'Theme', theme_auto: 'system', theme_light: 'light', theme_dark: 'dark',
     dir: 'Text direction', dir_ltr: 'left to right', dir_rtl: 'right to left',
@@ -459,7 +468,7 @@ const I18N = {
     use_kicker: 'Get started', use_title: 'Three ways to use it', use_sub: 'Pick the one that suits you. All three run on your own computer.',
     way1_t: 'Install it as a skill', way1_d: "Your agent installs the skill once, then uses it whenever you ask about someone's accounts.",
     way2_t: 'Use it without installing', way2_d: 'Point your agent at the standalone guide. It writes the scripts itself and checks each file with SHA-256.',
-    way3_t: 'Run the checker yourself', way3_d: 'The checker is one Node.js file with no packages. Give it usernames and get a CSV.',
+    way3_t: 'Run it on your computer', way3_d: 'serve.mjs opens the live search with all 1,100 sites; check.mjs gives you a CSV. Node.js only, no packages.',
     how_kicker: 'How it works', how_title: 'From a short brief to a verified report', how_sub: 'Six steps. At the three gates the agent stops and waits for you.',
     gate: 'gate',
     s1_t: 'Brief', s1_d: 'You describe the person. The agent sorts names, known handles and context, runs a quick draft search, and checks it understood you.',
@@ -490,6 +499,7 @@ const I18N = {
     q3: 'What do I need to install?', a3: 'Node.js 18.3 or newer for the bulk check, and nothing else: no npm packages. Without Node.js the agent can still search the web and build the report by hand.',
     q4: 'How long does a run take?', a4: 'About a minute and a half per username variant with the default lists on a home connection, so 20 to 25 minutes for 12 variants. For a quick first pass, ask for the Sherlock list only.',
     q5: 'Where do my results go?', a5: 'Everything stays on your computer, in an osint folder in your project. The report is one file that loads nothing from the internet.',
+    q7: 'Why does the live search here check fewer sites?', a7: 'A web page may only ask the sites that allow it, so the search on this page checks about 30 sites and searches 6 by name, straight from your browser. The full check of about 1,100 sites runs on your computer: run serve.mjs and the same search opens with every site, calibrated.',
     q6: 'Why Arabic and Kurdish?', a6: "Names written in Arabic script have many Latin spellings. Athar's variant rules cover Arabic and Kurdish transliteration, and the report reads naturally in both languages.",
     rs_title: 'Use it responsibly', rs_d: 'Athar is for checking your own footprint, due diligence and legitimate research. Report only what pages actually show, with a source for every fact. Never invent contact details, and never merge two people without evidence.',
     ft_license: 'MIT license', ft_credits: 'Built on', ft_and: 'and',
@@ -497,6 +507,7 @@ const I18N = {
   ar: {
     doc: 'أثر: ابحث عن حسابات شخص في أكثر من 1,000 موقع',
     skip: 'انتقل إلى المحتوى', name: 'أثر', tagline: 'بحث أسماء المستخدمين لوكلاء الذكاء الاصطناعي',
+    nav_search: 'بحث مباشر', cta_search: 'ابحث مباشرةً', nojs: 'يحتاج البحث المباشر إلى JavaScript.',
     nav_how: 'كيف يعمل', nav_sources: 'المصادر', nav_report: 'التقرير', nav_faq: 'الأسئلة',
     lang: 'اللغة', theme: 'المظهر', theme_auto: 'تلقائي', theme_light: 'فاتح', theme_dark: 'داكن',
     dir: 'اتجاه النص', dir_ltr: 'من اليسار إلى اليمين', dir_rtl: 'من اليمين إلى اليسار',
@@ -511,7 +522,7 @@ const I18N = {
     use_kicker: 'ابدأ', use_title: 'ثلاث طرق للاستخدام', use_sub: 'اختر ما يناسبك. الطرق الثلاث كلها تعمل على جهازك.',
     way1_t: 'ثبّته كمهارة', way1_d: 'يثبّت وكيلك المهارة مرة واحدة، ثم يستخدمها كلما سألته عن حسابات شخص ما.',
     way2_t: 'استخدمه دون تثبيت', way2_d: 'وجّه وكيلك إلى الدليل المستقل. يكتب السكربتات بنفسه ويتحقق من كل ملف بـ SHA-256.',
-    way3_t: 'شغّل الفاحص بنفسك', way3_d: 'الفاحص ملف Node.js واحد دون أي حزم. أعطه أسماء المستخدمين واحصل على ملف CSV.',
+    way3_t: 'شغّله على جهازك', way3_d: 'يفتح serve.mjs البحث المباشر بكل المواقع الـ 1,100، ويعطيك check.mjs ملف CSV. يكفي Node.js، دون أي حزم.',
     how_kicker: 'كيف يعمل', how_title: 'من وصف قصير إلى تقرير موثّق', how_sub: 'ست خطوات. عند نقاط التوقف الثلاث ينتظر الوكيل ردّك.',
     gate: 'توقف',
     s1_t: 'الوصف', s1_d: 'تصف الشخص، فيرتّب الوكيل الأسماء والمعرّفات المعروفة والسياق، ويجري بحثًا أوليًا سريعًا، ويتأكد أنه فهمك.',
@@ -542,6 +553,7 @@ const I18N = {
     q3: 'ماذا أحتاج أن أثبّت؟', a3: 'Node.js بالإصدار 18.3 أو أحدث للفحص الشامل، ولا شيء غيره: لا حزم npm. ومن دون Node.js يستطيع الوكيل البحث في الويب وبناء التقرير يدويًا.',
     q4: 'كم يستغرق الفحص؟', a4: 'نحو دقيقة ونصف لكل صيغة اسم مستخدم مع القوائم الافتراضية على اتصال منزلي، أي 20 إلى 25 دقيقة لـ 12 صيغة. لجولة أولى سريعة، اطلب قائمة Sherlock وحدها.',
     q5: 'أين تُحفظ نتائجي؟', a5: 'يبقى كل شيء على جهازك، في مجلد osint داخل مشروعك. التقرير ملف واحد لا يحمّل شيئًا من الإنترنت.',
+    q7: 'لماذا يفحص البحث المباشر هنا مواقع أقل؟', a7: 'لا يمكن لصفحة ويب أن تسأل إلا المواقع التي تسمح بذلك، لذا يفحص البحث في هذه الصفحة نحو 30 موقعًا ويبحث بالاسم في 6 مواقع، مباشرةً من متصفحك. أما الفحص الكامل لنحو 1,100 موقع فيعمل على جهازك: شغّل serve.mjs فيُفتح البحث نفسه بكل المواقع، مع المعايرة.',
     q6: 'لماذا العربية والكردية؟', a6: 'للأسماء المكتوبة بالحرف العربي كتابات لاتينية كثيرة. تغطي قواعد الصيغ في أثر الكتابة اللاتينية للعربية والكردية، ويُقرأ التقرير بسلاسة باللغتين.',
     rs_title: 'استخدمه بمسؤولية', rs_d: 'أثر مخصص لفحص بصمتك الرقمية والتحقق الواجب والبحث المشروع. اذكر فقط ما تعرضه الصفحات فعلًا، مع مصدر لكل معلومة. لا تختلق بيانات اتصال أبدًا، ولا تدمج شخصين دون دليل.',
     ft_license: 'رخصة MIT', ft_credits: 'مبني على', ft_and: 'و',
@@ -549,6 +561,7 @@ const I18N = {
   ckb: {
     doc: 'ئاسەوار: هەژمارەکانی کەسێک لە زیاتر لە 1,000 ماڵپەڕدا بدۆزەوە',
     skip: 'بڕۆ بۆ ناوەڕۆک', name: 'ئاسەوار', tagline: 'گەڕانی ناوی بەکارهێنەر بۆ بریکارە زیرەکەکان',
+    nav_search: 'گەڕانی ڕاستەوخۆ', cta_search: 'ڕاستەوخۆ بگەڕێ', nojs: 'گەڕانی ڕاستەوخۆ پێویستی بە JavaScript هەیە.',
     nav_how: 'چۆن کار دەکات', nav_sources: 'سەرچاوەکان', nav_report: 'ڕاپۆرت', nav_faq: 'پرسیارەکان',
     lang: 'زمان', theme: 'ڕووکار', theme_auto: 'خۆکار', theme_light: 'ڕووناک', theme_dark: 'تاریک',
     dir: 'ئاراستەی دەق', dir_ltr: 'چەپ بۆ ڕاست', dir_rtl: 'ڕاست بۆ چەپ',
@@ -563,7 +576,7 @@ const I18N = {
     use_kicker: 'دەست پێبکە', use_title: 'سێ ڕێگا بۆ بەکارهێنان', use_sub: 'ئەوەی بۆت گونجاوە هەڵیبژێرە. هەر سێکیان لەسەر کۆمپیوتەرەکەی خۆت کار دەکەن.',
     way1_t: 'وەک شارەزاییەک دایبمەزرێنە', way1_d: 'بریکارەکەت یەک جار شارەزاییەکە دادەمەزرێنێت، پاشان هەر کاتێک پرسیاری هەژمارەکانی کەسێکت کرد بەکاری دەهێنێت.',
     way2_t: 'بەبێ دامەزراندن بەکاری بهێنە', way2_d: 'بریکارەکەت ئاڕاستەی ڕێبەرە سەربەخۆکە بکە. خۆی سکریپتەکان دەنووسێت و هەر فایلێک بە SHA-256 دەپشکنێت.',
-    way3_t: 'پشکنەرەکە خۆت کار پێبکە', way3_d: 'پشکنەرەکە یەک فایلی Node.js ـە بەبێ هیچ پاکێجێک. ناوی بەکارهێنەری پێبدە و فایلێکی CSV وەربگرە.',
+    way3_t: 'لەسەر کۆمپیوتەرەکەت کاری پێبکە', way3_d: 'serve.mjs گەڕانی ڕاستەوخۆ بە هەموو 1,100 ماڵپەڕەکە دەکاتەوە؛ check.mjs فایلێکی CSV دەداتێ. تەنها Node.js، بەبێ هیچ پاکێجێک.',
     how_kicker: 'چۆن کار دەکات', how_title: 'لە باسێکی کورتەوە بۆ ڕاپۆرتێکی پشتڕاستکراو', how_sub: 'شەش هەنگاو. لە سێ خاڵی وەستاندا بریکارەکە دەوەستێت و چاوەڕێی تۆ دەکات.',
     gate: 'وەستان',
     s1_t: 'باسکردن', s1_d: 'تۆ کەسەکە باس دەکەیت. بریکارەکە ناو و ناسناوە زانراوەکان و زانیارییەکان ڕێک دەخات، گەڕانێکی خێرای سەرەتایی دەکات، و دڵنیا دەبێتەوە کە لێت تێگەیشتووە.',
@@ -594,6 +607,7 @@ const I18N = {
     q3: 'پێویستە چی دابمەزرێنم؟', a3: 'Node.js وەشانی 18.3 یان نوێتر بۆ پشکنینی گشتی، و هیچی تر: هیچ پاکێجێکی npm. بەبێ Node.js بریکارەکە هێشتا دەتوانێت لە وێبدا بگەڕێت و ڕاپۆرتەکە بە دەست دروست بکات.',
     q4: 'پشکنینێک چەند دەخایەنێت؟', a4: 'نزیکەی خولەکێک و نیو بۆ هەر شێوەیەکی ناوی بەکارهێنەر لەگەڵ لیستە بنەڕەتییەکان لەسەر هێڵێکی ماڵەوە، واتە 20 بۆ 25 خولەک بۆ 12 شێوە. بۆ گەڕێکی یەکەمی خێرا، تەنها لیستی Sherlock داوا بکە.',
     q5: 'ئەنجامەکانم بۆ کوێ دەچن؟', a5: 'هەموو شتێک لەسەر کۆمپیوتەرەکەی خۆت دەمێنێتەوە، لە بوخچەیەکی osint لە پڕۆژەکەتدا. ڕاپۆرتەکە یەک فایلە و هیچ شتێک لە ئینتەرنێتەوە بار ناکات.',
+    q7: 'بۆچی گەڕانی ڕاستەوخۆی ئێرە ماڵپەڕی کەمتر دەپشکنێت؟', a7: 'پەڕەیەکی وێب تەنها دەتوانێت لەو ماڵپەڕانە بپرسێت کە ڕێگە دەدەن، بۆیە گەڕانی ئەم پەڕەیە نزیکەی 30 ماڵپەڕ دەپشکنێت و لە 6 ماڵپەڕدا بە ناو دەگەڕێت، ڕاستەوخۆ لە وێبگەڕەکەتەوە. پشکنینی تەواوی نزیکەی 1,100 ماڵپەڕ لەسەر کۆمپیوتەرەکەت کار دەکات: serve.mjs کار پێبکە و هەمان گەڕان بە هەموو ماڵپەڕەکان و لەگەڵ ڕێکخستن دەکرێتەوە.',
     q6: 'بۆچی عەرەبی و کوردی؟', a6: 'ناوە نووسراوەکان بە پیتی عەرەبی چەندین نووسینی لاتینییان هەیە. یاساکانی شێوەی ناو لە ئاسەواردا نووسینی لاتینی عەرەبی و کوردی دەگرنەوە، و ڕاپۆرتەکە بە هەردوو زمان بە ئاسانی دەخوێنرێتەوە.',
     rs_title: 'بە بەرپرسیارییەوە بەکاری بهێنە', rs_d: 'ئاسەوار بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوایە. تەنها ئەوە بنووسە کە پەڕەکان بەڕاستی پیشانی دەدەن، لەگەڵ سەرچاوە بۆ هەموو زانیارییەک. هەرگیز زانیاری پەیوەندی دامەتاشە، و هەرگیز دوو کەس بەبێ بەڵگە تێکەڵ مەکە.',
     ft_license: 'مۆڵەتی MIT', ft_credits: 'دروستکراوە لەسەر', ft_and: 'و',
@@ -700,5 +714,6 @@ document.addEventListener('click', async (e) => {
 
 apply();
 </script>
+<script src="search.js" defer></script>
 </body>
 </html>

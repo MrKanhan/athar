@@ -51,7 +51,10 @@ Copy `<tmp>/athar/skills/athar` to `<skills folder>/athar`, then delete `<tmp>/a
 - `SKILL.md`
 - `scripts/check.mjs`
 - `scripts/render_report.mjs`
+- `scripts/serve.mjs`
 - `assets/template.html`
+- `assets/search.html`
+- `assets/search.js`
 - `references/variants.md`
 - `references/browser.md`
 - `references/report.md`
@@ -61,7 +64,7 @@ Copy `<tmp>/athar/skills/athar` to `<skills folder>/athar`, then delete `<tmp>/a
 ## 4. Verify
 
 - `<skills folder>/athar/SKILL.md` exists, and its frontmatter starts with `name: athar`.
-- If Node.js 18.3 or newer is available, `node "<skills folder>/athar/scripts/check.mjs" --version` prints `check.mjs 1.0.0` or newer. Missing Node.js is fine: the skill explains the options when it runs. Athar has no npm packages to install.
+- If Node.js 18.3 or newer is available, `node "<skills folder>/athar/scripts/check.mjs" --version` prints `check.mjs 1.1.0` or newer. Missing Node.js is fine: the skill explains the options when it runs. Athar has no npm packages to install.
 - If your agent loads skills only at startup, tell the user to restart it.
 
 ## 5. Tell the user

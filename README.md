@@ -1,5 +1,298 @@
-# Athar · أثر · ئاسەوار
+<div align="center">
 
-**Athar** ("trace" in Arabic) helps your AI agent find where a person exists online. It checks usernames across **1,000+ websites** from three open site lists (Sherlock, WhatsMyName and Maigret), filters false positives, verifies which profiles really belong to the person, and produces a report you can read in English, Arabic or Kurdish.
+<img src="site/og.png" alt="Athar: find someone's accounts on 1,000+ sites, and know which are really theirs" width="820">
 
-> 🚧 Being built step by step. Follow the commit history.
+# Athar · <bdi>أثر</bdi> · <bdi>ئاسەوار</bdi>
+
+**Find someone's accounts on 1,000+ websites, and know which ones are really theirs.**
+
+An open-source skill for AI agents. You describe a person in plain words. Your agent builds likely usernames, checks them against three open site lists, verifies every hit, and writes a self-contained report in **English, Arabic or Kurdish**.
+
+[![Tests](https://github.com/MrKanhan/athar/actions/workflows/pages.yml/badge.svg)](https://github.com/MrKanhan/athar/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5)](LICENSE)
+![Node.js 18.3+](https://img.shields.io/badge/node-18.3%2B-339933?logo=nodedotjs&logoColor=white)
+![Dependencies: 0](https://img.shields.io/badge/dependencies-0-7c3aed)
+![Languages](https://img.shields.io/badge/report-EN%20%C2%B7%20AR%20%C2%B7%20KU-0ea5e9)
+
+[**Website**](https://mrkanhan.github.io/athar/) · [**Live demo report**](https://mrkanhan.github.io/athar/demo/bill-gates.html) · [**Install prompt**](https://mrkanhan.github.io/athar/install.md) · [**Standalone guide**](https://mrkanhan.github.io/athar/athar.md)
+
+</div>
+
+---
+
+*Athar* (Arabic أثر, Kurdish ئاسەوار) means **trace**, the mark someone leaves behind. Athar follows those traces across the web, and it is careful to report only the ones that really lead back to the person.
+
+```text
+You:    Find the online accounts of Bill Gates, the Microsoft co-founder.
+        I know he uses "thisisbillgates", maybe "billgates" elsewhere.
+
+Agent:  confirms the brief → proposes 12 username variants → checks them on ~1,100 sites
+        → searches LinkedIn, X and Instagram in your browser (with your OK)
+        → verifies every profile → writes osint/bill-gates/report.html
+```
+
+## Contents
+
+- [Why Athar](#why-athar)
+- [Screenshots](#screenshots)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Site lists](#site-lists)
+- [The checker](#the-checker)
+- [The report](#the-report)
+- [Supported agents](#supported-agents)
+- [Project layout](#project-layout)
+- [Development](#development)
+- [FAQ](#faq)
+- [Responsible use](#responsible-use)
+- [Credits and license](#credits-and-license)
+
+## Why Athar
+
+| | |
+|---|---|
+| 🌐 **1,100 sites per username, 28,000 available** | The Sherlock, WhatsMyName and Maigret lists are merged and de-duplicated. `--top` reaches deeper into Maigret's long tail. |
+| 🎯 **Calibrated, not just counted** | Every site is also asked about a random name of the same shape. Sites that "find" anyone are marked `UNRELIABLE` instead of flooding the results. |
+| 🧠 **An agent does the thinking** | It reasons out username variants (including Arabic and Kurdish transliteration), checks login-walled networks in a browser, and scores each profile with a one-line reason. |
+| 🧾 **A report worth sharing** | One HTML file with search, filters, copy buttons, JSON/CSV export and print layout, in light and dark. It loads nothing from the internet. |
+| 🗣️ **English, Arabic, Kurdish** | Switch with one tap. The layout stays left-to-right by default; right-to-left is one click away. |
+| 📱 **Mobile first** | The report and the website are designed for phones as much as for desktops. |
+| 📦 **Zero dependencies** | Only Node.js 18.3+. No `npm install`, no Python, no API keys. |
+| 🔒 **Local and private** | Everything runs and stays on your computer. |
+
+## Screenshots
+
+**The report** (live demo: [English](https://mrkanhan.github.io/athar/demo/bill-gates.html?lang=en) · [العربية](https://mrkanhan.github.io/athar/demo/bill-gates.html?lang=ar) · [کوردی](https://mrkanhan.github.io/athar/demo/bill-gates.html?lang=ckb))
+
+<img src="docs/screenshots/report-desktop-en.png" alt="Report, desktop, English, light theme" width="100%">
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/report-desktop-ar.png" alt="Report in Arabic"><br><sub>Arabic, light. Arabic text keeps its direction in a left-to-right layout.</sub></td>
+    <td width="50%"><img src="docs/screenshots/report-desktop-ckb.png" alt="Report in Kurdish, dark theme"><br><sub>Kurdish (Sorani), dark</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/report-mobile-en.png" alt="Report on a phone, English"><br><sub>Phone, English</sub></td>
+    <td width="33%"><img src="docs/screenshots/report-mobile-ar.png" alt="Report on a phone, Arabic, dark"><br><sub>Phone, Arabic, dark</sub></td>
+    <td width="33%"><img src="docs/screenshots/report-mobile-ckb.png" alt="Report on a phone, Kurdish"><br><sub>Phone, Kurdish</sub></td>
+  </tr>
+</table>
+
+**The website**
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/screenshots/site-desktop-en.png" alt="Athar website, desktop"><br><img src="docs/screenshots/site-desktop-dark.png" alt="Athar website, dark theme"></td>
+    <td width="19%"><img src="docs/screenshots/site-mobile-ar.png" alt="Athar website on a phone, Arabic"></td>
+    <td width="19%"><img src="docs/screenshots/site-mobile-ckb.png" alt="Athar website on a phone, Kurdish, dark"></td>
+  </tr>
+</table>
+
+<details>
+<summary>Full report page</summary>
+
+<img src="docs/screenshots/report-full-en.png" alt="The whole demo report, English">
+
+</details>
+
+## Quick start
+
+### 1. Install it as a skill (recommended)
+
+Paste this into your agent:
+
+```text
+Install the Athar skill: read https://mrkanhan.github.io/athar/install.md and follow it.
+```
+
+The agent asks whether to install for this project or for all projects, downloads `skills/athar` into its skills folder and checks the install. Then ask, in any of the three languages:
+
+```text
+Find the online accounts of <name>. I know they use <username>.
+```
+
+### 2. Use it without installing
+
+```text
+Read https://mrkanhan.github.io/athar/athar.md and follow it to find the online accounts of <name>. I know they use <username>.
+```
+
+The [standalone guide](https://mrkanhan.github.io/athar/athar.md) contains every script inline. The agent writes them into a work folder, and a SHA-256 check after each file proves it was copied exactly.
+
+### 3. Run the checker yourself
+
+```bash
+git clone https://github.com/MrKanhan/athar
+node athar/skills/athar/scripts/check.mjs alice alice_dev --out results.csv
+```
+
+No install step: the checker is one file using only Node's standard library.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["1 · Brief"] -->|you confirm| B["2 · Variants"]
+    B -->|you approve| C["3 · Bulk check"]
+    C --> D["4 · Browser checks"]
+    D -->|you choose a browser| E["5 · Verification"]
+    E --> F["6 · Report"]
+```
+
+1. **Brief.** The agent sorts your description into names, known handles, platforms and context. If it is thin, it runs a quick web search, then checks with you that it has the right person.
+2. **Variants.** It reasons out likely usernames: separators, affixes, name orders, nicknames, and every plausible romanisation of Arabic, Kurdish, Greek and other names. You approve the list.
+3. **Bulk check.** `check.mjs` tries every variant on about 1,100 sites in parallel, with live progress and an ETA.
+4. **Browser checks.** LinkedIn, Facebook, Instagram, X, TikTok and Threads hide profiles behind logins, so they are searched by name in a browser you choose. The agent warns you first that signed-in visits can be visible.
+5. **Verification.** Only profiles that answered are opened. Each gets a **high**, **medium** or **low** score with a reason, and contacts are kept with their source URL.
+6. **Report.** `render_report.mjs` validates the findings, embeds the photo and writes one HTML file.
+
+### Calibration: fewer false positives
+
+Many sites answer "found" for names that don't exist. For every site and every username *shape* (letters, digits, separators), Athar also asks about a random name of the same shape. A site that "finds" the random name too is `UNRELIABLE` for that shape, and its hits are dropped. Separated names such as `bill.gates` get one more test: the same first word with a random rest (`bill.qzwxvkpl`), which catches sites that resolve `bill.<anything>` to the user `bill`.
+
+## Site lists
+
+| List | Sites | How it detects a profile | License |
+|---|---|---|---|
+| [Sherlock](https://github.com/sherlock-project/sherlock) | ~480 | HTTP status, error text or redirect, plus Sherlock's exclusion list of known false positives | MIT |
+| [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) | ~690 | an exact status code **and** a marker text on the profile page | CC BY-SA 4.0 |
+| [Maigret](https://github.com/soxoj/maigret) | ~28,000 | presence and absence texts, status codes and redirects, with forum-engine templates | MIT |
+
+The lists are downloaded as data (none of their code is used) and cached for 12 hours. They are merged in the order above, and a platform already covered by an earlier list is not checked twice. By default Maigret contributes its 500 most popular sites, for about **1,100 sites per username**.
+
+| Choice | Sites | Time for 12 variants* |
+|---|---|---|
+| `--source sherlock` | ~450 | ~9 min |
+| `--source sherlock,whatsmyname` | ~870 | ~15 min |
+| default | ~1,090 | ~20 min |
+| `--top 2000` | ~2,450 | ~50 min |
+| `--top 0` | ~27,000 | hours |
+
+<sub>* Measured on a home connection; one username on the default lists takes about 3 minutes including calibration.</sub>
+
+## The checker
+
+```bash
+node skills/athar/scripts/check.mjs [usernames ...] [options]
+```
+
+| Option | Meaning |
+|---|---|
+| `-f, --file FILE` | one username per line (UTF-8, UTF-16 and a leading `@` are handled) |
+| `--out FILE` | CSV output (default `results.csv`) |
+| `--source LISTS` | `sherlock`, `whatsmyname` (`wmn`), `maigret`, or `all` (default) |
+| `--top N` | Maigret sites to include, most popular first (default 500; `0` = all) |
+| `--site NAME` | only this site (repeatable); also lifts the NSFW and exclusion filters for it |
+| `--data FILE` | a local site list in any of the three formats (repeatable) |
+| `--nsfw` | include adult sites |
+| `--proxy URL` | route everything through an HTTP(S) proxy (`HTTPS_PROXY` / `NO_PROXY` are honoured too) |
+| `--timeout S` / `--workers N` | per-request timeout (20) and parallel requests (20) |
+| `--log FILE` | progress and findings as UTF-8, for agents reading it in the background |
+| `--append` | add rows to an existing CSV, to finish a stopped run |
+| `--refresh` | ignore the 12-hour cache |
+
+| Status | Meaning |
+|---|---|
+| `CLAIMED` | a profile page answered |
+| `AVAILABLE` | no profile |
+| `WAF` | blocked: bot challenge, error page or HTTP 403/429/5xx (recheck in a browser) |
+| `UNKNOWN` | network error or timeout |
+| `UNRELIABLE` | the site also "found" a random name of the same shape |
+| `ILLEGAL` | the site cannot have this username, so it was not requested |
+
+`results.csv` has the columns `username, site, url, status, http, ms, context, source`. Ctrl-C stops a run cleanly: finished rows are written and the log says `PARTIAL`.
+
+## The report
+
+```bash
+node skills/athar/scripts/render_report.mjs osint/bill-gates            # writes osint/bill-gates/report.html
+node skills/athar/scripts/render_report.mjs osint/bill-gates --lang ckb # opens in Kurdish when report.json has no "lang"
+```
+
+- **One file, no network.** No fonts, scripts, images or analytics are loaded from anywhere, so opening the report tells no one. The photo is downloaded once and embedded.
+- **Built for reading:** profile cards with search (`/`), confidence filters and sorting; contacts with their sources; experience and education timelines; per-variant hit counts; sites that still need a manual look.
+- **Built for working:** a copy button on every field, JSON and CSV export (CSV is guarded against spreadsheet formula injection), and a print and PDF layout.
+- **Languages:** English, العربية and کوردی (Sorani, `ckb`). In Arabic and Kurdish the layout stays **left-to-right** and each paragraph keeps its natural direction. A mirrored right-to-left layout is in the ⋯ menu.
+- **Links that remember:** `?lang=ar`, `?theme=dark` and `?dir=rtl` open the page in that state, and the last choice is remembered.
+- **Safe with untrusted data:** everything a site returned is inserted as text, links are limited to `http(s)`, and the embedded JSON cannot break out of its script tag.
+
+## Supported agents
+
+Any agent that supports `SKILL.md` skills, or that can read a web page and run shell commands.
+
+| Agent | Project skills folder | Global skills folder |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+| OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
+
+## Project layout
+
+```text
+skills/athar/                the skill, as installed into an agent
+├── SKILL.md                 the agent's instructions
+├── scripts/check.mjs        the multi-list username checker (zero dependencies)
+├── scripts/render_report.mjs  report.json → report.html
+├── assets/template.html     the report page (i18n, themes, export)
+└── references/              variants, browser, report, sources, troubleshooting
+standalone/athar.src.md      source of the no-install guide (scripts inlined at build time)
+site/                        the website, published to GitHub Pages
+├── index.html               landing page (EN / AR / KU)
+├── athar.md, install.md     generated; served for agents
+└── demo/                    the demo report
+tools/                       build-standalone.mjs, screenshots.mjs, og-card.html
+test/                        node:test suites with local HTTP servers, no network needed
+```
+
+## Development
+
+```bash
+npm test                              # ~125 tests, about 5 s, no npm install needed
+node tools/build-standalone.mjs       # regenerate site/athar.md and site/install.md
+node tools/build-standalone.mjs --check
+npm install && npm run screenshots    # README screenshots and site/og.png (uses your local Chrome or Edge)
+```
+
+The tests start local HTTP servers that imitate all three list formats, so they never touch the internet. CI runs them on Node 18, 20, 22 and 24 on Linux, plus Windows and macOS, checks that generated files are fresh, and deploys `site/` to GitHub Pages.
+
+## FAQ
+
+<details>
+<summary><b>How is this different from running Sherlock or Maigret myself?</b></summary>
+
+Those tools answer "which sites have this exact username?". Athar adds the steps around that question: an agent works out which usernames to try, checks three lists at once, calibrates away sites that claim every name, opens the remaining profiles to decide whether they are the same person, and writes up the result with sources.
+</details>
+
+<details>
+<summary><b>Will the person know I searched?</b></summary>
+
+The bulk check requests public pages like any visitor. Signed-in browser visits can be visible, for example in LinkedIn's "Who viewed your profile". The agent tells you before it uses a signed-in browser, and it never signs in for you.
+</details>
+
+<details>
+<summary><b>Why is the layout left-to-right in Arabic and Kurdish?</b></summary>
+
+Reports are full of URLs, usernames and numbers, which read left-to-right, and many readers prefer a stable layout when they switch languages. Each paragraph still flows in its own direction. If you prefer a fully mirrored page, switch to right-to-left in the ⋯ menu, or open it with `?dir=rtl`.
+</details>
+
+<details>
+<summary><b>Can I use it offline or behind a proxy?</b></summary>
+
+Use `--proxy http://host:port` (or the usual `HTTPS_PROXY`), or pass saved copies of the site lists with `--data`. The report itself works offline.
+</details>
+
+## Responsible use
+
+Athar is for checking your own digital footprint, due diligence, and research with a legitimate reason. The agent declines requests that look like stalking or harassing a private person. Report only what pages actually show, with a source for every fact. Never invent contact details, and never merge two people without evidence. You are responsible for following the laws that apply to you.
+
+## Credits and license
+
+Athar is a Node.js reimagining of [sherlock-skill](https://github.com/VasilisPlavos/sherlock-skill) by Vasileios Plavos. It stands on the site lists maintained by the [Sherlock](https://github.com/sherlock-project/sherlock), [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) and [Maigret](https://github.com/soxoj/maigret) communities. The demo photo is by the European Commission / Lukasz Kobus (CC BY 4.0, via Wikimedia Commons).
+
+Released under the [MIT license](LICENSE).

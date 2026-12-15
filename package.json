@@ -33,6 +33,10 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "check": "node skills/athar/scripts/check.mjs",
-    "report": "node skills/athar/scripts/render_report.mjs"
+    "report": "node skills/athar/scripts/render_report.mjs",
+    "screenshots": "node tools/screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

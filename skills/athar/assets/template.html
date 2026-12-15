@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Profile report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M22 44c-4 0-6-3-5-7s4-6 7-5 4 4 3 7-2 5-5 5zm20-6c-3 0-5-3-4-6s4-5 6-4 4 3 3 6-2 4-5 4zM24 27c-2 0-3-2-3-4s2-4 4-3 3 2 2 4-1 3-3 3zm15-8c-2 0-3-2-2-4s2-3 4-2 2 2 2 4-2 2-4 2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f6fa;--bg2:#eceff6;--card:#fff;--text:#131722;--muted:#576075;--faint:#8b93a7;--line:#e2e5ee;--line2:#d3d8e4;
+--brand:#4f46e5;--brand2:#7c3aed;--brand-soft:#eef0ff;--on-brand:#fff;--high:#15803d;--high-soft:#dcfce7;--med:#b45309;--med-soft:#fef3c7;
+--low:#5f6b7e;--low-soft:#eef1f6;--bad:#b91c1c;--bad-soft:#fee2e2;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);
+--r:18px;--r2:12px;--top:60px;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Naskh Arabic","Vazirmatn",Tahoma,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+[data-scheme=dark]{--bg:#0a0d14;--bg2:#0f131c;--card:#131823;--text:#e9ecf5;--muted:#a5aec3;--faint:#7c859b;--line:#232a39;--line2:#2e3648;
+--brand:#8f90fa;--brand2:#b48cff;--brand-soft:#1c1f3b;--on-brand:#0a0d14;--high:#4ade80;--high-soft:#0f2a1b;--med:#fbbf24;--med-soft:#2c2110;
+--low:#9aa7bb;--low-soft:#1a2130;--bad:#f87171;--bad-soft:#2c1517;--shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 64px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--font);min-height:100vh;-webkit-font-smoothing:antialiased}
+:lang(ar) body,:lang(ckb) body,:lang(ar),:lang(ckb){line-height:1.75}
+a{color:var(--brand);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;background:var(--brand);color:var(--on-brand);padding:8px 14px;border-radius:10px}
+.skip:focus{top:10px}
+/* "no RTL": in Arabic and Kurdish the layout stays left-to-right; each text paragraph still gets its own bidi direction */
+[data-plain] body{text-align:left}
+[data-plain] :where(th,td,.pop button){text-align:left}
+[data-plain] :where(h1,h2,h3,h4,p,li,dt,dd,td,th,label,div,span,a,small,strong,b,button,option,figcaption){unicode-bidi:plaintext}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 max(14px,env(safe-area-inset-left));
+background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;margin-inline-end:auto;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 35%,transparent)}
+.logo svg{width:20px;height:20px;fill:#fff}
+.brand b{font-size:16px;letter-spacing:-.01em}.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:5px 10px;min-width:36px;min-height:32px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ibtn{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;color:var(--text);flex:none}
+.ibtn:hover{border-color:var(--line2);background:var(--bg2)}
+.menu{position:relative}
+.pop{position:absolute;inset-inline-end:0;top:48px;min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:40}
+.pop[hidden]{display:none}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:start}
+.pop button:hover{background:var(--bg2)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px}
+.pop .lbl{font-size:12px;color:var(--muted);padding:6px 12px 2px}
+.pop .seg{margin:4px 8px 8px;display:flex}.pop .seg button{flex:1}
+/* page */
+.demo{display:flex;gap:10px;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--brand-soft),color-mix(in srgb,var(--brand2) 12%,var(--bg)));border-bottom:1px solid var(--line);padding:9px 16px;font-size:13.5px;color:var(--text);text-align:center}
+.layout{max-width:1240px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+aside .stick{position:sticky;top:calc(var(--top) + 18px);display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+section.card{margin-bottom:18px}
+h2{font-size:17px;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+h2 .i{color:var(--brand)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head .hint{color:var(--muted);font-size:13.5px;margin:4px 0 0;flex-basis:100%}
+.count{font-size:12px;font-weight:700;background:var(--bg2);color:var(--muted);border-radius:99px;padding:1px 8px}
+.muted{color:var(--muted)}
+/* profile hero */
+.hero{text-align:center;padding:26px 20px 20px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(135deg,var(--brand),var(--brand2));opacity:.9}
+.avatar{position:relative;width:112px;height:112px;border-radius:50%;margin:18px auto 0;border:4px solid var(--card);background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:38px;font-weight:700;object-fit:cover;box-shadow:var(--shadow)}
+.credit{font-size:11px;color:var(--faint);margin-top:6px}
+.hero h1{font-size:23px;line-height:1.25;margin:12px 0 4px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.headline{margin:0 0 6px;color:var(--text)}
+.loc{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:var(--text);max-width:100%}
+.chip:hover{border-color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--bg2);border-radius:var(--r2);padding:10px 6px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.high b{color:var(--high)}.stat.medium b{color:var(--med)}
+/* contact */
+.crow{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0;padding-top:0}
+.cicon{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.cval{flex:1;min-width:0}
+.ctype{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+:lang(ar) .ctype,:lang(ckb) .ctype{text-transform:none;letter-spacing:0}
+.src{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:7px 12px;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.btn.sm{padding:4px 8px;min-height:32px;font-size:12.5px}
+.btn.icon{padding:0;width:34px;min-height:34px;height:34px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{color:var(--on-brand);filter:brightness(1.08)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* nav */
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px}
+.nav a:hover{background:var(--bg2);color:var(--text);text-decoration:none}
+.nav a.on{background:var(--brand-soft);color:var(--brand)}
+.nav a .count{margin-inline-start:auto}
+.tabs{display:none}
+/* overview */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;background:linear-gradient(180deg,var(--card),var(--bg2))}
+.kpi b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi.high b{color:var(--high)}.kpi.warn b{color:var(--med)}
+.dist{margin-top:16px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg2);gap:2px}
+.bar i{display:block;height:100%}
+.bar .high{background:var(--high)}.bar .medium{background:var(--med)}.bar .low{background:var(--low)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.high{background:var(--high)}.dot.medium{background:var(--med)}.dot.low{background:var(--low)}
+.summary{margin:0;font-size:15.5px}
+/* profiles */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search .i{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search input{width:100%;height:42px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding-inline:38px 12px;outline:0}
+.search input:focus{border-color:var(--brand);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.search kbd{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);font:11px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--faint)}
+select{height:42px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:0 10px;cursor:pointer}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--muted)}
+.fchip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.fchip .n{font-size:12px;opacity:.75}
+.shown{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--card);position:relative;transition:border-color .15s,box-shadow .15s}
+.pcard:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.pcard::before{content:"";position:absolute;inset-block:14px;inset-inline-start:-1px;width:3px;border-radius:3px;background:var(--low)}
+.pcard.high::before{background:var(--high)}.pcard.medium::before{background:var(--med)}
+.phead{display:flex;align-items:center;gap:11px}
+.mono{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;background:hsl(var(--h) 75% 93%);color:hsl(var(--h) 55% 33%)}
+[data-scheme=dark] .mono{background:hsl(var(--h) 35% 20%);color:hsl(var(--h) 75% 78%)}
+.ptitle{flex:1;min-width:0}
+.ptitle h3{margin:0;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.ptitle .handle{font-size:13px;color:var(--muted);font-family:var(--mono);overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+:lang(ar) .badge,:lang(ckb) .badge{text-transform:none;letter-spacing:0}
+.badge.high{background:var(--high-soft);color:var(--high)}.badge.medium{background:var(--med-soft);color:var(--med)}.badge.low{background:var(--low-soft);color:var(--low)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.urlrow{display:flex;align-items:center;gap:6px;background:var(--bg2);border-radius:10px;padding:4px 4px 4px 10px;padding-inline:10px 4px}
+.urlrow .u{flex:1;min-width:0;font-size:13px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate;text-align:left}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:13.5px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
+.why{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--bg2) 70%,transparent);border-radius:10px;padding:8px 10px}
+.why .i{width:16px;height:16px;margin-top:3px;color:var(--brand)}
+.empty{text-align:center;padding:30px 16px;color:var(--muted)}
+.empty .i{width:34px;height:34px;color:var(--faint);margin-bottom:6px}
+/* timeline */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl li{position:relative;padding-inline-start:26px;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:5px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--brand)}
+.tl li::after{content:"";position:absolute;inset-inline-start:10px;top:24px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl strong{display:block}.tl .when{font-size:13px;color:var(--muted)}
+/* variants */
+.vrow{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.vrow:first-child{border-top:0}
+.vname{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.vbar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.vbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
+.vn{font-size:12.5px;color:var(--muted);white-space:nowrap}
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+:lang(ar) th,:lang(ckb) th{text-transform:none;letter-spacing:0}
+tr:last-child td{border-bottom:0}
+td.u{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.method{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:0}
+.method dt{color:var(--muted);font-weight:600}.method dd{margin:0;overflow-wrap:anywhere}
+footer{max-width:1240px;margin:0 auto;padding:10px 16px calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;display:grid;gap:6px;text-align:center}
+footer .row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.toast{position:fixed;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);z-index:60;display:flex;gap:8px;align-items:center;transform:translateY(20px);opacity:0;transition:.2s;pointer-events:none}
+.toast.on{transform:none;opacity:1}
+.totop{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}
+.totop.on{opacity:1;pointer-events:auto}
+/* responsive */
+@media (max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}aside .stick{position:static}aside .navcard{display:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:var(--top);z-index:25;margin:-22px calc(-1 * max(16px,env(safe-area-inset-left))) 16px;padding:10px max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tabs a.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tabs a:hover{text-decoration:none}
+.side-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+}
+@media (max-width:720px){.side-top{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.card{padding:16px;border-radius:16px}
+.grid{grid-template-columns:minmax(0,1fr)}.vrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.vrow .vbar{grid-column:1/-1;grid-row:2}
+.method{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:10px}
+.rtable thead{display:none}.rtable tr{display:block;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:10px}
+.rtable td{display:flex;gap:12px;border:0;padding:6px 0}.rtable td::before{content:attr(data-label);flex:0 0 96px;color:var(--muted);font-size:12.5px;font-weight:600}
+.toolbar select{flex:1}.search{flex-basis:100%}}
+@media (max-width:420px){.seg button{padding:5px 7px;min-width:30px}.top{gap:6px}.ibtn{width:36px;height:36px}.brand b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.tabs,.toolbar,.navcard,.actions,.totop,.toast,.btn,.demo .btn,.skip{display:none!important}
+body{background:#fff;color:#000}.layout{display:block;padding:0}.card{box-shadow:none;break-inside:avoid;border-color:#ccc}.grid{grid-template-columns:1fr 1fr}
+.hero::before{display:none}.urlrow a{white-space:normal}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#" id="brand"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 50c-5 0-8-4-7-9s5-8 9-7 6 5 5 9-3 7-7 7zm22-8c-4 0-7-4-6-8s5-7 8-6 6 4 5 8-3 6-7 6zM24 30c-3 0-4-3-4-6s3-5 5-4 4 3 3 6-2 4-4 4zm17-9c-3 0-4-3-3-5s3-4 5-3 3 3 2 5-2 3-4 3z"/></svg></span><span><b>Athar</b><small id="brandSub">Profile report</small></span></a>
+  <div class="seg" role="group" id="langs"></div>
+  <button class="ibtn" type="button" id="themeBtn"></button>
+  <div class="menu"><button class="ibtn" type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false"></button><div class="pop" id="menu" hidden></div></div>
+</header>
+<div id="demo"></div>
+<div class="layout"><aside id="side"></aside><main id="main" tabindex="-1"></main></div>
+<footer id="foot"></footer>
+<button class="ibtn totop" type="button" id="totop"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="report-data" type="application/json">__REPORT_DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('report-data').textContent);
+const I18N = {
+  en: {
+    title: 'Profile report', skip: 'Skip to content', lang: 'Language', theme: 'Theme', theme_auto: 'System', theme_light: 'Light', theme_dark: 'Dark',
+    menu: 'More actions', export_json: 'Download JSON', export_csv: 'Download profiles (CSV)', print: 'Print or save as PDF',
+    direction: 'Layout direction', dir_ltr: 'Left to right', dir_rtl: 'Right to left', aka: 'Also known as', high: 'High', medium: 'Medium', low: 'Low',
+    profiles_n: 'Profiles', contact: 'Contact details', no_contact: 'No public contact details found.', source: 'Source', copy: 'Copy',
+    copied: 'Copied to clipboard', copy_failed: 'Could not copy', open: 'Open', overview: 'At a glance', kpi_profiles: 'Profiles found',
+    kpi_high: 'High confidence', kpi_sites: 'Sites checked', kpi_variants: 'Usernames tried', kpi_unchecked: 'Need a manual check',
+    distribution: 'Confidence breakdown', summary: 'Summary', profiles: 'Social profiles', search: 'Search site, username, name or bio',
+    search_label: 'Search profiles', all: 'All', sort: 'Sort', sort_conf: 'By confidence', sort_site: 'By site name', showing: 'Showing {n} of {total}',
+    no_profiles: 'No profiles found.', no_match: 'No profiles match your search.', clear: 'Clear filters', f_name: 'Name', f_bio: 'Bio',
+    f_location: 'Location', f_followers: 'Followers', why: 'Why this score', experience: 'Work experience', education: 'Education',
+    variants: 'Usernames checked', found_n: 'found on {n} sites', found_1: 'found on 1 site', found_0: 'not found',
+    unchecked: 'Not verified: check manually', unchecked_hint: 'These sites blocked the automated check or need a login. Open them yourself to confirm.',
+    th_site: 'Site', th_username: 'Username', th_status: 'Status', th_url: 'Link', st_WAF: 'Blocked', st_UNKNOWN: 'No answer',
+    st_UNRELIABLE: 'Unreliable', st_LOGIN: 'Login required', st_WAF_tip: 'The site showed a bot check or refused the request',
+    st_UNKNOWN_tip: 'Timed out or a network error', st_UNRELIABLE_tip: 'The site says any username exists, so its answer means nothing',
+    st_LOGIN_tip: 'The profile is only visible after signing in', method: 'How this report was made', m_date: 'Date', m_brief: 'Brief',
+    m_browser: 'Browser checks', m_bulk_check: 'Bulk check', m_duration: 'Total time', m_sites: 'Sites checked', m_variants: 'Usernames checked',
+    m_sources: 'Site lists', t_email: 'Email', t_phone: 'Phone', t_website: 'Website', t_other: 'Link', gen: 'Generated with Athar',
+    private: 'Everything is inside this file: opening it sends nothing anywhere.',
+    legal: 'For lawful use only: your own footprint, due diligence and legitimate research. Never for stalking or harassment.',
+    top: 'Back to top', photo: 'Photo of {name}', nav: 'Sections', unknown: 'Unknown person', doc: '{name} · Athar report', demo: 'Demo',
+  },
+  ar: {
+    title: 'تقرير الملف الشخصي', skip: 'انتقل إلى المحتوى', lang: 'اللغة', theme: 'المظهر', theme_auto: 'حسب النظام', theme_light: 'فاتح', theme_dark: 'داكن',
+    menu: 'إجراءات أخرى', export_json: 'تنزيل JSON', export_csv: 'تنزيل الحسابات (CSV)', print: 'طباعة أو حفظ كملف PDF',
+    direction: 'اتجاه الصفحة', dir_ltr: 'من اليسار إلى اليمين', dir_rtl: 'من اليمين إلى اليسار', aka: 'يُعرف أيضًا باسم', high: 'عالية', medium: 'متوسطة', low: 'منخفضة',
+    profiles_n: 'الحسابات', contact: 'معلومات الاتصال', no_contact: 'لم يتم العثور على معلومات اتصال عامة.', source: 'المصدر', copy: 'نسخ',
+    copied: 'تم النسخ', copy_failed: 'تعذّر النسخ', open: 'فتح', overview: 'نظرة سريعة', kpi_profiles: 'الحسابات التي وُجدت',
+    kpi_high: 'ثقة عالية', kpi_sites: 'المواقع التي فُحصت', kpi_variants: 'أسماء المستخدمين المجرَّبة', kpi_unchecked: 'تحتاج إلى فحص يدوي',
+    distribution: 'توزيع درجات الثقة', summary: 'الملخص', profiles: 'الحسابات على مواقع التواصل', search: 'ابحث بالموقع أو اسم المستخدم أو الاسم أو النبذة',
+    search_label: 'البحث في الحسابات', all: 'الكل', sort: 'الترتيب', sort_conf: 'حسب درجة الثقة', sort_site: 'حسب اسم الموقع', showing: 'عرض {n} من {total}',
+    no_profiles: 'لم يتم العثور على أي حساب.', no_match: 'لا توجد حسابات تطابق بحثك.', clear: 'مسح عوامل التصفية', f_name: 'الاسم', f_bio: 'النبذة',
+    f_location: 'المكان', f_followers: 'المتابعون', why: 'سبب هذا التقييم', experience: 'الخبرة المهنية', education: 'التعليم',
+    variants: 'أسماء المستخدمين التي فُحصت', found_n: 'موجود في {n} مواقع', found_1: 'موجود في موقع واحد', found_0: 'غير موجود',
+    unchecked: 'غير مؤكدة: تحقّق منها يدويًا', unchecked_hint: 'حظرت هذه المواقع الفحص الآلي أو تتطلب تسجيل الدخول. افتحها بنفسك للتأكد.',
+    th_site: 'الموقع', th_username: 'اسم المستخدم', th_status: 'الحالة', th_url: 'الرابط', st_WAF: 'محظور', st_UNKNOWN: 'لا يوجد رد',
+    st_UNRELIABLE: 'غير موثوق', st_LOGIN: 'يتطلب تسجيل الدخول', st_WAF_tip: 'عرض الموقع فحصًا للروبوتات أو رفض الطلب',
+    st_UNKNOWN_tip: 'انتهت المهلة أو حدث خطأ في الشبكة', st_UNRELIABLE_tip: 'يقول الموقع إن أي اسم مستخدم موجود، لذا لا يمكن الاعتماد على إجابته',
+    st_LOGIN_tip: 'لا يظهر الحساب إلا بعد تسجيل الدخول', method: 'كيف أُعدّ هذا التقرير', m_date: 'التاريخ', m_brief: 'الوصف الأولي',
+    m_browser: 'الفحص عبر المتصفح', m_bulk_check: 'الفحص الجماعي', m_duration: 'المدة الإجمالية', m_sites: 'المواقع التي فُحصت', m_variants: 'أسماء المستخدمين المفحوصة',
+    m_sources: 'قوائم المواقع', t_email: 'البريد الإلكتروني', t_phone: 'الهاتف', t_website: 'الموقع الإلكتروني', t_other: 'رابط', gen: 'أُنشئ باستخدام Athar',
+    private: 'كل البيانات موجودة داخل هذا الملف: فتحه لا يرسل أي شيء إلى أي مكان.',
+    legal: 'للاستخدام المشروع فقط: لمعرفة بصمتك الرقمية أو للعناية الواجبة أو للبحث المشروع. لا يُستخدم أبدًا للملاحقة أو المضايقة.',
+    top: 'العودة إلى الأعلى', photo: 'صورة {name}', nav: 'الأقسام', unknown: 'شخص غير معروف', doc: '{name} · تقرير Athar', demo: 'عرض تجريبي',
+  },
+  ckb: {
+    title: 'ڕاپۆرتی پرۆفایل', skip: 'بازدان بۆ ناوەڕۆک', lang: 'زمان', theme: 'ڕووکار', theme_auto: 'وەک سیستەم', theme_light: 'ڕووناک', theme_dark: 'تاریک',
+    menu: 'کردارەکانی تر', export_json: 'داگرتنی JSON', export_csv: 'داگرتنی هەژمارەکان (CSV)', print: 'چاپکردن یان پاشەکەوتکردن وەک PDF',
+    direction: 'ئاراستەی پەڕە', dir_ltr: 'چەپ بۆ ڕاست', dir_rtl: 'ڕاست بۆ چەپ', aka: 'هەروەها ناسراوە بە', high: 'بەرز', medium: 'مامناوەند', low: 'نزم',
+    profiles_n: 'هەژمارەکان', contact: 'زانیاری پەیوەندی', no_contact: 'هیچ زانیارییەکی پەیوەندیی گشتی نەدۆزرایەوە.', source: 'سەرچاوە', copy: 'کۆپی',
+    copied: 'کۆپی کرا', copy_failed: 'کۆپی نەکرا', open: 'کردنەوە', overview: 'بە کورتی', kpi_profiles: 'هەژمارە دۆزراوەکان',
+    kpi_high: 'متمانەی بەرز', kpi_sites: 'ماڵپەڕە پشکنراوەکان', kpi_variants: 'ناوە تاقیکراوەکان', kpi_unchecked: 'پێویستیان بە پشکنینی دەستییە',
+    distribution: 'دابەشبوونی ئاستی متمانە', summary: 'پوختە', profiles: 'هەژمارە کۆمەڵایەتییەکان', search: 'گەڕان بە ماڵپەڕ، ناوی بەکارهێنەر، ناو یان دەربارە',
+    search_label: 'گەڕان لە هەژمارەکان', all: 'هەموو', sort: 'ڕیزکردن', sort_conf: 'بەپێی ئاستی متمانە', sort_site: 'بەپێی ناوی ماڵپەڕ', showing: 'پیشاندانی {n} لە {total}',
+    no_profiles: 'هیچ هەژمارێک نەدۆزرایەوە.', no_match: 'هیچ هەژمارێک لەگەڵ گەڕانەکەت ناگونجێت.', clear: 'سڕینەوەی فلتەرەکان', f_name: 'ناو', f_bio: 'دەربارە',
+    f_location: 'شوێن', f_followers: 'شوێنکەوتووان', why: 'هۆکاری ئەم هەڵسەنگاندنە', experience: 'ئەزموونی کار', education: 'خوێندن',
+    variants: 'ناوە پشکنراوەکان', found_n: 'لە {n} ماڵپەڕ دۆزرایەوە', found_1: 'لە یەک ماڵپەڕ دۆزرایەوە', found_0: 'نەدۆزرایەوە',
+    unchecked: 'پشتڕاست نەکراوەتەوە: بە دەستی بیپشکنە', unchecked_hint: 'ئەم ماڵپەڕانە ڕێگرییان لە پشکنینی خۆکار کرد یان پێویستیان بە چوونەژوورەوە هەیە. خۆت بیانکەرەوە بۆ دڵنیابوون.',
+    th_site: 'ماڵپەڕ', th_username: 'ناوی بەکارهێنەر', th_status: 'دۆخ', th_url: 'بەستەر', st_WAF: 'ڕێگری لێکراو', st_UNKNOWN: 'وەڵام نییە',
+    st_UNRELIABLE: 'جێی متمانە نییە', st_LOGIN: 'پێویستی بە چوونەژوورەوەیە', st_WAF_tip: 'ماڵپەڕەکە پشکنینی ڕۆبۆتی پیشاندا یان داواکارییەکەی ڕەتکردەوە',
+    st_UNKNOWN_tip: 'کات تەواو بوو یان هەڵەیەکی تۆڕ ڕوویدا', st_UNRELIABLE_tip: 'ماڵپەڕەکە دەڵێت هەموو ناوێک بوونی هەیە، بۆیە وەڵامەکەی جێی متمانە نییە',
+    st_LOGIN_tip: 'هەژمارەکە تەنها دوای چوونەژوورەوە دەبینرێت', method: 'ئەم ڕاپۆرتە چۆن ئامادە کرا', m_date: 'بەروار', m_brief: 'کورتەی داواکاری',
+    m_browser: 'پشکنین بە وێبگەڕ', m_bulk_check: 'پشکنینی گشتی', m_duration: 'کۆی کات', m_sites: 'ماڵپەڕە پشکنراوەکان', m_variants: 'ناوە پشکنراوەکان',
+    m_sources: 'لیستی ماڵپەڕەکان', t_email: 'ئیمەیڵ', t_phone: 'تەلەفۆن', t_website: 'ماڵپەڕ', t_other: 'بەستەر', gen: 'دروستکراوە بە Athar',
+    private: 'هەموو زانیارییەکان لەناو ئەم فایلەدان: کردنەوەی هیچ شتێک بۆ هیچ شوێنێک نانێرێت.',
+    legal: 'تەنها بۆ بەکارهێنانی یاسایی: پشکنینی شوێنپێی دیجیتاڵیی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوا. هەرگیز بۆ شوێنکەوتنی نهێنی یان بێزارکردنی خەڵک نا.',
+    top: 'گەڕانەوە بۆ سەرەوە', photo: 'وێنەی {name}', nav: 'بەشەکان', unknown: 'کەسێکی نەناسراو', doc: '{name} · ڕاپۆرتی Athar', demo: 'نموونە',
+  },
+};
+const LANGS = [['en', 'English', 'EN'], ['ar', 'العربية', 'ع'], ['ckb', 'کوردی', 'کو']];
+const ALIAS = { ku: 'ckb', kurdish: 'ckb', arabic: 'ar', english: 'en' };
+const ICONS = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  check: '<path d="m5 12 5 5L20 7"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', auto: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>', down: '<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+  print: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+  pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', cap: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>', alert: '<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  up: '<path d="M12 19V5M5 12l7-7 7 7"/>', shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', dir: '<path d="M4 7h16M4 7l4-4M4 7l4 4M20 17H4M20 17l-4-4M20 17l-4 4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+};
+const arr = (x) => (Array.isArray(x) ? x : []);
+const str = (v) => (v == null ? '' : String(v));
+const S = D.subject && typeof D.subject === 'object' ? D.subject : {};
+const P = arr(D.profiles);
+const C = arr(D.contacts);
+const M = D.method && typeof D.method === 'object' ? D.method : {};
+const store = {
+  get(k) { try { return localStorage.getItem('athar.' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('athar.' + k, v); } catch (e) { /* file:// in some browsers */ } },
+};
+const params = new URLSearchParams(location.search);
+function pick(key, allowed, fallback) {
+  for (const raw of [params.get(key), store.get(key)]) {
+    const v = raw && (ALIAS[raw.toLowerCase()] || raw.toLowerCase());
+    if (v && allowed.includes(v)) return v;
+  }
+  return fallback;
+}
+const dataLang = ALIAS[str(D.lang).toLowerCase()] || str(D.lang).toLowerCase();
+const state = {
+  lang: pick('lang', ['en', 'ar', 'ckb'], ['en', 'ar', 'ckb'].includes(dataLang) ? dataLang : 'en'),
+  theme: pick('theme', ['auto', 'light', 'dark'], 'auto'),
+  dir: pick('dir', ['ltr', 'rtl'], 'ltr'),
+  filter: 'all', query: '', sort: 'confidence',
+};
+const t = (k, vars) => str((I18N[state.lang] || I18N.en)[k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => str(vars && vars[n]));
+const NUM = new Intl.NumberFormat('en-US');
+const fmtN = (n) => NUM.format(n);
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(Infinity)) if (k != null && k !== '' && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+function icon(name, cls) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('class', 'i' + (cls ? ' ' + cls : ''));
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICONS[name] || ''; // static markup from ICONS only, never data
+  return s;
+}
+const safe = (u) => (/^https?:\/\//i.test(str(u)) ? str(u) : null);
+const pretty = (u) => str(u).replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+const link = (u, text) => (safe(u) ? el('a', { href: safe(u), target: '_blank', rel: 'noopener noreferrer', dir: 'auto' }, text || pretty(u)) : el('span', { dir: 'auto' }, text || str(u)));
+const conf = (p) => (['high', 'medium'].includes(str(p.confidence).toLowerCase()) ? str(p.confidence).toLowerCase() : 'low');
+const count = (c) => P.filter((p) => conf(p) === c).length;
+function hue(s) { let h = 0; for (const ch of str(s)) h = (h * 31 + ch.codePointAt(0)) % 360; return h; }
+
+let toastTimer;
+function toast(msg, ok = true) {
+  const box = document.getElementById('toast');
+  box.replaceChildren(icon(ok ? 'check' : 'alert'), el('span', {}, msg));
+  box.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('on'), 1700);
+}
+async function copyText(v) {
+  try { await navigator.clipboard.writeText(v); }
+  catch (e) {
+    const ta = el('textarea', { style: 'position:fixed;opacity:0' }); ta.value = v; document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (!ok) return toast(t('copy_failed'), false);
+  }
+  toast(t('copied'));
+}
+const copyBtn = (value, small = true) => el('button', { type: 'button', class: 'btn icon' + (small ? ' sm' : ''), title: t('copy'), 'aria-label': t('copy') + ': ' + str(value), onclick: () => copyText(str(value)) }, icon('copy'));
+function download(name, type, text) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const slug = () => (str(S.name) || 'report').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'report';
+function csvCell(v) {
+  let s = str(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // a spreadsheet must never run a bio as a formula
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function exportCsv() {
+  const cols = ['site', 'url', 'username', 'confidence', 'reason', 'name', 'bio', 'location', 'followers'];
+  const lines = [cols.join(',')].concat(P.map((p) => cols.map((c) => csvCell(c === 'confidence' ? conf(p) : p[c])).join(',')));
+  download(slug() + '-profiles.csv', 'text/csv;charset=utf-8', String.fromCharCode(0xfeff) + lines.join('\r\n') + '\r\n');
+}
+const exportJson = () => download(slug() + '.json', 'application/json', JSON.stringify(D, null, 2));
+
+/* ----------------------------------------------------------------------------------------------- chrome */
+const media = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const scheme = state.theme === 'auto' ? (media.matches ? 'dark' : 'light') : state.theme;
+  document.documentElement.dataset.scheme = scheme;
+  const b = document.getElementById('themeBtn');
+  const next = { auto: 'light', light: 'dark', dark: 'auto' }[state.theme];
+  b.replaceChildren(icon({ auto: 'auto', light: 'sun', dark: 'moon' }[state.theme]));
+  b.title = t('theme') + ': ' + t('theme_' + state.theme);
+  b.setAttribute('aria-label', b.title);
+  b.onclick = () => { state.theme = next; store.set('theme', next); applyTheme(); };
+}
+media.addEventListener ? media.addEventListener('change', applyTheme) : media.addListener(applyTheme);
+
+function buildChrome() {
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  if (state.lang !== 'en' && state.dir === 'ltr') root.setAttribute('data-plain', ''); else root.removeAttribute('data-plain');
+  document.title = str(S.name) ? t('doc', { name: str(S.name) }) : t('title');
+  document.getElementById('skip').textContent = t('skip');
+  document.getElementById('brandSub').textContent = t('title');
+  const langs = document.getElementById('langs');
+  langs.setAttribute('aria-label', t('lang'));
+  langs.replaceChildren(...LANGS.map(([code, name, short]) => el('button', {
+    type: 'button', lang: code, title: name, 'aria-label': name, 'aria-pressed': String(code === state.lang),
+    onclick: () => { if (code !== state.lang) { state.lang = code; store.set('lang', code); renderAll(); } },
+  }, short)));
+  applyTheme();
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  menuBtn.replaceChildren(icon('dots'));
+  menuBtn.title = t('menu');
+  menuBtn.setAttribute('aria-label', t('menu'));
+  const close = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; menuBtn.setAttribute('aria-expanded', String(!menu.hidden)); };
+  const item = (ic, label, fn) => el('button', { type: 'button', role: 'menuitem', onclick: () => { close(); fn(); } }, icon(ic), label);
+  menu.replaceChildren(
+    item('down', t('export_json'), exportJson),
+    item('down', t('export_csv'), exportCsv),
+    item('print', t('print'), () => window.print()),
+    el('hr'),
+    el('div', { class: 'lbl' }, t('direction')),
+    el('div', { class: 'seg', role: 'group', 'aria-label': t('direction') }, ['ltr', 'rtl'].map((d) => el('button', {
+      type: 'button', 'aria-pressed': String(state.dir === d),
+      onclick: () => { state.dir = d; store.set('dir', d); close(); renderAll(); },
+    }, t('dir_' + d)))),
+  );
+  document.onclick = (e) => { if (!menu.hidden && !menu.contains(e.target)) close(); };
+  document.onkeydown = (e) => {
+    if (e.key === 'Escape') close();
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+    if (e.key === '/' && !typing) { const q = document.getElementById('q'); if (q) { e.preventDefault(); q.focus(); } }
+  };
+  const totop = document.getElementById('totop');
+  totop.replaceChildren(icon('up'));
+  totop.title = t('top');
+  totop.setAttribute('aria-label', t('top'));
+  totop.onclick = () => window.scrollTo({ top: 0 });
+  const demo = document.getElementById('demo');
+  demo.replaceChildren(...(str(D.demo) ? [el('div', { class: 'demo', role: 'note' }, icon('info'), el('span', { dir: 'auto' }, str(D.demo)))] : []));
+  document.getElementById('foot').replaceChildren(
+    el('div', { class: 'row' }, icon('shield'), el('span', {}, t('private'))),
+    el('div', {}, t('legal')),
+    el('div', { class: 'row' }, el('strong', {}, t('gen')), M.date ? el('span', {}, '· ' + str(M.date)) : null),
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------ aside */
+function contactIcon(type) { return { email: 'mail', phone: 'phone', website: 'link' }[type] || 'link'; }
+function contactValue(c) {
+  const v = str(c.value);
+  if (c.type === 'email' && /^[^\s@<>]+@[^\s@<>]+$/.test(v)) return el('a', { href: 'mailto:' + v, dir: 'ltr' }, v);
+  if (c.type === 'phone') return el('a', { href: 'tel:' + v.replace(/[^\d+]/g, ''), dir: 'ltr' }, v);
+  return link(v);
+}
+function sections() {
+  return [
+    ['overview', 'chart', t('overview'), null],
+    S.summary ? ['summary', 'doc', t('summary'), null] : null,
+    ['profiles', 'grid', t('profiles'), P.length],
+    arr(D.experience).length ? ['experience', 'brief', t('experience'), arr(D.experience).length] : null,
+    arr(D.education).length ? ['education', 'cap', t('education'), arr(D.education).length] : null,
+    arr(D.variants).length ? ['variants', 'at', t('variants'), arr(D.variants).length] : null,
+    arr(D.unchecked).length ? ['unchecked', 'alert', t('unchecked'), arr(D.unchecked).length] : null,
+    ['method', 'info', t('method'), null],
+  ].filter(Boolean);
+}
+function renderSide() {
+  const photo = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(str(S.photo)) ? str(S.photo) : safe(S.photo);
+  const name = str(S.name);
+  const aliases = [].concat(S.aliases || []).map(str).filter(Boolean);
+  const initials = (name || '?').split(/\s+/).map((w) => [...w][0] || '').join('').slice(0, 2).toUpperCase();
+  const hero = el('div', { class: 'card hero' },
+    photo ? el('img', { class: 'avatar', src: photo, alt: t('photo', { name: name || t('unknown') }), referrerpolicy: 'no-referrer', loading: 'lazy' })
+      : el('div', { class: 'avatar', 'aria-hidden': 'true' }, initials),
+    S.photo_credit ? el('div', { class: 'credit', dir: 'auto' }, str(S.photo_credit)) : null,
+    el('h1', { dir: 'auto' }, name || t('unknown')),
+    S.headline ? el('p', { class: 'headline', dir: 'auto' }, str(S.headline)) : null,
+    S.location ? el('div', { class: 'loc' }, icon('pin'), el('span', { dir: 'auto' }, str(S.location))) : null,
+    aliases.length ? el('div', { class: 'chips', 'aria-label': t('aka') }, aliases.map((a) => el('button', { type: 'button', class: 'chip', title: t('copy'), dir: 'auto', onclick: () => copyText(a) }, a))) : null,
+    el('div', { class: 'stats' },
+      el('div', { class: 'stat high' }, el('b', {}, fmtN(count('high'))), el('span', {}, t('high'))),
+      el('div', { class: 'stat medium' }, el('b', {}, fmtN(count('medium'))), el('span', {}, t('medium'))),
+      el('div', { class: 'stat' }, el('b', {}, fmtN(P.length)), el('span', {}, t('profiles_n')))),
+  );
+  const contact = el('div', { class: 'card' },
+    el('div', { class: 'sec-head' }, el('h2', {}, icon('user'), t('contact')), C.length ? el('span', { class: 'count' }, fmtN(C.length)) : null),
+    C.length ? C.map((c) => el('div', { class: 'crow' },
+      el('span', { class: 'cicon' }, icon(contactIcon(c.type))),
+      el('div', { class: 'cval' }, el('div', { class: 'ctype' }, t('t_' + (['email', 'phone', 'website'].includes(c.type) ? c.type : 'other'))),
+        contactValue(c), c.source ? el('div', { class: 'src' }, t('source') + ': ', link(c.source)) : null),
+      copyBtn(c.value))) : el('p', { class: 'muted', style: 'margin:0' }, t('no_contact')),
+    el('div', { class: 'actions', style: 'margin-top:14px' },
+      el('button', { type: 'button', class: 'btn', onclick: exportJson }, icon('down'), 'JSON'),
+      el('button', { type: 'button', class: 'btn', onclick: exportCsv }, icon('down'), 'CSV')),
+  );
+  const nav = el('nav', { class: 'card navcard', 'aria-label': t('nav') }, el('div', { class: 'nav' },
+    sections().map(([id, ic, label, n]) => el('a', { href: '#' + id, 'data-sec': id }, icon(ic), el('span', {}, label), n != null ? el('span', { class: 'count' }, fmtN(n)) : null))));
+  document.getElementById('side').replaceChildren(el('div', { class: 'stick' }, el('div', { class: 'side-top' }, hero, contact), nav));
+}
+
+/* ------------------------------------------------------------------------------------------------- main */
+const card = (id, ic, title, n, ...kids) => el('section', { class: 'card', id, 'aria-labelledby': id + '-h' },
+  el('div', { class: 'sec-head' }, el('h2', { id: id + '-h' }, icon(ic), title), n != null ? el('span', { class: 'count' }, fmtN(n)) : null), ...kids);
+
+function overview() {
+  const unchecked = arr(D.unchecked).length;
+  const tiles = [
+    ['', P.length, t('kpi_profiles')], ['high', count('high'), t('kpi_high')],
+    M.sites != null && str(M.sites) !== '' ? ['', M.sites, t('kpi_sites')] : null,
+    M.variants != null && str(M.variants) !== '' ? ['', M.variants, t('kpi_variants')] : null,
+    unchecked ? ['warn', unchecked, t('kpi_unchecked')] : null,
+  ].filter(Boolean);
+  const total = P.length || 1;
+  const parts = ['high', 'medium', 'low'].map((c) => [c, count(c)]);
+  return card('overview', 'chart', t('overview'), null,
+    el('div', { class: 'kpis' }, tiles.map(([cls, v, label]) => el('div', { class: 'kpi ' + cls }, el('b', {}, typeof v === 'number' ? fmtN(v) : str(v)), el('span', {}, label)))),
+    P.length ? el('div', { class: 'dist' },
+      el('div', { class: 'bar', role: 'img', 'aria-label': t('distribution') + ': ' + parts.map(([c, n]) => t(c) + ' ' + n).join(', ') },
+        parts.filter(([, n]) => n).map(([c, n]) => el('i', { class: c, style: 'width:' + (n * 100 / total).toFixed(2) + '%' }))),
+      el('div', { class: 'legend' }, parts.map(([c, n]) => el('span', {}, el('i', { class: 'dot ' + c }), t(c) + ' · ' + fmtN(n))))) : null);
+}
+
+const grid = el('div', { class: 'grid' });
+const shown = el('p', { class: 'shown', 'aria-live': 'polite' });
+const ORDER = { high: 0, medium: 1, low: 2 };
+function profileCard(p) {
+  const c = conf(p);
+  const fact = (k, v) => (str(v) !== '' ? [el('dt', {}, t(k)), el('dd', { dir: 'auto' }, str(v))] : []);
+  const facts = [fact('f_name', p.name), fact('f_bio', p.bio), fact('f_location', p.location), fact('f_followers', p.followers)].flat();
+  return el('article', { class: 'pcard ' + c },
+    el('div', { class: 'phead' },
+      el('span', { class: 'mono', style: '--h:' + hue(p.site), 'aria-hidden': 'true' }, ([...str(p.site).replace(/^[^\p{L}\p{N}]+/u, '')][0] || '?').toUpperCase()),
+      el('div', { class: 'ptitle' }, el('h3', { dir: 'auto' }, str(p.site) || '?'), str(p.username) ? el('div', { class: 'handle', dir: 'ltr' }, '@' + str(p.username).replace(/^@/, '')) : null),
+      el('span', { class: 'badge ' + c }, t(c))),
+    str(p.url) ? el('div', { class: 'urlrow' }, Object.assign(link(p.url), { className: 'u', title: str(p.url) }), copyBtn(p.url),
+      safe(p.url) ? el('a', { class: 'btn icon sm', href: safe(p.url), target: '_blank', rel: 'noopener noreferrer', title: t('open'), 'aria-label': t('open') }, icon('ext')) : null) : null,
+    facts.length ? el('dl', { class: 'facts' }, facts) : null,
+    str(p.reason) ? el('p', { class: 'why', title: t('why') }, icon('info'), el('span', { dir: 'auto' }, str(p.reason))) : null);
+}
+function drawProfiles() {
+  const q = state.query.trim().toLowerCase();
+  const list = P.filter((p) => state.filter === 'all' || conf(p) === state.filter)
+    .filter((p) => !q || ['site', 'username', 'name', 'bio', 'location', 'url', 'reason'].some((k) => str(p[k]).toLowerCase().includes(q)))
+    .sort(state.sort === 'site' ? (a, b) => str(a.site).localeCompare(str(b.site)) : (a, b) => ORDER[conf(a)] - ORDER[conf(b)]);
+  shown.textContent = t('showing', { n: fmtN(list.length), total: fmtN(P.length) });
+  grid.replaceChildren(...(list.length ? list.map(profileCard) : [el('div', { class: 'empty', style: 'grid-column:1/-1' }, icon('search'), el('div', {}, t('no_match')),
+    el('button', { type: 'button', class: 'btn sm', style: 'margin-top:10px', onclick: () => { state.filter = 'all'; state.query = ''; renderMain(); } }, t('clear')))]));
+}
+function profiles() {
+  if (!P.length) return card('profiles', 'grid', t('profiles'), 0, el('div', { class: 'empty' }, icon('search'), el('div', {}, t('no_profiles'))));
+  const filters = el('div', { class: 'filters', role: 'group', 'aria-label': t('profiles') }, ['all', 'high', 'medium', 'low'].map((f) => el('button', {
+    type: 'button', class: 'fchip', 'aria-pressed': String(state.filter === f),
+    onclick: (e) => { state.filter = f; filters.querySelectorAll('.fchip').forEach((x) => x.setAttribute('aria-pressed', String(x === e.currentTarget))); drawProfiles(); },
+  }, f === 'all' ? null : el('i', { class: 'dot ' + f }), t(f), el('span', { class: 'n' }, fmtN(f === 'all' ? P.length : count(f))))));
+  const input = el('input', { id: 'q', type: 'search', placeholder: t('search'), 'aria-label': t('search_label'), dir: 'auto', autocomplete: 'off', value: state.query,
+    oninput: (e) => { state.query = e.target.value; drawProfiles(); } });
+  const sort = el('select', { 'aria-label': t('sort'), onchange: (e) => { state.sort = e.target.value; drawProfiles(); } },
+    el('option', { value: 'confidence', selected: state.sort === 'confidence' }, t('sort_conf')), el('option', { value: 'site', selected: state.sort === 'site' }, t('sort_site')));
+  drawProfiles();
+  return card('profiles', 'grid', t('profiles'), P.length,
+    el('div', { class: 'toolbar' }, el('label', { class: 'search' }, icon('search'), input, el('kbd', { 'aria-hidden': 'true' }, '/')), sort),
+    el('div', { class: 'toolbar' }, filters), shown, grid);
+}
+const join = (...xs) => xs.map(str).filter(Boolean).join(' · ');
+const timeline = (items, head, sub) => el('ol', { class: 'tl' }, items.map((i) => el('li', {},
+  el('strong', { dir: 'auto' }, head(i)), sub(i) ? el('div', { class: 'when', dir: 'auto' }, sub(i)) : null, i.source ? el('div', { class: 'src' }, t('source') + ': ', link(i.source)) : null)));
+function variants() {
+  const V = arr(D.variants);
+  const max = Math.max(1, ...V.map((v) => Number(v.found) || 0));
+  return card('variants', 'at', t('variants'), V.length, el('div', {}, V.map((v) => {
+    const n = Number(v.found) || 0;
+    return el('div', { class: 'vrow' }, el('span', { class: 'vname', dir: 'ltr' }, str(v.username)),
+      el('div', { class: 'vbar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + (n * 100 / max).toFixed(1) + '%' })),
+      el('span', { class: 'vn' }, n === 0 ? t('found_0') : n === 1 ? t('found_1') : t('found_n', { n: fmtN(n) })), copyBtn(v.username));
+  })));
+}
+function unchecked() {
+  const U = arr(D.unchecked);
+  const status = (s) => { const k = str(s).toUpperCase(); return I18N.en['st_' + k] ? el('span', { class: 'badge ' + (k === 'UNRELIABLE' ? 'low' : 'bad'), title: t('st_' + k + '_tip') }, t('st_' + k)) : el('span', { class: 'badge low' }, str(s)); };
+  const heads = [t('th_site'), t('th_username'), t('th_status'), t('th_url')];
+  return card('unchecked', 'alert', t('unchecked'), U.length, el('p', { class: 'muted', style: 'margin:-4px 0 12px;font-size:14px' }, t('unchecked_hint')),
+    el('div', { class: 'tw' }, el('table', { class: 'rtable' }, el('thead', {}, el('tr', {}, heads.map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, U.map((u) => el('tr', {}, el('td', { 'data-label': heads[0], dir: 'auto' }, str(u.site)), el('td', { class: 'u', 'data-label': heads[1], dir: 'ltr' }, str(u.username)),
+        el('td', { 'data-label': heads[2] }, status(u.status)), el('td', { 'data-label': heads[3] }, link(u.url))))))));
+}
+function method() {
+  const rows = ['date', 'brief', 'browser', 'bulk_check', 'duration', 'sites', 'variants', 'sources'].map((k) => [k, M[k]]).filter(([, v]) => str(v) !== '');
+  return card('method', 'info', t('method'), null, el('dl', { class: 'method' }, rows.map(([k, v]) => [el('dt', {}, t('m_' + k)), el('dd', { dir: 'auto' }, typeof v === 'number' ? fmtN(v) : str(v))])));
+}
+function renderMain() {
+  const tabs = el('nav', { class: 'tabs', 'aria-label': t('nav') }, sections().map(([id, ic, label, n]) => el('a', { href: '#' + id, 'data-sec': id }, icon(ic), label)));
+  const main = document.getElementById('main');
+  main.replaceChildren(...[tabs, overview(),
+    S.summary ? card('summary', 'doc', t('summary'), null, el('p', { class: 'summary', dir: 'auto' }, str(S.summary))) : null,
+    profiles(),
+    arr(D.experience).length ? card('experience', 'brief', t('experience'), null, timeline(arr(D.experience), (i) => join(i.title, i.org), (i) => str(i.period))) : null,
+    arr(D.education).length ? card('education', 'cap', t('education'), null, timeline(arr(D.education), (i) => str(i.school), (i) => join(i.degree, i.period))) : null,
+    arr(D.variants).length ? variants() : null,
+    arr(D.unchecked).length ? unchecked() : null,
+    method()].filter(Boolean)); // replaceChildren would print a null as text
+  spy();
+}
+let observer;
+function spy() {
+  if (observer) observer.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  const mark = (id) => document.querySelectorAll('[data-sec]').forEach((a) => {
+    const on = a.dataset.sec === id;
+    a.classList.toggle('on', on);
+    if (on && a.parentElement.classList.contains('tabs')) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  observer = new IntersectionObserver((entries) => {
+    const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (vis) mark(vis.target.id);
+  }, { rootMargin: '-120px 0px -60% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
+}
+function renderAll() {
+  const y = window.scrollY;
+  buildChrome();
+  renderSide();
+  renderMain();
+  window.scrollTo(0, y);
+}
+window.addEventListener('scroll', () => document.getElementById('totop').classList.toggle('on', window.scrollY > 600), { passive: true });
+renderAll();
+</script>
+</body>
+</html>

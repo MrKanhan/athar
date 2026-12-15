@@ -72,6 +72,7 @@ cat > "$WORK/check.mjs" <<'EOF'
 #!/usr/bin/env node
 // Athar checker: test usernames against the Sherlock, WhatsMyName and Maigret site lists.
 // Node.js 18.3+, no dependencies.
+import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -83,11 +84,6 @@ import tls from 'node:tls';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-
-// DNS lookups and decompression run on libuv's thread pool, which has 4 threads by default, so 20 parallel requests
-// to 20 different hosts would queue for name resolution. A bigger pool made a full run about 25% faster with the
-// same number of workers (same load on each site). It must be set before the pool's first use; an explicit value wins.
-if (!process.env.UV_THREADPOOL_SIZE) process.env.UV_THREADPOOL_SIZE = '64';
 
 export const VERSION = '1.0.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
@@ -465,11 +461,35 @@ export function fromSherlock(json, excluded = new Set()) {
   return out;
 }
 
+const SEARCH_PARAM = /^(q|query|search|s|term|keywords?|text)$/i;
+const ACCOUNT_WORDS = /member|user|author|account|profile|people/i;
+
+/**
+ * True when a profile URL template is a general search page: the username goes into a search query that is not a
+ * member or user search (archive.org's search.php?query={}, Zenodo's search?q={}). A hit there means "the name
+ * appears somewhere", not "this account exists", so such entries are left out unless --site asks for them.
+ * Forum checks such as search.php?author={} or member searches are account checks and are kept.
+ */
+export function isSearchUrl(template) {
+  let url;
+  try {
+    url = new URL(String(template).split('{}').join('athar'));
+  } catch {
+    return false;
+  }
+  if (ACCOUNT_WORDS.test(url.pathname + url.search)) return false;
+  for (const [name, value] of url.searchParams) {
+    if (value.includes('athar') && SEARCH_PARAM.test(name)) return true;
+  }
+  return false;
+}
+
 /** WhatsMyName: a profile answers e_code AND contains e_string; m_code is the "missing" answer. */
-export function fromWhatsMyName(json) {
+export function fromWhatsMyName(json, { keepSearch = false } = {}) {
   const out = {};
   for (const s of json.sites || []) {
     if (!s || typeof s !== 'object' || !s.name || !s.uri_check || s.valid === false) continue;
+    if (!keepSearch && isSearchUrl(swap(s.uri_pretty || s.uri_check, '{account}', '{}'))) continue;
     const info = {
       url: swap(s.uri_pretty || s.uri_check, '{account}', '{}'),
       urlProbe: swap(s.uri_check, '{account}', '{}'),
@@ -491,11 +511,17 @@ export function fromWhatsMyName(json) {
 
 const ADULT = new Set(['porn', 'erotic']);
 
+/** A Maigret URL template with {urlMain}, {urlSubpath} and {username} filled in ({} for the username). */
+function mtpl(s, t) {
+  const main = String(s.urlMain || '').replace(/\/+$/, '');
+  return String(t).split('{urlMain}').join(main).split('{urlSubpath}').join(s.urlSubpath || '').split('{username}').join('{}');
+}
+
 /**
  * Maigret: engine templates are merged in, only username sites over http(s) that need no token are kept,
  * ranked by popularity (alexaRank); `top` > 0 keeps the first `top`.
  */
-export function fromMaigret(json, top = DEFAULT_TOP) {
+export function fromMaigret(json, top = DEFAULT_TOP, { keepSearch = false } = {}) {
   const engines = json.engines || {};
   const list = [];
   for (const [name, raw] of Object.entries(json.sites || {})) {
@@ -503,14 +529,14 @@ export function fromMaigret(json, top = DEFAULT_TOP) {
     const s = { ...(engines[raw.engine]?.site || {}), ...raw };
     if (s.disabled || s.activation || (s.type && s.type !== 'username') || (s.protocol && !/^https?$/.test(s.protocol))) continue;
     if (!s.url || !['message', 'status_code', 'response_url'].includes(s.checkType)) continue;
+    if (!keepSearch && isSearchUrl(mtpl(s, s.url))) continue;
     list.push([name, s]);
   }
   const rank = (s) => (Number(s.alexaRank) > 0 ? Number(s.alexaRank) : Infinity);
   list.sort((a, b) => rank(a[1]) - rank(b[1]));
   const out = {};
   for (const [name, s] of top > 0 ? list.slice(0, top) : list) {
-    const main = String(s.urlMain || '').replace(/\/+$/, '');
-    const tpl = (t) => String(t).split('{urlMain}').join(main).split('{urlSubpath}').join(s.urlSubpath || '').split('{username}').join('{}');
+    const tpl = (t) => mtpl(s, t);
     const info = {
       url: tpl(s.url),
       urlMain: s.urlMain,
@@ -868,16 +894,17 @@ export async function fetchList(url, { proxy, refresh = false, timeout = 60 } = 
 
 /**
  * The sites to check. Offline with --data (each file's format is detected); otherwise the chosen lists are
- * downloaded (Sherlock's false-positive exclusions too, unless --site is given). Filters: --site, --nsfw.
+ * downloaded (Sherlock's false-positive exclusions too, unless --site is given). Filters: --site, --nsfw, search pages.
  */
 export async function loadSites({ data = [], site = [], nsfw = false, proxy = null, source, top = DEFAULT_TOP, refresh = false } = {}, warn = () => {}) {
   const lists = [];
+  const opts = { keepSearch: site.length > 0 }; // --site also overrides the search-page filter
   const files = asList(data);
   if (files.length) {
     for (const f of files) {
       const json = JSON.parse(decodeText(fs.readFileSync(f)));
       const kind = detectFormat(json);
-      lists.push([kind, kind === 'whatsmyname' ? fromWhatsMyName(json) : kind === 'maigret' ? fromMaigret(json, top) : fromSherlock(json)]);
+      lists.push([kind, kind === 'whatsmyname' ? fromWhatsMyName(json, opts) : kind === 'maigret' ? fromMaigret(json, top, opts) : fromSherlock(json)]);
     }
   } else {
     const chosen = source ? parseSources(source) : Object.keys(SOURCES);
@@ -902,7 +929,7 @@ export async function loadSites({ data = [], site = [], nsfw = false, proxy = nu
           }
         }
         lists.push([name, fromSherlock(json, excluded)]);
-      } else lists.push([name, name === 'whatsmyname' ? fromWhatsMyName(json) : fromMaigret(json, top)]);
+      } else lists.push([name, name === 'whatsmyname' ? fromWhatsMyName(json, opts) : fromMaigret(json, top, opts)]);
     }
     if (!lists.length) throw new UsageError('error: could not download any site list; pass a saved copy with --data data.json', 1);
   }
@@ -1064,7 +1091,13 @@ export async function main(argv = process.argv.slice(2)) {
 
   const stop = new AbortController();
   let stops = 0;
+  let lastStop = 0;
   const onSignal = () => {
+    // A terminal's Ctrl-C reaches this process twice when it runs under relaunch(): once from the terminal and once
+    // passed on by the parent. Only a second press at least half a second later means "give up now".
+    const now = Date.now();
+    if (stops && now - lastStop < 500) return;
+    lastStop = now;
     if (++stops > 1) process.exit(130); // second Ctrl-C: give up immediately
     err('\ninterrupted: writing partial results');
     stop.abort();
@@ -1103,7 +1136,7 @@ function isMain() {
     return false;
   }
 }
-if (isMain()) {
+function run() {
   main().then((code) => {
     process.exitCode = code;
     setTimeout(() => process.exit(code), 3000).unref(); // safety net if a socket lingers
@@ -1112,8 +1145,40 @@ if (isMain()) {
     process.exit(1);
   });
 }
+
+/**
+ * Node resolves host names on libuv's thread pool, which has 4 threads by default. A lookup of a dead domain can hold
+ * a thread for 20 s or more (on Windows especially), so a handful of dead sites in the lists stalls every other
+ * request. Python's threads have no such limit. The pool size is read when the pool starts, and Node starts it while
+ * loading this module, so it cannot be raised from here: run the check in a child process that has
+ * UV_THREADPOOL_SIZE from the start. Measured: 32 lookups of dead domains, 177 s with 4 threads, 11 s with 64.
+ * The load on each site is unchanged (still --workers requests at a time).
+ */
+function relaunch() {
+  const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: 'inherit', env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
+  });
+  // Pass on signals sent to this process alone (e.g. kill <pid>). Windows has none to pass on: Ctrl-C reaches the
+  // child through the shared console, and kill() there would end it without writing the partial results.
+  const forward = (sig) => {
+    if (process.platform !== 'win32' && child.exitCode === null && child.signalCode === null) child.kill(sig);
+  };
+  process.on('SIGINT', forward);
+  process.on('SIGTERM', forward);
+  child.on('error', () => { // could not start a process: run here, with the smaller pool
+    process.off('SIGINT', forward);
+    process.off('SIGTERM', forward);
+    run();
+  });
+  child.on('exit', (code, signal) => process.exit(code ?? (signal ? 128 + (os.constants.signals[signal] || 0) : 1)));
+}
+
+if (isMain()) {
+  if (process.env.UV_THREADPOOL_SIZE) run(); // already relaunched, or set by the user
+  else relaunch();
+}
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 816ac842880be5f9a2070a80497ae1bf0c3a12d8caea70a6095cd0bc62089513 "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 315df4f66223c712bb74f034af006727cd4b26f838d6830ff4da02ecdf3a2efe "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (roughly 20 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
@@ -1135,7 +1200,7 @@ Options:
 
 - `--source sherlock,whatsmyname,maigret`: the site lists to use (default: all three, ~1,100 sites). `--source sherlock` (~450 sites) is the quickest.
 - `--top 2000`: how many Maigret sites to include, most popular first (default 500; `0` means all ~27,000, which takes hours).
-- `--site GitHub --site Reddit`: only those sites. This also overrides the exclusion and NSFW filters for them.
+- `--site GitHub --site Reddit`: only those sites. This also overrides the exclusion, NSFW and search-page filters for them.
 - `--nsfw`: include adult sites. Use it only when the user asks.
 - `--proxy http://host:port`: route everything, site lists included, through a proxy.
 - `--data list.json` (repeatable): an offline or pinned site list in any of the three formats.

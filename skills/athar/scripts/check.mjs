@@ -390,11 +390,35 @@ export function fromSherlock(json, excluded = new Set()) {
   return out;
 }
 
+const SEARCH_PARAM = /^(q|query|search|s|term|keywords?|text)$/i;
+const ACCOUNT_WORDS = /member|user|author|account|profile|people/i;
+
+/**
+ * True when a profile URL template is a general search page: the username goes into a search query that is not a
+ * member or user search (archive.org's search.php?query={}, Zenodo's search?q={}). A hit there means "the name
+ * appears somewhere", not "this account exists", so such entries are left out unless --site asks for them.
+ * Forum checks such as search.php?author={} or member searches are account checks and are kept.
+ */
+export function isSearchUrl(template) {
+  let url;
+  try {
+    url = new URL(String(template).split('{}').join('athar'));
+  } catch {
+    return false;
+  }
+  if (ACCOUNT_WORDS.test(url.pathname + url.search)) return false;
+  for (const [name, value] of url.searchParams) {
+    if (value.includes('athar') && SEARCH_PARAM.test(name)) return true;
+  }
+  return false;
+}
+
 /** WhatsMyName: a profile answers e_code AND contains e_string; m_code is the "missing" answer. */
-export function fromWhatsMyName(json) {
+export function fromWhatsMyName(json, { keepSearch = false } = {}) {
   const out = {};
   for (const s of json.sites || []) {
     if (!s || typeof s !== 'object' || !s.name || !s.uri_check || s.valid === false) continue;
+    if (!keepSearch && isSearchUrl(swap(s.uri_pretty || s.uri_check, '{account}', '{}'))) continue;
     const info = {
       url: swap(s.uri_pretty || s.uri_check, '{account}', '{}'),
       urlProbe: swap(s.uri_check, '{account}', '{}'),
@@ -416,11 +440,17 @@ export function fromWhatsMyName(json) {
 
 const ADULT = new Set(['porn', 'erotic']);
 
+/** A Maigret URL template with {urlMain}, {urlSubpath} and {username} filled in ({} for the username). */
+function mtpl(s, t) {
+  const main = String(s.urlMain || '').replace(/\/+$/, '');
+  return String(t).split('{urlMain}').join(main).split('{urlSubpath}').join(s.urlSubpath || '').split('{username}').join('{}');
+}
+
 /**
  * Maigret: engine templates are merged in, only username sites over http(s) that need no token are kept,
  * ranked by popularity (alexaRank); `top` > 0 keeps the first `top`.
  */
-export function fromMaigret(json, top = DEFAULT_TOP) {
+export function fromMaigret(json, top = DEFAULT_TOP, { keepSearch = false } = {}) {
   const engines = json.engines || {};
   const list = [];
   for (const [name, raw] of Object.entries(json.sites || {})) {
@@ -428,14 +458,14 @@ export function fromMaigret(json, top = DEFAULT_TOP) {
     const s = { ...(engines[raw.engine]?.site || {}), ...raw };
     if (s.disabled || s.activation || (s.type && s.type !== 'username') || (s.protocol && !/^https?$/.test(s.protocol))) continue;
     if (!s.url || !['message', 'status_code', 'response_url'].includes(s.checkType)) continue;
+    if (!keepSearch && isSearchUrl(mtpl(s, s.url))) continue;
     list.push([name, s]);
   }
   const rank = (s) => (Number(s.alexaRank) > 0 ? Number(s.alexaRank) : Infinity);
   list.sort((a, b) => rank(a[1]) - rank(b[1]));
   const out = {};
   for (const [name, s] of top > 0 ? list.slice(0, top) : list) {
-    const main = String(s.urlMain || '').replace(/\/+$/, '');
-    const tpl = (t) => String(t).split('{urlMain}').join(main).split('{urlSubpath}').join(s.urlSubpath || '').split('{username}').join('{}');
+    const tpl = (t) => mtpl(s, t);
     const info = {
       url: tpl(s.url),
       urlMain: s.urlMain,
@@ -793,16 +823,17 @@ export async function fetchList(url, { proxy, refresh = false, timeout = 60 } = 
 
 /**
  * The sites to check. Offline with --data (each file's format is detected); otherwise the chosen lists are
- * downloaded (Sherlock's false-positive exclusions too, unless --site is given). Filters: --site, --nsfw.
+ * downloaded (Sherlock's false-positive exclusions too, unless --site is given). Filters: --site, --nsfw, search pages.
  */
 export async function loadSites({ data = [], site = [], nsfw = false, proxy = null, source, top = DEFAULT_TOP, refresh = false } = {}, warn = () => {}) {
   const lists = [];
+  const opts = { keepSearch: site.length > 0 }; // --site also overrides the search-page filter
   const files = asList(data);
   if (files.length) {
     for (const f of files) {
       const json = JSON.parse(decodeText(fs.readFileSync(f)));
       const kind = detectFormat(json);
-      lists.push([kind, kind === 'whatsmyname' ? fromWhatsMyName(json) : kind === 'maigret' ? fromMaigret(json, top) : fromSherlock(json)]);
+      lists.push([kind, kind === 'whatsmyname' ? fromWhatsMyName(json, opts) : kind === 'maigret' ? fromMaigret(json, top, opts) : fromSherlock(json)]);
     }
   } else {
     const chosen = source ? parseSources(source) : Object.keys(SOURCES);
@@ -827,7 +858,7 @@ export async function loadSites({ data = [], site = [], nsfw = false, proxy = nu
           }
         }
         lists.push([name, fromSherlock(json, excluded)]);
-      } else lists.push([name, name === 'whatsmyname' ? fromWhatsMyName(json) : fromMaigret(json, top)]);
+      } else lists.push([name, name === 'whatsmyname' ? fromWhatsMyName(json, opts) : fromMaigret(json, top, opts)]);
     }
     if (!lists.length) throw new UsageError('error: could not download any site list; pass a saved copy with --data data.json', 1);
   }

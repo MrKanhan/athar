@@ -161,7 +161,7 @@ Many sites answer "found" for names that don't exist. For every site and every u
 | [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) | ~690 | an exact status code **and** a marker text on the profile page | CC BY-SA 4.0 |
 | [Maigret](https://github.com/soxoj/maigret) | ~28,000 | presence and absence texts, status codes and redirects, with forum-engine templates | MIT |
 
-The lists are downloaded as data (none of their code is used) and cached for 12 hours. They are merged in the order above, and a platform already covered by an earlier list is not checked twice. By default Maigret contributes its 500 most popular sites, for about **1,100 sites per username**.
+The lists are downloaded as data (none of their code is used) and cached for 12 hours. They are merged in the order above, and a platform already covered by an earlier list is not checked twice. General search pages (archive.org search, Zenodo, OP.GG summoner search and about 30 more) are skipped, because a hit there means the name appears somewhere, not that an account exists. By default Maigret contributes its 500 most popular sites, for about **1,100 sites per username**.
 
 | Choice | Sites | Time for 12 variants* |
 |---|---|---|
@@ -185,7 +185,7 @@ node skills/athar/scripts/check.mjs [usernames ...] [options]
 | `--out FILE` | CSV output (default `results.csv`) |
 | `--source LISTS` | `sherlock`, `whatsmyname` (`wmn`), `maigret`, or `all` (default) |
 | `--top N` | Maigret sites to include, most popular first (default 500; `0` = all) |
-| `--site NAME` | only this site (repeatable); also lifts the NSFW and exclusion filters for it |
+| `--site NAME` | only this site (repeatable); also lifts the NSFW, exclusion and search-page filters for it |
 | `--data FILE` | a local site list in any of the three formats (repeatable) |
 | `--nsfw` | include adult sites |
 | `--proxy URL` | route everything through an HTTP(S) proxy (`HTTPS_PROXY` / `NO_PROXY` are honoured too) |

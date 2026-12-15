@@ -242,6 +242,7 @@ describe('site lists', () => {
       { name: 'Post', uri_check: 'https://post.test/api', post_body: '{"u":"{account}"}', headers: { 'Content-Type': 'application/json' }, e_code: 200, e_string: 'taken', m_code: 302, m_string: '', cat: 'tech', strip_bad_char: '.' },
       { name: 'Adult', uri_check: 'https://adult.test/{account}', e_code: 200, e_string: 'x', m_code: 404, m_string: 'y', cat: 'xx NSFW xx' },
       { name: 'Invalid', uri_check: 'https://invalid.test/{account}', e_code: 200, e_string: 'x', m_code: 404, m_string: 'y', cat: 'misc', valid: false },
+      { name: 'Mentions', uri_check: 'https://archive.test/search.php?query={account}', e_code: 200, e_string: 'x', m_code: 200, m_string: 'y', cat: 'archived' },
     ],
   };
   const maigret = {
@@ -255,6 +256,7 @@ describe('site lists', () => {
       Token: { url: 'https://tok.test/{username}', checkType: 'message', alexaRank: 6, activation: { method: 'x' } },
       Adult: { url: 'https://xxx.test/{username}', checkType: 'status_code', alexaRank: 7, tags: ['porn'] },
       Unranked: { url: 'https://zzz.test/{username}', checkType: 'status_code', ignore403: true, errors: { 'Rate limited': 'Rate limited' } },
+      Papers: { url: 'https://papers.test/search?q={username}', checkType: 'message', absenceStrs: ['0 results'], alexaRank: 8 },
     },
   };
 
@@ -284,6 +286,25 @@ describe('site lists', () => {
     assert.deepEqual(all.Unranked.errorCode, [403]);
     assert.deepEqual(all.Unranked.errorPages, { 'Rate limited': 'Rate limited' });
     assert.deepEqual(Object.keys(check.fromMaigret(maigret, 2)), ['Forum1', 'Big']);
+  });
+
+  test('isSearchUrl: general search pages, not account checks', () => {
+    for (const url of ['https://archive.org/search.php?query=creator:{}', 'https://op.gg/lol/summoners/search?q={}&region=na',
+      'https://zenodo.org/search?q=name%3A%22{}%22&l=list', 'https://commons.datacite.org/?query=creators.name:{}', 'https://mcuuid.net/?q={}']) {
+      assert.equal(check.isSearchUrl(url), true, url);
+    }
+    for (const url of ['https://github.com/{}', 'https://forum.test/search.php?author={}', 'https://www.avforums.com/members/?username={}',
+      'https://x.test/index.php?app=core&module=search&type=core_members&q={}', 'https://mastodon.social/api/v2/search?q={}&type=accounts',
+      'https://stackoverflow.com/users/filter?search={}', 'https://{}.tumblr.com', 'https://q.test/{}?q=static', 'not a url {}']) {
+      assert.equal(check.isSearchUrl(url), false, url);
+    }
+  });
+
+  test('search pages are left out unless asked for', () => {
+    assert.ok(!('Mentions' in check.fromWhatsMyName(wmn)));
+    assert.ok('Mentions' in check.fromWhatsMyName(wmn, { keepSearch: true }));
+    assert.ok(!('Papers' in check.fromMaigret(maigret, 0)));
+    assert.equal(check.fromMaigret(maigret, 0, { keepSearch: true }).Papers.url, 'https://papers.test/search?q={}');
   });
 
   test('hostKey', () => {
@@ -316,6 +337,7 @@ describe('site lists', () => {
     assert.deepEqual(Object.keys(sites), ['GitHub', 'Wmn', 'Post', 'Forum1', 'Big', 'Unranked']);
     assert.ok('Adult' in await check.loadSites({ data: files, top: 0, nsfw: true }));
     assert.deepEqual(Object.keys(await check.loadSites({ data: files, top: 0, site: ['adult', 'github'] })), ['GitHub', 'Adult']);
+    assert.deepEqual(Object.keys(await check.loadSites({ data: files, top: 0, site: ['papers', 'mentions'] })), ['Mentions', 'Papers']);
   });
 });
 

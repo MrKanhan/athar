@@ -32,7 +32,7 @@ Every list's rules are honoured:
 - Maigret's `ignore403`, custom headers and site-specific error pages, which count as `WAF`
 - regex limits on valid usernames from all three lists
 
-Sites that need tokens or session activation, sites that take numeric IDs instead of usernames, Tor/I2P sites, and disabled entries are skipped.
+Sites that need tokens or session activation, sites that take numeric IDs instead of usernames, Tor/I2P sites, and disabled entries are skipped. So are general search pages from WhatsMyName and Maigret (archive.org search, Zenodo, OP.GG summoner search and about 30 others): a hit there means the name appears somewhere, not that an account exists. Forum author and member searches are account checks and are kept. `--site` brings a skipped search page back.
 
 Calibration works the same for every list. For each site and username shape, a random username of the same shape is probed. If the site "finds" it too, every answer from that site for that shape is `UNRELIABLE`. Separated hits such as `bill.gates` are also rechecked with the first word kept and the rest random, which catches sites that resolve `bill.<anything>` to `bill`.
 

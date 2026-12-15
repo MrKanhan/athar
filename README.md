@@ -15,7 +15,7 @@ An open-source skill for AI agents. You describe a person in plain words. Your a
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-7c3aed)
 ![Languages](https://img.shields.io/badge/report-EN%20%C2%B7%20AR%20%C2%B7%20KU-0ea5e9)
 
-[**Website**](https://mrkanhan.github.io/athar/) · [**Live demo report**](https://mrkanhan.github.io/athar/demo/bill-gates.html) · [**Install prompt**](https://mrkanhan.github.io/athar/install.md) · [**Standalone guide**](https://mrkanhan.github.io/athar/athar.md)
+[**Website**](https://mrkanhan.github.io/athar/) · [**Live search**](https://mrkanhan.github.io/athar/#search) · [**Live demo report**](https://mrkanhan.github.io/athar/demo/bill-gates.html) · [**Install prompt**](https://mrkanhan.github.io/athar/install.md) · [**Standalone guide**](https://mrkanhan.github.io/athar/athar.md)
 
 </div>
 
@@ -34,6 +34,7 @@ Agent:  confirms the brief → proposes 12 username variants → checks them on 
 
 ## Contents
 
+- [Live search](#live-search)
 - [Why Athar](#why-athar)
 - [Screenshots](#screenshots)
 - [Quick start](#quick-start)
@@ -48,11 +49,42 @@ Agent:  confirms the brief → proposes 12 username variants → checks them on 
 - [Responsible use](#responsible-use)
 - [Credits and license](#credits-and-license)
 
+## Live search
+
+Type a name and what you know about the person, and watch the accounts come in.
+
+<img src="docs/screenshots/search-site-en.png" alt="Live search on the website: a name, a description and known usernames, then profiles arriving with a confidence score" width="100%">
+
+| | On the website | On your computer |
+|---|---|---|
+| **Open it** | [mrkanhan.github.io/athar/#search](https://mrkanhan.github.io/athar/#search) | `node skills/athar/scripts/serve.mjs` |
+| **Sites per username** | 28 whose public APIs answer web pages, plus a name search on 6 | about 1,100 (Sherlock, WhatsMyName, Maigret), up to 2,400 in deep mode |
+| **Calibration** | not needed: each API says plainly whether an account exists | yes, as in `check.mjs` |
+| **Who sends the requests** | your browser, straight to each site | your computer, straight to each site |
+
+Both work the same way:
+
+1. **Name, description, known usernames.** Athar turns them into likely usernames (`billgates`, `bill.gates`, `bgates`…), with Latin spellings for Arabic and Kurdish names, and picks up `@handles` and profile links from the description. Remove any you don't want, or add your own.
+2. **Results as they arrive.** Each profile shows its photo, name, bio, location and linked accounts, with a **high**, **medium** or **low** score and the reasons: the name matches, a word from your description appears, or it is a username you gave. On your computer, possible hits appear at once and are confirmed or dropped when calibration ends.
+3. **People with this name**, found by searching the name on GitHub, Stack Overflow, Bluesky, Mastodon, Lemmy and Hugging Face.
+4. **Check by hand.** One-click links for Instagram, X, TikTok, Facebook, LinkedIn and the other networks that hide profiles from automated checks.
+5. **Take it with you.** JSON and CSV downloads, plus a ready command and agent prompt for the full check with verification and a report.
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/screenshots/search-local-en.png" alt="The live search on your computer with serve.mjs, here with the quick Sherlock list"><br><sub>On your computer: <code>serve.mjs</code>, here the quick list. Choose standard or deep for all three lists.</sub></td>
+    <td width="38%"><img src="docs/screenshots/search-mobile-ar.png" alt="The live search on a phone, in Arabic"><br><sub>On a phone, in Arabic</sub></td>
+  </tr>
+</table>
+
+`serve.mjs` listens on 127.0.0.1 only and answers only its own page: other websites, other host names and plain form posts are refused. Options: `--port`, `--no-open`, `--source`, `--top`, `--data`, `--proxy`, `--workers`, `--timeout`.
+
 ## Why Athar
 
 | | |
 |---|---|
 | 🌐 **1,100 sites per username, 28,000 available** | The Sherlock, WhatsMyName and Maigret lists are merged and de-duplicated. `--top` reaches deeper into Maigret's long tail. |
+| 🔎 **Live search** | Type a name and what you know on the website, and watch profiles arrive with a score and the reasons. Run `serve.mjs` for the same search on every site. |
 | 🎯 **Calibrated, not just counted** | Every site is also asked about a random name of the same shape. Sites that "find" anyone are marked `UNRELIABLE` instead of flooding the results. |
 | 🧠 **An agent does the thinking** | It reasons out username variants (including Arabic and Kurdish transliteration), checks login-walled networks in a browser, and scores each profile with a one-line reason. |
 | 🧾 **A report worth sharing** | One HTML file with search, filters, copy buttons, JSON/CSV export and print layout, in light and dark. It loads nothing from the internet. |
@@ -127,14 +159,19 @@ Read https://mrkanhan.github.io/athar/athar.md and follow it to find the online 
 
 The [standalone guide](https://mrkanhan.github.io/athar/athar.md) contains every script inline. The agent writes them into a work folder, and a SHA-256 check after each file proves it was copied exactly.
 
-### 3. Run the checker yourself
+### 3. Run it yourself
 
 ```bash
 git clone https://github.com/MrKanhan/athar
-node athar/skills/athar/scripts/check.mjs alice alice_dev --out results.csv
+node athar/skills/athar/scripts/serve.mjs                                   # the live search page, every site
+node athar/skills/athar/scripts/check.mjs alice alice_dev --out results.csv  # or a CSV
 ```
 
-No install step: the checker is one file using only Node's standard library.
+No install step: both scripts use only Node's standard library.
+
+### 4. Or just search
+
+Open the [live search](https://mrkanhan.github.io/athar/#search) on the website. Nothing to install; it checks the 28 sites that answer browsers.
 
 ## How it works
 
@@ -243,12 +280,16 @@ skills/athar/                the skill, as installed into an agent
 ├── SKILL.md                 the agent's instructions
 ├── scripts/check.mjs        the multi-list username checker (zero dependencies)
 ├── scripts/render_report.mjs  report.json → report.html
+├── scripts/serve.mjs        the live search on your computer (127.0.0.1:7117)
 ├── assets/template.html     the report page (i18n, themes, export)
+├── assets/search.js         the live search page: names, scoring, both engines (EN / AR / KU)
+├── assets/search.html       the page serve.mjs serves
 └── references/              variants, browser, report, sources, troubleshooting
 standalone/athar.src.md      source of the no-install guide (scripts inlined at build time)
 site/                        the website, published to GitHub Pages
 ├── index.html               landing page (EN / AR / KU)
 ├── athar.md, install.md     generated; served for agents
+├── search.js                generated: a copy of the live search for the website
 └── demo/                    the demo report
 tools/                       build-standalone.mjs, build-release.mjs, screenshots.mjs, og-card.html
 test/                        node:test suites with local HTTP servers, no network needed
@@ -257,8 +298,9 @@ test/                        node:test suites with local HTTP servers, no networ
 ## Development
 
 ```bash
-npm test                              # ~140 tests, about 5 s, no npm install needed
-node tools/build-standalone.mjs       # regenerate site/athar.md and site/install.md
+npm test                              # ~170 tests, about 6 s, no npm install needed
+node skills/athar/scripts/serve.mjs   # the live search on http://127.0.0.1:7117
+node tools/build-standalone.mjs       # regenerate site/athar.md, site/install.md and site/search.js
 node tools/build-standalone.mjs --check
 node tools/build-release.mjs          # dist/: athar-skill.zip, athar.md, install.md, SHA256SUMS.txt
 npm install && npm run screenshots    # README screenshots and site/og.png (uses your local Chrome or Edge)
@@ -277,9 +319,15 @@ Those tools answer "which sites have this exact username?". Athar adds the steps
 </details>
 
 <details>
+<summary><b>Why does the search on the website check fewer sites?</b></summary>
+
+A web page may only read answers from sites that allow it (CORS), and only about 30 of the sites in the three lists do. Those are checked from your browser, with real answers. The other ~1,070 refuse web pages, so the full check runs on your computer: `serve.mjs` opens the same search with every site.
+</details>
+
+<details>
 <summary><b>Will the person know I searched?</b></summary>
 
-The bulk check requests public pages like any visitor. Signed-in browser visits can be visible, for example in LinkedIn's "Who viewed your profile". The agent tells you before it uses a signed-in browser, and it never signs in for you.
+The bulk check and the live search request public pages and APIs like any visitor. Signed-in browser visits can be visible, for example in LinkedIn's "Who viewed your profile". The agent tells you before it uses a signed-in browser, and it never signs in for you.
 </details>
 
 <details>

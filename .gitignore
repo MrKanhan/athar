@@ -1,0 +1,20 @@
+# Dependencies (dev only: the skill itself has none)
+node_modules/
+
+# Agents
+.claude/
+.playwright-mcp/
+
+# OSINT output: real investigations must never be committed
+osint/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/

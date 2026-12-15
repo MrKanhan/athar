@@ -1,0 +1,6 @@
+# Normalise text to LF everywhere: the standalone guide hashes the files it inlines
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

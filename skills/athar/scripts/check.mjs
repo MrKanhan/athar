@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Athar checker: test usernames against the Sherlock, WhatsMyName and Maigret site lists.
 // Node.js 18.3+, no dependencies.
+import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -12,11 +13,6 @@ import tls from 'node:tls';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-
-// DNS lookups and decompression run on libuv's thread pool, which has 4 threads by default, so 20 parallel requests
-// to 20 different hosts would queue for name resolution. A bigger pool made a full run about 25% faster with the
-// same number of workers (same load on each site). It must be set before the pool's first use; an explicit value wins.
-if (!process.env.UV_THREADPOOL_SIZE) process.env.UV_THREADPOOL_SIZE = '64';
 
 export const VERSION = '1.0.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
@@ -993,7 +989,13 @@ export async function main(argv = process.argv.slice(2)) {
 
   const stop = new AbortController();
   let stops = 0;
+  let lastStop = 0;
   const onSignal = () => {
+    // A terminal's Ctrl-C reaches this process twice when it runs under relaunch(): once from the terminal and once
+    // passed on by the parent. Only a second press at least half a second later means "give up now".
+    const now = Date.now();
+    if (stops && now - lastStop < 500) return;
+    lastStop = now;
     if (++stops > 1) process.exit(130); // second Ctrl-C: give up immediately
     err('\ninterrupted: writing partial results');
     stop.abort();
@@ -1032,7 +1034,7 @@ function isMain() {
     return false;
   }
 }
-if (isMain()) {
+function run() {
   main().then((code) => {
     process.exitCode = code;
     setTimeout(() => process.exit(code), 3000).unref(); // safety net if a socket lingers
@@ -1040,4 +1042,36 @@ if (isMain()) {
     process.stderr.write(`check.mjs: error: ${e.stack || e}\n`);
     process.exit(1);
   });
+}
+
+/**
+ * Node resolves host names on libuv's thread pool, which has 4 threads by default. A lookup of a dead domain can hold
+ * a thread for 20 s or more (on Windows especially), so a handful of dead sites in the lists stalls every other
+ * request. Python's threads have no such limit. The pool size is read when the pool starts, and Node starts it while
+ * loading this module, so it cannot be raised from here: run the check in a child process that has
+ * UV_THREADPOOL_SIZE from the start. Measured: 32 lookups of dead domains, 177 s with 4 threads, 11 s with 64.
+ * The load on each site is unchanged (still --workers requests at a time).
+ */
+function relaunch() {
+  const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: 'inherit', env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
+  });
+  // Pass on signals sent to this process alone (e.g. kill <pid>). Windows has none to pass on: Ctrl-C reaches the
+  // child through the shared console, and kill() there would end it without writing the partial results.
+  const forward = (sig) => {
+    if (process.platform !== 'win32' && child.exitCode === null && child.signalCode === null) child.kill(sig);
+  };
+  process.on('SIGINT', forward);
+  process.on('SIGTERM', forward);
+  child.on('error', () => { // could not start a process: run here, with the smaller pool
+    process.off('SIGINT', forward);
+    process.off('SIGTERM', forward);
+    run();
+  });
+  child.on('exit', (code, signal) => process.exit(code ?? (signal ? 128 + (os.constants.signals[signal] || 0) : 1)));
+}
+
+if (isMain()) {
+  if (process.env.UV_THREADPOOL_SIZE) run(); // already relaunched, or set by the user
+  else relaunch();
 }

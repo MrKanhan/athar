@@ -72,7 +72,7 @@ Options (`references/sources.md` has more on the lists):
 - `--source sherlock,whatsmyname,maigret`: the site lists to use (default: all three, ~1,100 sites). `--source sherlock` gives the classic ~450-site run.
 - `--top 2000`: how many Maigret sites to include, most popular first (default 500; `0` means all ~27,000, which takes hours).
 - `--site GitHub --site Reddit`: only those sites. This also overrides the exclusion, NSFW and search-page filters for them.
-- `--nsfw`: include adult sites. Use it only when the user asks.
+- `--nsfw`: include adult sites, every one in the chosen lists (also past `--top`). Use it only when the user asks.
 - `--proxy http://host:port`: route everything, site lists included, through a proxy.
 - `--data list.json` (repeatable): an offline or pinned site list in any of the three formats.
 - `--refresh`: download the site lists again even if a copy younger than 12 h is cached.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Athar live search: a page on your own computer that runs the full check (the Sherlock, WhatsMyName and Maigret
 // lists, with calibration) and shows each result as it arrives. Node.js 18.3+, no dependencies.
-// Usage: node serve.mjs [--port 7117] [--no-open] [--source LISTS] [--top N] [--data FILE] [--proxy URL]
+// Usage: node serve.mjs [--port 7117] [--no-open] [--source LISTS] [--top N] [--nsfw] [--data FILE] [--proxy URL]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -40,7 +40,7 @@ export class RequestError extends Error {
   }
 }
 
-/** The search a page asked for, checked: usernames (deduplicated, without a leading @), lists and Maigret depth. */
+/** The search a page asked for, checked: usernames (deduplicated, without a leading @), lists, Maigret depth, adult sites. */
 export function parseSearch(body) {
   let q;
   try {
@@ -69,7 +69,8 @@ export function parseSearch(body) {
     top = Number(q.top);
     if (!Number.isInteger(top) || top < 0 || top > 100000) throw new RequestError('top must be a whole number, 0 or more');
   }
-  return { users, source, top };
+  if (q.nsfw != null && typeof q.nsfw !== 'boolean') throw new RequestError('nsfw must be true or false');
+  return { users, source, top, nsfw: q.nsfw ?? null };
 }
 
 /** Requests must name this server (a DNS-rebinding page would not) and come from its own page. */
@@ -106,10 +107,21 @@ export async function startServer({ port = DEFAULT_PORT, host = '127.0.0.1', tri
   const lists = new Map(); // loaded site lists, by source and depth
   let active = null; // the AbortController of the running search; a new search stops it
 
-  async function sitesFor(source, top, warn) {
-    const key = `${source || options.source || '*'}|${top}`;
+  /**
+   * The sites for a search. With adult sites, every one in all the lists is added to the chosen lists and depth,
+   * so a quick search with adult sites still covers all of them.
+   */
+  async function sitesFor(source, top, nsfw, warn) {
+    const key = `${source || options.source || '*'}|${top}|${nsfw ? 'adult' : 'safe'}`;
     if (!lists.has(key)) {
-      const promise = loadSites({ data: options.data || [], proxy: options.proxy || null, source: source || options.source, top }, warn);
+      const base = { data: options.data || [], proxy: options.proxy || null, top };
+      const promise = (async () => {
+        const sites = await loadSites({ ...base, source: source || options.source }, warn);
+        if (!nsfw) return sites;
+        const every = await loadSites({ ...base, nsfw: true }, warn); // all lists (or every --data file), already merged
+        for (const [name, info] of Object.entries(every)) if (info.isNSFW && !(name in sites)) sites[name] = info;
+        return sites;
+      })();
       lists.set(key, promise);
       promise.catch(() => lists.delete(key));
     }
@@ -118,7 +130,7 @@ export async function startServer({ port = DEFAULT_PORT, host = '127.0.0.1', tri
 
   async function search(req, res) {
     if (!/^application\/json\b/i.test(String(req.headers['content-type'] || ''))) throw new RequestError('send JSON', 415);
-    const { users, source, top } = parseSearch(await readBody(req));
+    const { users, source, top, nsfw } = parseSearch(await readBody(req));
     active?.abort();
     const stop = new AbortController();
     active = stop;
@@ -129,7 +141,7 @@ export async function startServer({ port = DEFAULT_PORT, host = '127.0.0.1', tri
     const warnings = [];
     send({ type: 'loading', version: VERSION });
     try {
-      const sites = await sitesFor(source, top ?? options.top ?? DEFAULT_TOP, (w) => warnings.push(w));
+      const sites = await sitesFor(source, top ?? options.top ?? DEFAULT_TOP, nsfw ?? Boolean(options.nsfw), (w) => warnings.push(w));
       for (const w of warnings) send({ type: 'warning', message: w });
       if (stop.signal.aborted) return;
       log(`search: ${users.length} usernames x ${Object.keys(sites).length} sites`);
@@ -137,12 +149,14 @@ export async function startServer({ port = DEFAULT_PORT, host = '127.0.0.1', tri
       const result = await runCheck(users, sites, {
         workers: options.workers ?? 20, timeout: options.timeout ?? 20, proxy: options.proxy || null, stop: stop.signal, interval: 1000,
         onStart: (s) => send({ type: 'start', ...s }),
-        onHit: (r) => send({ type: 'hit', username: r.username, site: r.site, url: r.url, source: r.source }),
+        onHit: (r) => send({ type: 'hit', username: r.username, site: r.site, url: r.url, source: r.source, adult: Boolean(sites[r.site]?.isNSFW) }),
         onProgress: (p) => send({ type: 'progress', ...p }),
       });
       const counts = {};
       for (const r of result.rows) counts[r.status] = (counts[r.status] || 0) + 1;
-      const rows = result.rows.map((r) => ({ username: r.username, site: r.site, url: r.url, status: r.status, http: r.http, context: r.context, source: r.source }));
+      const rows = result.rows.map((r) => ({
+        username: r.username, site: r.site, url: r.url, status: r.status, http: r.http, context: r.context, source: r.source, adult: Boolean(sites[r.site]?.isNSFW),
+      }));
       send({ type: 'done', rows, counts, interrupted: result.interrupted, unverified: result.unverified, total: result.total, took: Math.round((Date.now() - started) / 1000) });
     } catch (e) {
       send({ type: 'error', message: e.message });
@@ -166,7 +180,7 @@ export async function startServer({ port = DEFAULT_PORT, host = '127.0.0.1', tri
       }
       if (req.method === 'GET' && pathname === '/api/info') {
         res.writeHead(200, { ...HEADERS, 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ app: 'athar', version: VERSION, source: options.source || 'all', top: options.top ?? DEFAULT_TOP }));
+        return res.end(JSON.stringify({ app: 'athar', version: VERSION, source: options.source || 'all', top: options.top ?? DEFAULT_TOP, nsfw: Boolean(options.nsfw) }));
       }
       if (req.method === 'POST' && pathname === '/api/search') return await search(req, res);
       throw new RequestError('not found', 404);
@@ -212,7 +226,7 @@ export function openBrowser(url) {
   } catch { /* no browser here: the URL is printed */ }
 }
 
-const HELP = `usage: serve.mjs [-h] [--port PORT] [--no-open] [--source LISTS] [--top N] [--data DATA] [--proxy PROXY]
+const HELP = `usage: serve.mjs [-h] [--port PORT] [--no-open] [--source LISTS] [--top N] [--nsfw] [--data DATA] [--proxy PROXY]
                  [--workers WORKERS] [--timeout TIMEOUT] [--version]
 
 Athar live search: open a page on this computer, type a name, and watch the full check
@@ -223,7 +237,8 @@ options:
   --port PORT          port on 127.0.0.1 (default: ${DEFAULT_PORT}; the next free one if taken)
   --no-open            do not open the page in a browser
   --source LISTS       default lists: sherlock, whatsmyname (wmn), maigret, all (default: all)
-  --top N              default Maigret sites, most popular first (default: ${DEFAULT_TOP})
+  --top N              default Maigret sites, most popular first; 0 = all ~27,000 (default: ${DEFAULT_TOP})
+  --nsfw               tick "Include adult sites" on the page: every adult site in all three lists
   --data DATA          local site list instead of downloading (repeatable)
   --proxy PROXY        http(s) proxy URL for every check
   --workers WORKERS    parallel requests (default: 20)
@@ -236,7 +251,7 @@ export function parseCli(argv) {
     args: argv,
     options: {
       help: { type: 'boolean', short: 'h' }, version: { type: 'boolean' }, port: { type: 'string' }, 'no-open': { type: 'boolean' },
-      source: { type: 'string' }, top: { type: 'string' }, data: { type: 'string', multiple: true }, proxy: { type: 'string' },
+      source: { type: 'string' }, top: { type: 'string' }, nsfw: { type: 'boolean' }, data: { type: 'string', multiple: true }, proxy: { type: 'string' },
       workers: { type: 'string' }, timeout: { type: 'string' },
     },
   });
@@ -249,7 +264,7 @@ export function parseCli(argv) {
   if (values.source) parseSources(values.source);
   return {
     help: values.help, version: values.version, open: !values['no-open'],
-    port: num('port', values.port, 0) ?? DEFAULT_PORT, source: values.source, top: num('top', values.top, 0),
+    port: num('port', values.port, 0) ?? DEFAULT_PORT, source: values.source, top: num('top', values.top, 0), nsfw: Boolean(values.nsfw),
     data: values.data || [], proxy: values.proxy, workers: num('workers', values.workers, 1), timeout: num('timeout', values.timeout, 1),
   };
 }

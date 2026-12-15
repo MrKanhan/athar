@@ -35,7 +35,10 @@ async function engine(t) {
   });
   const dir = tmpDir(t);
   const data = path.join(dir, 'sites.json');
-  fs.writeFileSync(data, JSON.stringify({ StatusSite: { url: `${site}/u/{}`, urlMain: site, errorType: 'status_code' } }));
+  fs.writeFileSync(data, JSON.stringify({
+    StatusSite: { url: `${site}/u/{}`, urlMain: site, errorType: 'status_code' },
+    AdultSite: { url: `${site}/a/{}`, urlMain: site, errorType: 'status_code', isNSFW: true },
+  }));
   const server = await startServer({ port: 0, data: [data], workers: 4, timeout: 5 });
   t.after(server.close);
   const origin = server.url.replace(/\/$/, '');
@@ -45,14 +48,16 @@ async function engine(t) {
 describe('parseSearch', () => {
   test('cleans the usernames and reads the lists and depth', () => {
     assert.deepEqual(parseSearch('{"usernames":[" @alice ","alice","bill.gates",""],"source":"sherlock,wmn","top":"2000"}'),
-      { users: ['alice', 'bill.gates'], source: 'sherlock,wmn', top: 2000 });
-    assert.deepEqual(parseSearch('{"usernames":["josé"]}'), { users: ['josé'], source: null, top: null });
+      { users: ['alice', 'bill.gates'], source: 'sherlock,wmn', top: 2000, nsfw: null });
+    assert.deepEqual(parseSearch('{"usernames":["josé"]}'), { users: ['josé'], source: null, top: null, nsfw: null });
+    assert.equal(parseSearch('{"usernames":["a"],"nsfw":true}').nsfw, true);
+    assert.equal(parseSearch('{"usernames":["a"],"nsfw":false}').nsfw, false);
   });
 
   test('refuses what the check could not run', () => {
     for (const body of ['nope', '{}', '{"usernames":[]}', '{"usernames":["a b"]}', '{"usernames":["a/b"]}',
       JSON.stringify({ usernames: Array.from({ length: 31 }, (_, i) => `u${i}`) }), '{"usernames":["a"],"source":"myspace"}',
-      '{"usernames":["a"],"top":-1}', '{"usernames":["a"],"top":1.5}']) {
+      '{"usernames":["a"],"top":-1}', '{"usernames":["a"],"top":1.5}', '{"usernames":["a"],"nsfw":"yes"}', '{"usernames":["a"],"nsfw":1}']) {
       assert.throws(() => parseSearch(body), RequestError, body);
     }
   });
@@ -82,7 +87,9 @@ describe('server', () => {
     const js = await call(url, '/search.js');
     assert.equal(js.status, 200);
     assert.equal(js.body, read(path.join(SKILL, 'assets', 'search.js')));
-    assert.deepEqual(JSON.parse((await call(url, '/api/info')).body).version, VERSION);
+    const info = JSON.parse((await call(url, '/api/info')).body);
+    assert.equal(info.version, VERSION);
+    assert.equal(info.nsfw, false);
     assert.equal((await call(url, '/nope')).status, 404);
   });
 
@@ -100,6 +107,18 @@ describe('server', () => {
     assert.equal(done.interrupted, false);
     assert.deepEqual(done.rows.map((row) => [row.username, row.status]), [['alice', 'CLAIMED'], ['bob', 'AVAILABLE']]);
     assert.deepEqual(done.counts, { AVAILABLE: 1, CLAIMED: 1 });
+    assert.ok(done.rows.every((row) => row.site === 'StatusSite' && row.adult === false), 'adult sites only when asked for');
+  });
+
+  test('adult sites are added and marked when asked for', async (t) => {
+    const { url, origin } = await engine(t);
+    const r = await call(url, '/api/search', {
+      method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: ['alice'], nsfw: true }),
+    });
+    const events = r.body.trim().split('\n').map((l) => JSON.parse(l));
+    assert.deepEqual(events.filter((e) => e.type === 'hit').map((e) => [e.site, e.adult]).sort(), [['AdultSite', true], ['StatusSite', false]]);
+    const done = events.at(-1);
+    assert.deepEqual(done.rows.map((row) => [row.site, row.status, row.adult]).sort(), [['AdultSite', 'CLAIMED', true], ['StatusSite', 'CLAIMED', false]]);
   });
 
   test('refuses other sites, other host names and form posts', async (t) => {

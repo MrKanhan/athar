@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0 (2026-12-15)
+
+Adult sites, all of them, and a search of every site on your computer.
+
+### Adult sites
+
+- **Include adult sites** on the live search page. When ticked, every adult site in the Sherlock, WhatsMyName and Maigret lists (about 420) is added to whichever sites you chose, even in quick mode. Hits on them carry an **18+** tag, and the JSON download marks them. It is off unless you tick it.
+- `check.mjs --nsfw` now means every adult site in the chosen lists. Before, Maigret's adult sites were cut with the rest at `--top`, so only the most popular few were checked. Standard lists with `--nsfw` check about 1,480 sites instead of 1,110.
+- Maigret's `webcam` sites (LiveJasmin, BongaCams, Stripchat, CamSoda and others) count as adult sites. They are left out unless you ask for adult sites.
+- `serve.mjs --nsfw` ticks the box when the page opens.
+- On the website, where no adult site can be reached, the box explains this and adds `--nsfw` and "Include adult sites" to the ready-made commands and agent prompt.
+
+### More sites on your computer
+
+- **Everything** mode on the live search page checks Maigret's full list too: about 27,000 sites per username (about 20 minutes each).
+- The website's "Go deeper" section now points to 1,000 to 27,000 sites.
+
+### Fixes
+
+- A word from your description now only counts where the person wrote about themselves (bio, location, organization, links), not in the display name, which is already scored. A blog titled after its username with the default tagline was rated **high**; it is now **medium**.
+
 ## 1.1.0 (2026-12-15)
 
 Live search: type a name and what you know, and watch the accounts come in.

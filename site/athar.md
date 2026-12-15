@@ -85,7 +85,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
 export const FALLBACK = 'https://raw.githubusercontent.com/sherlock-project/sherlock/master/sherlock_project/resources/data.json';
 export const EXCLUSIONS = 'https://raw.githubusercontent.com/sherlock-project/sherlock/refs/heads/exclusions/false_positive_exclusions.txt';
@@ -509,7 +509,8 @@ export function fromWhatsMyName(json, { keepSearch = false } = {}) {
   return out;
 }
 
-const ADULT = new Set(['porn', 'erotic']);
+const ADULT = new Set(['porn', 'erotic', 'webcam']);
+const isAdult = (s) => (s.tags || []).some((t) => ADULT.has(t));
 
 /** A Maigret URL template with {urlMain}, {urlSubpath} and {username} filled in ({} for the username). */
 function mtpl(s, t) {
@@ -519,9 +520,10 @@ function mtpl(s, t) {
 
 /**
  * Maigret: engine templates are merged in, only username sites over http(s) that need no token are kept,
- * ranked by popularity (alexaRank); `top` > 0 keeps the first `top`.
+ * ranked by popularity (alexaRank); `top` > 0 keeps the first `top`. With `nsfw`, every adult site is kept too,
+ * however far down the ranking, so that adult sites are searched in full rather than only the most popular few.
  */
-export function fromMaigret(json, top = DEFAULT_TOP, { keepSearch = false } = {}) {
+export function fromMaigret(json, top = DEFAULT_TOP, { keepSearch = false, nsfw = false } = {}) {
   const engines = json.engines || {};
   const list = [];
   for (const [name, raw] of Object.entries(json.sites || {})) {
@@ -535,14 +537,15 @@ export function fromMaigret(json, top = DEFAULT_TOP, { keepSearch = false } = {}
   const rank = (s) => (Number(s.alexaRank) > 0 ? Number(s.alexaRank) : Infinity);
   list.sort((a, b) => rank(a[1]) - rank(b[1]));
   const out = {};
-  for (const [name, s] of top > 0 ? list.slice(0, top) : list) {
+  const kept = top > 0 ? [...list.slice(0, top), ...(nsfw ? list.slice(top).filter(([, s]) => isAdult(s)) : [])] : list;
+  for (const [name, s] of kept) {
     const tpl = (t) => mtpl(s, t);
     const info = {
       url: tpl(s.url),
       urlMain: s.urlMain,
       errorType: s.checkType,
       request_method: s.requestHeadOnly ? 'HEAD' : String(s.requestMethod || 'GET').toUpperCase(),
-      isNSFW: (s.tags || []).some((t) => ADULT.has(t)),
+      isNSFW: isAdult(s),
       source: 'maigret',
     };
     if (s.urlProbe) info.urlProbe = tpl(s.urlProbe);
@@ -898,7 +901,7 @@ export async function fetchList(url, { proxy, refresh = false, timeout = 60 } = 
  */
 export async function loadSites({ data = [], site = [], nsfw = false, proxy = null, source, top = DEFAULT_TOP, refresh = false } = {}, warn = () => {}) {
   const lists = [];
-  const opts = { keepSearch: site.length > 0 }; // --site also overrides the search-page filter
+  const opts = { keepSearch: site.length > 0, nsfw }; // --site also overrides the search-page filter
   const files = asList(data);
   if (files.length) {
     for (const f of files) {
@@ -998,7 +1001,7 @@ options:
   --data DATA          local site list instead of downloading (repeatable; Sherlock, WhatsMyName or
                        Maigret format, detected)
   --site SITE          only this site (repeatable)
-  --nsfw               include adult sites
+  --nsfw               include adult sites: all of them, from every list, beyond --top
   --proxy PROXY        http(s) proxy URL, e.g. http://127.0.0.1:8080
   --timeout TIMEOUT    seconds per request (default: 20)
   --workers WORKERS    parallel requests (default: 20)
@@ -1193,7 +1196,7 @@ if (isMain()) {
   } else relaunch();
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 171f4d66864becf7750ddfb1b019ecbca32a7ee798c53c65ebce9084c1ea77fb "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 0fe5a52a2c1e9fc65f0e0c1716cbd6364594f92f66fd6e65dfc1c64a939b817f "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (20–25 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
@@ -1978,7 +1981,7 @@ import { parseArgs } from 'node:util';
 
 import { SOURCES, UA, closeAgents, decodeText, request } from './check.mjs';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_TEMPLATE = path.join(HERE, '..', 'assets', 'template.html');
 const OBJECTS = ['subject', 'method'];
@@ -2227,7 +2230,7 @@ if (isMain()) {
   });
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" 4a7b29e642660b4e34171aefc8ced3747bb9a95cfa12ad4f472b22508132553c "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" dd40d89360361f8933e64fc7ee8d9410ae65c93dbe4d4c33233ea99f85c95f64 "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Render only if every check line printed nothing. The renderer needs `check.mjs` from step 3 next to it; write that file first if you skipped step 3. If the check ran through `--proxy`, pass the same `--proxy` here, because the photo download uses it.

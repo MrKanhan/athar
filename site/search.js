@@ -17,8 +17,13 @@
       name: 'Name', name_ph: 'e.g. Bill Gates', desc: 'What you know about them',
       desc_ph: 'e.g. Microsoft co-founder, lives in Seattle. Handles such as @thisisbillgates help too.',
       known: 'Usernames you know', known_ph: 'e.g. thisisbillgates, gatesnotes', optional: 'optional',
-      lists: 'Sites to check', lists_quick: 'Quick: the Sherlock list, about 450 sites',
+      lists: 'Sites to check', lists_quick: 'Quick: the Sherlock list, about 430 sites',
       lists_std: 'Standard: all three lists, about 1,100 sites', lists_deep: 'Deep: about 2,400 sites',
+      lists_all: 'Everything: about 27,000 sites (slow: about 20 minutes a username)',
+      adult: 'Include adult sites', adult_tag: '18+',
+      adult_local: 'Adds every adult site in the three lists, about 420, whichever sites you chose above.',
+      adult_browser: 'No adult site lets a web page ask it, so only the full search on your computer checks them. The commands below include them.',
+      agent_adult: 'Include adult sites.',
       search: 'Search', stop: 'Stop',
       engine_browser: 'Runs in your browser: {n} sites and {m} name searches',
       engine_local: 'Full check on this computer: Sherlock, WhatsMyName and Maigret, with calibration',
@@ -46,7 +51,7 @@
       dropped: '{n} possible hits were dropped by calibration: those sites also “find” made-up names.',
       manual: 'Check these by hand', manual_sub: 'These networks hide profiles from automated checks. Each link opens in a new tab.',
       by_name: 'By name', more: 'Show all ({n})',
-      deeper: 'Go deeper: about 1,100 sites',
+      deeper: 'Go deeper: over 1,000 sites, up to 27,000',
       deeper_sub: 'A web page can only ask the sites that allow it. The full check runs on your computer with Node.js 18.3 or newer, and needs no install.',
       deeper_serve: 'This search, with every site', deeper_cli: 'Or a CSV from the command line',
       deeper_agent: 'Or let your AI agent do everything, with verification and a report',
@@ -59,8 +64,13 @@
       name: 'الاسم', name_ph: 'مثال: Bill Gates', desc: 'ما تعرفه عنه',
       desc_ph: 'مثال: شريك مؤسس لمايكروسوفت ويعيش في سياتل. المعرّفات مثل @thisisbillgates تساعد أيضًا.',
       known: 'أسماء مستخدمين تعرفها', known_ph: 'مثال: thisisbillgates, gatesnotes', optional: 'اختياري',
-      lists: 'المواقع المراد فحصها', lists_quick: 'سريع: قائمة Sherlock، نحو 450 موقعًا',
+      lists: 'المواقع المراد فحصها', lists_quick: 'سريع: قائمة Sherlock، نحو 430 موقعًا',
       lists_std: 'قياسي: القوائم الثلاث، نحو 1,100 موقع', lists_deep: 'معمّق: نحو 2,400 موقع',
+      lists_all: 'كل شيء: نحو 27,000 موقع (بطيء: نحو 20 دقيقة لكل اسم مستخدم)',
+      adult: 'تضمين مواقع البالغين', adult_tag: '18+',
+      adult_local: 'يضيف كل مواقع البالغين في القوائم الثلاث، نحو 420 موقعًا، أيًّا كانت المواقع التي اخترتها أعلاه.',
+      adult_browser: 'لا يسمح أي موقع للبالغين لصفحة ويب بأن تسأله، لذا لا يفحصها إلا البحث الكامل على جهازك. الأوامر أدناه تتضمنها.',
+      agent_adult: 'ضمّن مواقع البالغين.',
       search: 'ابحث', stop: 'إيقاف',
       engine_browser: 'يعمل في متصفحك: {n} موقعًا و{m} عمليات بحث بالاسم',
       engine_local: 'فحص كامل على هذا الجهاز: Sherlock وWhatsMyName وMaigret، مع المعايرة',
@@ -88,7 +98,7 @@
       dropped: 'استُبعدت {n} نتائج محتملة بالمعايرة: هذه المواقع «تجد» أسماء مختلقة أيضًا.',
       manual: 'افحص هذه يدويًا', manual_sub: 'تخفي هذه الشبكات الملفات الشخصية عن الفحص الآلي. يُفتح كل رابط في علامة تبويب جديدة.',
       by_name: 'بالاسم', more: 'عرض الكل ({n})',
-      deeper: 'تعمّق أكثر: نحو 1,100 موقع',
+      deeper: 'تعمّق أكثر: أكثر من 1,000 موقع، حتى 27,000',
       deeper_sub: 'لا تستطيع صفحة الويب أن تسأل إلا المواقع التي تسمح بذلك. يعمل الفحص الكامل على جهازك مع Node.js 18.3 أو أحدث، دون أي تثبيت.',
       deeper_serve: 'هذا البحث نفسه، بكل المواقع', deeper_cli: 'أو ملف CSV من سطر الأوامر',
       deeper_agent: 'أو دع وكيل الذكاء الاصطناعي يتولى كل شيء، مع التحقق وتقرير',
@@ -101,8 +111,13 @@
       name: 'ناو', name_ph: 'نموونە: Bill Gates', desc: 'ئەوەی دەربارەی دەیزانیت',
       desc_ph: 'نموونە: هاوبنیاتنەری مایکرۆسۆفت، لە سیاتڵ دەژی. ناسناوی وەک @thisisbillgates یارمەتیش دەدات.',
       known: 'ناوی بەکارهێنەر کە دەیزانیت', known_ph: 'نموونە: thisisbillgates, gatesnotes', optional: 'ئارەزوومەندانە',
-      lists: 'ماڵپەڕەکانی پشکنین', lists_quick: 'خێرا: لیستی Sherlock، نزیکەی 450 ماڵپەڕ',
+      lists: 'ماڵپەڕەکانی پشکنین', lists_quick: 'خێرا: لیستی Sherlock، نزیکەی 430 ماڵپەڕ',
       lists_std: 'ئاسایی: هەر سێ لیستەکە، نزیکەی 1,100 ماڵپەڕ', lists_deep: 'قووڵ: نزیکەی 2,400 ماڵپەڕ',
+      lists_all: 'هەموو: نزیکەی 27,000 ماڵپەڕ (هێواش: نزیکەی 20 خولەک بۆ هەر ناوێکی بەکارهێنەر)',
+      adult: 'ماڵپەڕەکانی گەورەساڵان لەخۆبگرە', adult_tag: '18+',
+      adult_local: 'هەموو ماڵپەڕەکانی گەورەساڵان لە سێ لیستەکەدا زیاد دەکات، نزیکەی 420، هەر ماڵپەڕێک بێت کە لە سەرەوە هەڵتبژاردووە.',
+      adult_browser: 'هیچ ماڵپەڕێکی گەورەساڵان ڕێگە نادات پەڕەیەکی وێب لێی بپرسێت، بۆیە تەنها گەڕانی تەواو لەسەر کۆمپیوتەرەکەت دەیانپشکنێت. فەرمانەکانی خوارەوە لەخۆیان دەگرن.',
+      agent_adult: 'ماڵپەڕەکانی گەورەساڵانیش لەخۆبگرە.',
       search: 'بگەڕێ', stop: 'ڕاگرتن',
       engine_browser: 'لە وێبگەڕەکەتدا کار دەکات: {n} ماڵپەڕ و {m} گەڕان بە ناو',
       engine_local: 'پشکنینی تەواو لەسەر ئەم کۆمپیوتەرە: Sherlock و WhatsMyName و Maigret، لەگەڵ ڕێکخستن',
@@ -130,7 +145,7 @@
       dropped: '{n} ئەنجامی ئەگەری بە ڕێکخستن لابران: ئەو ماڵپەڕانە ناوی دەستکردیش «دەدۆزنەوە».',
       manual: 'ئەمانە بە دەست بپشکنە', manual_sub: 'ئەم تۆڕانە پرۆفایلەکان لە پشکنینی خۆکار دەشارنەوە. هەر بەستەرێک لە بازدەرێکی نوێدا دەکرێتەوە.',
       by_name: 'بە ناو', more: 'پیشاندانی هەموو ({n})',
-      deeper: 'قووڵتر بڕۆ: نزیکەی 1,100 ماڵپەڕ',
+      deeper: 'قووڵتر بڕۆ: زیاتر لە 1,000 ماڵپەڕ، تا 27,000',
       deeper_sub: 'پەڕەیەکی وێب تەنها دەتوانێت لەو ماڵپەڕانە بپرسێت کە ڕێگە دەدەن. پشکنینی تەواو لەسەر کۆمپیوتەرەکەت بە Node.js 18.3 یان نوێتر کار دەکات و پێویستی بە دامەزراندن نییە.',
       deeper_serve: 'هەمان ئەم گەڕانە، بە هەموو ماڵپەڕەکان', deeper_cli: 'یان فایلێکی CSV لە هێڵی فەرمانەوە',
       deeper_agent: 'یان با بریکاری زیرەکی دەستکردەکەت هەموو شتێک بکات، لەگەڵ پشتڕاستکردنەوە و ڕاپۆرت',
@@ -593,7 +608,8 @@
     const m = nameMatch(p.name, ctx.parts);
     if (m === 2) { score += 3; why.push(['why_name']); } else if (m === 1) { score += 1; why.push(['why_name_part']); }
     if (p.username && ctx.known.has(String(p.username).toLowerCase())) { score += 2; why.push(['why_known']); }
-    const hay = norm([p.name, p.bio, p.location, p.org, p.web, ...(p.links || []).map((l) => l[1])].filter(Boolean).join(' '));
+    // The name is scored above; a description word only counts where the person wrote about themselves.
+    const hay = norm([p.bio, p.location, p.org, p.web, ...(p.links || []).map((l) => l[1])].filter(Boolean).join(' '));
     const kws = ctx.kw.filter((k) => wordIn(hay, k)).slice(0, 4);
     score += Math.min(kws.length, 3) * 1.5;
     for (const k of kws) why.push(['why_kw', k]);
@@ -685,7 +701,11 @@
   f.known = h('input', { name: 'known', type: 'text', autocomplete: 'off', spellcheck: 'false', maxlength: '600', 'data-s-ph': 'known_ph', dir: 'auto' });
   f.desc = h('textarea', { name: 'desc', rows: '2', maxlength: '1000', 'data-s-ph': 'desc_ph', dir: 'auto' });
   f.lists = LOCAL ? h('select', { name: 'lists' },
-    h('option', { value: 'std', 'data-s': 'lists_std' }), h('option', { value: 'quick', 'data-s': 'lists_quick' }), h('option', { value: 'deep', 'data-s': 'lists_deep' })) : null;
+    h('option', { value: 'std', 'data-s': 'lists_std' }), h('option', { value: 'quick', 'data-s': 'lists_quick' }), h('option', { value: 'deep', 'data-s': 'lists_deep' }), h('option', { value: 'all', 'data-s': 'lists_all' })) : null;
+  f.adult = h('input', { type: 'checkbox', name: 'adult' });
+  f.adultBox = h('div', { class: 'as-adult-opt as-wide' },
+    h('label', { class: 'as-check' }, f.adult, h('span', { 'data-s': 'adult' })),
+    h('small', { class: 'as-hint', 'data-s': LOCAL ? 'adult_local' : 'adult_browser' }));
   f.chips = h('div', { class: 'as-chips', role: 'list' });
   f.add = h('input', { type: 'text', class: 'as-addin', autocomplete: 'off', spellcheck: 'false', maxlength: '100', 'data-s-ph': 'add_ph', dir: 'ltr' });
   f.addBtn = h('button', { type: 'button', class: 'as-addbtn', 'data-s-label': 'add' }, svg(ICON.plus));
@@ -700,7 +720,7 @@
   f.form = h('form', { class: 'card as-form', novalidate: true },
     h('div', { class: 'as-grid' },
       field('name', f.name), field('known', f.known, true), field('desc', f.desc, true, true),
-      LOCAL ? field('lists', f.lists) : null),
+      LOCAL ? field('lists', f.lists) : null, f.adultBox),
     h('div', { class: 'as-variants' },
       h('div', { class: 'as-vhead' }, h('b', { 'data-s': 'variants' }), h('small', { 'data-s': 'variants_hint' })),
       h('div', { class: 'as-chipbox' }, f.chips, h('span', { class: 'as-add' }, f.add, f.addBtn)),
@@ -807,7 +827,7 @@
     return {
       users, name, desc, parts, known, kw: keywords(desc, parts), ctl: new AbortController(), started: Date.now(),
       found: new Map(), people: [], missing: [], limited: [], dropped: 0, done: 0, total: 0, eta: null, phase: 'running',
-      engineCounts: null, peopleSites: [], took: null, error: null,
+      engineCounts: null, peopleSites: [], took: null, error: null, adult: f.adult.checked,
     };
   }
 
@@ -840,7 +860,7 @@
       ava,
       h('div', { class: 'as-body' },
         h('div', { class: 'as-top' }, h('b', { class: 'as-name', dir: 'auto', text: String(title).slice(0, 90) }), badge),
-        h('div', { class: 'as-meta' }, h('span', { class: 'as-site', text: rec.site }),
+        h('div', { class: 'as-meta' }, h('span', { class: 'as-site', text: rec.site }), rec.adult ? h('span', { class: 'as-18', text: tr('adult_tag') }) : null,
           rec.username && !people ? h('span', { class: 'as-user ltr', text: `@${rec.username}` }) : null,
           people && p.username ? h('span', { class: 'as-user ltr', text: `@${p.username}` }) : null),
         p.bio ? h('p', { class: 'as-bio', dir: 'auto', text: String(p.bio).slice(0, 240) }) : null,
@@ -957,10 +977,11 @@
   function renderDeeper() {
     const users = run.users.map(shellWord).join(' ');
     const prompt = [tr('agent_name', { guide: GUIDE, name: run.name || run.users[0] }), run.desc ? tr('agent_desc', { desc: run.desc.replace(/\s+/g, ' ') }) : '',
-      run.users.length ? tr('agent_users', { users: run.users.join(', ') }) : ''].filter(Boolean).join(' ');
+      run.users.length ? tr('agent_users', { users: run.users.join(', ') }) : '', run.adult ? tr('agent_adult') : ''].filter(Boolean).join(' ');
+    const nsfw = run.adult ? ' --nsfw' : '';
     o.deeperBody.replaceChildren(
-      LOCAL ? null : snippet('deeper_serve', 'git clone https://github.com/MrKanhan/athar\nnode athar/skills/athar/scripts/serve.mjs'),
-      LOCAL || !run.users.length ? null : snippet('deeper_cli', `node athar/skills/athar/scripts/check.mjs ${users} --out results.csv`),
+      LOCAL ? null : snippet('deeper_serve', `git clone https://github.com/MrKanhan/athar\nnode athar/skills/athar/scripts/serve.mjs${nsfw}`),
+      LOCAL || !run.users.length ? null : snippet('deeper_cli', `node athar/skills/athar/scripts/check.mjs ${users}${nsfw} --out results.csv`),
       snippet('deeper_agent', prompt));
   }
 
@@ -1000,7 +1021,7 @@
     if (!run) return;
     const found = [...run.found.values()].filter((r) => r.state === 'found');
     const prof = (r) => ({
-      site: r.site, username: r.username, url: safeUrl(r.profile?.url) || safeUrl(r.url), confidence: r.conf,
+      site: r.site, username: r.username, url: safeUrl(r.profile?.url) || safeUrl(r.url), confidence: r.conf, ...(r.adult ? { adult: true } : {}),
       name: r.profile?.name || '', location: r.profile?.location || '', bio: r.profile?.bio || '',
       reasons: r.why.map(([k, w]) => I18N.en[k].replace('{w}', w || '')),
     });
@@ -1104,9 +1125,10 @@
     renderProgress();
   }
 
-  function addFound(site, username, profile, url, state = 'found') {
+  function addFound(site, username, profile, url, state = 'found', adult = false) {
     const key = `${username.toLowerCase()}|${site}`;
     const rec = run.found.get(key) || { site, username, url };
+    if (adult) rec.adult = true;
     rec.profile = profile || rec.profile || { bare: true };
     rec.state = state;
     if (url) rec.url = url;
@@ -1177,14 +1199,14 @@
 
   async function runLocal() {
     const { signal } = run.ctl;
-    const lists = { quick: { source: 'sherlock' }, std: { source: 'all' }, deep: { source: 'all', top: 2000 } }[f.lists.value] || {};
+    const lists = { quick: { source: 'sherlock' }, std: { source: 'all' }, deep: { source: 'all', top: 2000 }, all: { source: 'all', top: 0 } }[f.lists.value] || {};
     run.phase = 'loading';
     renderProgress();
     const people = peopleSearch(signal);
     let res;
     try {
       res = await fetch('/api/search', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ usernames: run.users, ...lists }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ usernames: run.users, ...lists, nsfw: run.adult }),
       });
     } catch (e) {
       if (!signal.aborted) throw new Error('lost');
@@ -1201,7 +1223,7 @@
     let doneEvent = null;
     const handle = (ev) => {
       if (ev.type === 'start') { run.phase = 'running'; run.total = ev.total + ev.calibration; } else if (ev.type === 'hit') {
-        addFound(ev.site, ev.username, null, ev.url, 'potential');
+        addFound(ev.site, ev.username, null, ev.url, 'potential', ev.adult);
       } else if (ev.type === 'progress') {
         run.phase = 'running';
         run.done = ev.n;
@@ -1235,7 +1257,7 @@
     for (const r of doneEvent.rows) {
       if (r.status === 'CLAIMED') {
         claimed.add(`${r.username.toLowerCase()}|${r.site}`);
-        addFound(r.site, r.username, null, r.url);
+        addFound(r.site, r.username, null, r.url, 'found', r.adult);
       } else if (r.status === 'AVAILABLE') run.missing.push({ site: r.site, username: r.username, url: r.url });
       else if (r.status === 'WAF' || r.status === 'UNKNOWN') run.limited.push({ site: r.site, username: r.username, url: r.url });
     }
@@ -1327,6 +1349,10 @@
     lang = root.lang;
   }
 
+  if (LOCAL) {
+    fetch('/api/info', { cache: 'no-store' }).then((r) => r.json()).then((info) => { if (info.nsfw === true) f.adult.checked = true; }, () => {});
+  }
+
   applyStatic();
   renderChips();
   window.AtharSearch = { setLang, core };
@@ -1349,6 +1375,10 @@
 .as-vhead small,.as-hint{color:var(--muted);font-size:13.5px}
 .as-hint{margin:6px 0 0}
 .as-chipbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.as-adult-opt{display:flex;flex-direction:column;gap:4px}
+.as-check{display:inline-flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;width:fit-content}
+.as-check input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.as-18{font:700 11px/1.6 var(--mono);color:#b42318;background:color-mix(in srgb,#b42318 12%,transparent);border-radius:6px;padding:0 6px}
 .as-chips{display:contents}
 .as-chip{display:inline-flex;align-items:center;gap:2px;background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:3px 4px 3px 12px;font:600 13.5px/1.6 var(--mono)}
 .as-chip.as-over{opacity:.45;text-decoration:line-through}

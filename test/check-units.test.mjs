@@ -288,6 +288,19 @@ describe('site lists', () => {
     assert.deepEqual(Object.keys(check.fromMaigret(maigret, 2)), ['Forum1', 'Big']);
   });
 
+  test('Maigret with adult sites: every one is kept, beyond top', () => {
+    assert.deepEqual(Object.keys(check.fromMaigret(maigret, 2, { nsfw: true })), ['Forum1', 'Big', 'Adult']);
+    const cams = { sites: {
+      Top: { url: 'https://top.test/{username}', checkType: 'status_code', alexaRank: 1 },
+      Cam: { url: 'https://cam.test/{username}', checkType: 'status_code', alexaRank: 9, tags: ['webcam'] },
+      Small: { url: 'https://small.test/{username}', checkType: 'status_code', alexaRank: 5 },
+    } };
+    assert.deepEqual(Object.keys(check.fromMaigret(cams, 1)), ['Top']);
+    const all = check.fromMaigret(cams, 1, { nsfw: true });
+    assert.deepEqual(Object.keys(all), ['Top', 'Cam']);
+    assert.equal(all.Cam.isNSFW, true);
+  });
+
   test('isSearchUrl: general search pages, not account checks', () => {
     for (const url of ['https://archive.org/search.php?query=creator:{}', 'https://op.gg/lol/summoners/search?q={}&region=na',
       'https://zenodo.org/search?q=name%3A%22{}%22&l=list', 'https://commons.datacite.org/?query=creators.name:{}', 'https://mcuuid.net/?q={}']) {

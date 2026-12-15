@@ -76,6 +76,14 @@ describe('scoring', () => {
     assert.deepEqual(plain(bare.why), [['why_open']]);
   });
 
+  test('a description word in the display name alone does not count twice', () => {
+    // A blog titled after its username, with the default tagline: the name is scored once, not again as a keyword.
+    const kw = S.keywords('Microsoft co-founder, writes Gates Notes.', parts);
+    const blog = S.assess({ name: 'gates notes', bio: 'Just another WordPress.com weblog', username: 'gatesnotes' }, { parts, kw, known: new Set(['gatesnotes']) });
+    assert.equal(blog.conf, 'medium');
+    assert.deepEqual(plain(blog.why.map((w) => w.join(':'))), ['why_name_part', 'why_known']);
+  });
+
   test('names match across scripts and accents', () => {
     assert.equal(S.nameMatch('أحمد علي', S.nameParts('احمد علی')), 2);
     assert.equal(S.nameMatch('Ahmed Ali', S.nameParts('أحمد علي')), 2);

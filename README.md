@@ -232,7 +232,6 @@ Any agent that supports `SKILL.md` skills, or that can read a web page and run s
 |---|---|---|
 | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |

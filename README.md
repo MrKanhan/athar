@@ -59,6 +59,7 @@ Type a name and what you know about the person, and watch the accounts come in.
 |---|---|---|
 | **Open it** | [mrkanhan.github.io/athar/#search](https://mrkanhan.github.io/athar/#search) | `node skills/athar/scripts/serve.mjs` |
 | **Sites per username** | 28 whose public APIs answer web pages, plus a name search on 6 | about 1,100 (Sherlock, WhatsMyName, Maigret), 2,400 in deep mode, about 27,000 in everything mode |
+| **Official accounts** | from Wikidata, for well-known people: X, Instagram, Facebook, TikTok, YouTube, LinkedIn and more | the same |
 | **Adult sites** | none: no adult site lets a web page ask it | optional: tick **Include adult sites** for all of them, about 420 |
 | **Calibration** | not needed: each API says plainly whether an account exists | yes, as in `check.mjs` |
 | **Who sends the requests** | your browser, straight to each site | your computer, straight to each site |
@@ -66,10 +67,13 @@ Type a name and what you know about the person, and watch the accounts come in.
 Both work the same way:
 
 1. **Name, description, known usernames.** Athar turns them into likely usernames (`billgates`, `bill.gates`, `bgates`…), with Latin spellings for Arabic and Kurdish names, and picks up `@handles` and profile links from the description. Remove any you don't want, or add your own.
-2. **Results as they arrive.** Each profile shows its photo, name, bio, location and linked accounts, with a **high**, **medium** or **low** score and the reasons: the name matches, a word from your description appears, or it is a username you gave. On your computer, possible hits appear at once and are confirmed or dropped when calibration ends.
-3. **People with this name**, found by searching the name on GitHub, Stack Overflow, Bluesky, Mastodon, Lemmy and Hugging Face.
-4. **Check by hand.** One-click links for Instagram, X, TikTok, Facebook, LinkedIn and the other networks that hide profiles from automated checks.
-5. **Take it with you.** JSON and CSV downloads, plus a ready command and agent prompt for the full check with verification and a report.
+2. **Who it is.** Athar looks the name up on Wikidata and Wikipedia, and uses your description to pick the right person among namesakes. When the person is listed there, the official accounts on their Wikidata item (X, Instagram, Facebook, TikTok, YouTube, LinkedIn, Reddit, Threads, Bluesky, Mastodon, Telegram, Twitch, GitHub, website and more) are added at once, rated **high**, and their usernames join the search. This works for Arabic and Kurdish names too.
+3. **Results as they arrive.** Each profile shows its photo, name, bio, location and linked accounts, with a **high**, **medium** or **low** score and the reasons: the name matches, a word from your description appears, or it is a username you gave. Accounts linked from a matching profile are added too; on the website, new usernames among them are checked in a second round. On your computer, possible hits appear at once and are confirmed or dropped when calibration ends.
+4. **People with this name**, found by searching the name on GitHub, Stack Overflow, Bluesky, Mastodon, Lemmy and Hugging Face.
+5. **Check by hand.** One-click links for Instagram, X, TikTok, Facebook, LinkedIn and the other networks that hide profiles from automated checks. Networks where an account was already found are marked **found** and link to it.
+6. **Take it with you.** JSON and CSV downloads, plus a ready command and agent prompt for the full check with verification and a report.
+
+<p><img src="docs/screenshots/search-who-en.png" alt="Who it is: the 1955 Bill Gates picked from the description, with the accounts listed for him on Wikidata, next to two namesakes" width="100%"><br><sub>Who it is: the description picks the right Bill Gates, and the accounts listed for him are added to the results.</sub></p>
 
 <table>
   <tr>
@@ -85,7 +89,7 @@ Both work the same way:
 | | |
 |---|---|
 | 🌐 **1,100 sites per username, 28,000 available** | The Sherlock, WhatsMyName and Maigret lists are merged and de-duplicated. `--top` reaches deeper into Maigret's long tail. |
-| 🔎 **Live search** | Type a name and what you know on the website, and watch profiles arrive with a score and the reasons. Run `serve.mjs` for the same search on every site. |
+| 🔎 **Live search** | Type a name and what you know on the website, and watch profiles arrive with a score and the reasons. Well-known people's official accounts come from Wikidata on their own. Run `serve.mjs` for the same search on every site. |
 | 🎯 **Calibrated, not just counted** | Every site is also asked about a random name of the same shape. Sites that "find" anyone are marked `UNRELIABLE` instead of flooding the results. |
 | 🧠 **An agent does the thinking** | It reasons out username variants (including Arabic and Kurdish transliteration), checks login-walled networks in a browser, and scores each profile with a one-line reason. |
 | 🧾 **A report worth sharing** | One HTML file with search, filters, copy buttons, JSON/CSV export and print layout, in light and dark. It loads nothing from the internet. |
@@ -323,6 +327,12 @@ Those tools answer "which sites have this exact username?". Athar adds the steps
 <summary><b>Why does the search on the website check fewer sites?</b></summary>
 
 A web page may only read answers from sites that allow it (CORS), and only about 30 of the sites in the three lists do. Those are checked from your browser, with real answers. The other ~1,070 refuse web pages, so the full check runs on your computer: `serve.mjs` opens the same search with every site.
+</details>
+
+<details>
+<summary><b>Does it find Instagram, Facebook, X and TikTok accounts by itself?</b></summary>
+
+For well-known people, yes: their official accounts are published on Wikidata, and Athar adds them as soon as it knows who the person is. Links to these networks on a matching profile are added too, and on your computer the full check tries every network that answers a plain request. For anyone else, these networks show profiles only to signed-in visitors or block automated checks, and Athar does not sign in or get around those protections. That is what **Check by hand** and the agent's browser step are for.
 </details>
 
 <details>

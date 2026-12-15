@@ -37,6 +37,8 @@ jobs:
         run: node --test test/*.test.mjs
       - name: Generated files are up to date
         run: node tools/build-standalone.mjs --check
+      - name: Release files build (versions agree)
+        run: node tools/build-release.mjs --out "$RUNNER_TEMP/dist"
       - name: Scripts start
         run: |
           node skills/athar/scripts/check.mjs --version

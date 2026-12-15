@@ -1,6 +1,9 @@
 # Dependencies (dev only: the skill itself has none)
 node_modules/
 
+# Release build output (node tools/build-release.mjs)
+dist/
+
 # OSINT output: real investigations must never be committed
 osint/
 

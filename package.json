@@ -34,6 +34,8 @@
     "test": "node --test test/*.test.mjs",
     "check": "node skills/athar/scripts/check.mjs",
     "report": "node skills/athar/scripts/render_report.mjs",
+    "build": "node tools/build-standalone.mjs",
+    "release": "node tools/build-release.mjs",
     "screenshots": "node tools/screenshots.mjs"
   },
   "devDependencies": {

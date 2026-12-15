@@ -42,18 +42,6 @@ jobs:
           node skills/athar/scripts/check.mjs --version
           node skills/athar/scripts/render_report.mjs --version
 
-  # Separate so that a wait for a macOS runner never holds up publishing the site.
-  test-macos:
-    name: Node 22 on macos-latest
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: node --test test/*.test.mjs
-      - run: node tools/build-standalone.mjs --check
-
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test

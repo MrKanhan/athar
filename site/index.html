@@ -134,6 +134,8 @@ section.alt .card{background:var(--bg)}
 .snipbox{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 .snipbox pre{margin:0;padding:12px 14px 4px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:isolate}
 .snipbox pre[data-i18n]{unicode-bidi:plaintext;direction:ltr}
+/* Arabic script falls apart in monospace fonts: translated prompts use the text font */
+:lang(ar) :is(.prompt code,.snipbox pre[data-i18n]),:lang(ckb) :is(.prompt code,.snipbox pre[data-i18n]){font-family:var(--font);font-size:14.5px}
 .snipbox .copy{align-self:flex-end;margin:4px 8px 8px;padding:6px 10px;min-height:34px;background:var(--card)}
 .card{display:flex;flex-direction:column}.card .snipbox{margin-top:auto}.card>p{margin-bottom:16px}
 /* steps */

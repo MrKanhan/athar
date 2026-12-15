@@ -989,14 +989,18 @@
 
   // ------------------------------------------------------------------------------------------ usernames
 
-  const chips = { removed: new Set(), manual: [], wd: [] }; // wd: usernames published on the person's Wikidata entry
+  // wd: usernames published on the person's Wikidata entry; wdSure: the description made that person certain
+  const chips = { removed: new Set(), manual: [], wd: [], wdSure: false };
   let translitUsed = false;
 
   function currentUsers() {
     const name = f.name.value;
     const parts = nameParts(name);
     translitUsed = parts.some((p) => ARABIC.test(p.orig));
-    const list = [...knownList(f.known.value), ...handlesIn(f.desc.value), ...chips.wd, ...chips.manual, ...nameVariants(name).slice(0, LOCAL ? 12 : 8)];
+    // A namesake picked only for being famous must not push the person's own likely usernames past the limit.
+    const wdFirst = chips.wdSure ? chips.wd : [];
+    const wdLast = chips.wdSure ? [] : chips.wd;
+    const list = [...knownList(f.known.value), ...handlesIn(f.desc.value), ...wdFirst, ...chips.manual, ...nameVariants(name).slice(0, LOCAL ? 12 : 8), ...wdLast];
     const seen = new Set();
     const out = [];
     for (const u of list) {
@@ -1032,7 +1036,7 @@
 
   let chipTimer;
   for (const el of [f.name, f.known, f.desc]) el.addEventListener('input', () => { clearTimeout(chipTimer); chipTimer = setTimeout(renderChips, 200); });
-  f.name.addEventListener('input', () => { chips.wd = []; }); // another person: their published usernames no longer apply
+  f.name.addEventListener('input', () => { chips.wd = []; chips.wdSure = false; }); // another person: their published usernames no longer apply
   f.addBtn.addEventListener('click', addChip);
   f.add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addChip(); } });
 
@@ -1457,6 +1461,7 @@
         addPublished(a.site, a.username, a.url, { wd: { person: best.label, strong: run.who.strong, about } });
       }
       chips.wd = [...new Set(best.accounts.filter((a) => a.kind === 'user' && a.username).map((a) => a.username))];
+      chips.wdSure = run.who.strong;
       renderChips();
     }
     renderWho();

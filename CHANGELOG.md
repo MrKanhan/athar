@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (2026-12-15)
+
+### Fixes
+
+- When the person is picked only for being the best-known namesake (no description, or one that fits several people), the usernames listed for them on Wikidata are now checked after the usernames worked out from the name, not before. On the website, they could push those past the limit of 12 when you were looking for someone else with the same name.
+
 ## 1.3.0 (2026-12-15)
 
 The live search now works out who the person is and finds their social media accounts by itself.
@@ -7,7 +13,7 @@ The live search now works out who the person is and finds their social media acc
 ### Who it is
 
 - Before checking usernames, the live search looks the name up on **Wikidata** and reads each person's **Wikipedia** summary. Your description picks the right one among namesakes. "Bill Gates, Microsoft co-founder" is the 1955 businessman, not his father or the footballer. People whose name is exactly the one typed come first.
-- A **Who it is** section shows the people found, each with a photo, years, description, the matching words and the accounts listed for them, plus links to Wikipedia and Wikidata. When the description fits more than one person, or there is no description, the best-known person is picked and the page says to make sure. If nobody stands out, nobody is picked.
+- A **Who this may be** section shows the people found, each with a photo, years, description, the matching words and the accounts listed for them, plus links to Wikipedia and Wikidata. When the description fits more than one person, or there is no description, the best-known person is picked and the page says to make sure. If nobody stands out, nobody is picked.
 - Arabic and Kurdish names are looked up in their own language and in Latin letters, so "محمد صلاح" finds the footballer.
 - Only people are kept: no namesake companies, films or places.
 

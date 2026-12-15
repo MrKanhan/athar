@@ -167,7 +167,7 @@ The lists are downloaded as data (none of their code is used) and cached for 12 
 |---|---|---|
 | `--source sherlock` | ~450 | ~9 min |
 | `--source sherlock,whatsmyname` | ~870 | ~15 min |
-| default | ~1,090 | ~20 min |
+| default | ~1,090 | ~20–25 min |
 | `--top 2000` | ~2,450 | ~50 min |
 | `--top 0` | ~27,000 | hours |
 
@@ -225,9 +225,9 @@ Any agent that supports `SKILL.md` skills, or that can read a web page and run s
 
 | Agent | Project skills folder | Global skills folder |
 |---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
@@ -259,7 +259,7 @@ node tools/build-standalone.mjs --check
 npm install && npm run screenshots    # README screenshots and site/og.png (uses your local Chrome or Edge)
 ```
 
-The tests start local HTTP servers that imitate all three list formats, so they never touch the internet. CI runs them on Node 18, 20, 22 and 24 on Linux, plus Windows and macOS, checks that generated files are fresh, and deploys `site/` to GitHub Pages.
+The tests start local HTTP servers that imitate all three list formats, so they never touch the internet. CI runs them on Node 18, 20, 22 and 24 on Linux and on Windows, checks that generated files are fresh, and deploys `site/` to GitHub Pages. A separate workflow runs them on macOS.
 
 ## FAQ
 

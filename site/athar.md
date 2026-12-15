@@ -1156,7 +1156,7 @@ function run() {
  */
 function relaunch() {
   const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
-    stdio: 'inherit', env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
+    stdio: ['inherit', 'inherit', 'inherit', 'ipc'], env: { ...process.env, UV_THREADPOOL_SIZE: '64' }, windowsHide: true,
   });
   // Pass on signals sent to this process alone (e.g. kill <pid>). Windows has none to pass on: Ctrl-C reaches the
   // child through the shared console, and kill() there would end it without writing the partial results.
@@ -1173,15 +1173,30 @@ function relaunch() {
   child.on('exit', (code, signal) => process.exit(code ?? (signal ? 128 + (os.constants.signals[signal] || 0) : 1)));
 }
 
+/**
+ * In the child of relaunch(): stop when the parent is gone, e.g. killed with SIGKILL, so no run is left behind.
+ * A run in progress writes its partial results, as on Ctrl-C. (Windows ends the child with the parent anyway.)
+ */
+function watchParent() {
+  if (!process.send) return; // not started with an IPC channel
+  process.channel?.unref(); // the channel must not keep this process alive
+  process.on('disconnect', () => {
+    if (process.listenerCount('SIGINT')) process.emit('SIGINT', 'SIGINT');
+    else process.exit(130);
+  });
+}
+
 if (isMain()) {
-  if (process.env.UV_THREADPOOL_SIZE) run(); // already relaunched, or set by the user
-  else relaunch();
+  if (process.env.UV_THREADPOOL_SIZE) { // already relaunched, or set by the user
+    watchParent();
+    run();
+  } else relaunch();
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 315df4f66223c712bb74f034af006727cd4b26f838d6830ff4da02ecdf3a2efe "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" 505f0b7e2d4f5337daaca7f0da81c0661fe44e3fb4c50b74fd147b419b628b4d "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
-Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (roughly 20 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
+Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (20–25 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
 
 ```bash
 OUT="osint/bill-gates"; WORK="$OUT/.work"

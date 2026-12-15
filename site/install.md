@@ -19,9 +19,9 @@ Use your agent's own skills folder. If you are not sure which one that is, check
 
 | Agent | This project | Everywhere |
 |---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |

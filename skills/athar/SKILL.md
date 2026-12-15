@@ -55,7 +55,7 @@ Generate username candidates by reasoning; the rules are in `references/variants
 
 ## 3. Bulk check
 
-Skip this step when continuing without Node.js. It takes about 1.5 minutes per variant on a home connection (roughly 20 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (about twice as fast) for a quick first pass. That is longer than many tools' default timeout, so run it **in the background**:
+Skip this step when continuing without Node.js. It takes about 1.5 minutes per variant on a home connection (20–25 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (about twice as fast) for a quick first pass. That is longer than many tools' default timeout, so run it **in the background**:
 
     node "<SKILL_DIR>/scripts/check.mjs" --file "<OUT>/usernames.txt" --out "<OUT>/results.csv" --log "<OUT>/check.log"
 

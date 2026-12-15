@@ -18,7 +18,7 @@ The lists are merged in priority order: Sherlock, then WhatsMyName, then Maigret
 |---|---|---|
 | `--source sherlock` | ~450 | ~9 min |
 | `--source sherlock,whatsmyname` | ~870 | ~15 min |
-| default (all three, `--top 500`) | ~1,090 | ~20 min |
+| default (all three, `--top 500`) | ~1,090 | ~20–25 min |
 | `--top 2000` | ~2,450 | ~50 min |
 | `--top 0` (every Maigret site) | ~27,000 | hours; only for one or two variants |
 

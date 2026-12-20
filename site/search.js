@@ -26,7 +26,7 @@
       agent_adult: 'Include adult sites.',
       search: 'Search', stop: 'Stop',
       engine_browser: 'Runs in your browser: {n} sites and {m} name searches',
-      engine_local: 'Full check on this computer: Sherlock, WhatsMyName and Maigret, with calibration',
+      engine_local: 'Full check on this computer: Sherlock, WhatsMyName and Maigret, calibrated. Every profile found is opened and read',
       note_browser: 'For your own footprint, due diligence and legitimate research. Your browser asks each site directly. There is no Athar server, and nothing is stored.',
       note_local: 'For your own footprint, due diligence and legitimate research. Every check runs from this computer, and nothing is stored.',
       need_input: 'Type a name or at least one username.',
@@ -67,6 +67,13 @@
       who_accounts: 'Accounts listed:', who_wiki: 'Wikipedia', who_wd: 'Wikidata',
       why_wikidata: 'listed on Wikidata for {w}', why_linked: 'linked from {w}', chip_wd: 'From Wikidata',
       round2: 'Also checking usernames from linked accounts: {users}', manual_found: 'found',
+      read_n: '{n} profiles read',
+      dossier: 'What the profiles say',
+      dossier_sub: 'Put together from the {n} accounts rated high or medium. Open a profile yourself before you rely on it.',
+      d_names: 'Names', d_places: 'Places', d_orgs: 'Work', d_webs: 'Websites', d_users: 'Usernames', d_photos: 'Photos',
+      networks: 'Main social networks',
+      networks_sub: 'Checked automatically for every username. A tick is an account that answered. A crossed-out name has no such account. A question mark means the network turned the automated check away, so its link is the only way to know.',
+      net_none: 'no account with this username', net_refused: 'the automated check was turned away', net_wait: 'being checked',
     },
     ar: {
       kicker: 'بحث مباشر', title: 'ابحث عن شخص مباشرةً',
@@ -83,7 +90,7 @@
       agent_adult: 'ضمّن مواقع البالغين.',
       search: 'ابحث', stop: 'إيقاف',
       engine_browser: 'يعمل في متصفحك: {n} موقعًا و{m} عمليات بحث بالاسم',
-      engine_local: 'فحص كامل على هذا الجهاز: Sherlock وWhatsMyName وMaigret، مع المعايرة',
+      engine_local: 'فحص كامل على هذا الجهاز: Sherlock وWhatsMyName وMaigret مع المعايرة. يُفتح كل ملف شخصي يُعثر عليه ويُقرأ',
       note_browser: 'لفحص بصمتك الرقمية والتحقق الواجب والبحث المشروع. يتصل متصفحك بكل موقع مباشرةً. لا يوجد خادم لأثر، ولا يُحفظ شيء.',
       note_local: 'لفحص بصمتك الرقمية والتحقق الواجب والبحث المشروع. تجري كل الفحوص من هذا الجهاز، ولا يُحفظ شيء.',
       need_input: 'اكتب اسمًا أو اسم مستخدم واحدًا على الأقل.',
@@ -124,6 +131,13 @@
       who_accounts: 'الحسابات المدرجة:', who_wiki: 'ويكيبيديا', who_wd: 'ويكي بيانات',
       why_wikidata: 'مدرج في ويكي بيانات لـ {w}', why_linked: 'مرتبط من {w}', chip_wd: 'من ويكي بيانات',
       round2: 'يجري أيضًا فحص أسماء مستخدمين من الحسابات المرتبطة: {users}', manual_found: 'وُجد',
+      read_n: 'قُرئ {n} من الملفات الشخصية',
+      dossier: 'ما تقوله الملفات الشخصية',
+      dossier_sub: 'جُمع من الحسابات ذات الثقة العالية أو المتوسطة وعددها {n}. افتح الملف الشخصي بنفسك قبل الاعتماد عليه.',
+      d_names: 'الأسماء', d_places: 'الأماكن', d_orgs: 'العمل', d_webs: 'المواقع', d_users: 'أسماء المستخدمين', d_photos: 'الصور',
+      networks: 'شبكات التواصل الرئيسية',
+      networks_sub: 'تُفحص تلقائيًا لكل اسم مستخدم. علامة الصح تعني حسابًا استجاب. الاسم المشطوب يعني أنه لا يوجد حساب. علامة الاستفهام تعني أن الشبكة رفضت الفحص الآلي، فلا سبيل للتأكد إلا بفتح رابطها.',
+      net_none: 'لا يوجد حساب بهذا الاسم', net_refused: 'رُفض الفحص الآلي', net_wait: 'قيد الفحص',
     },
     ckb: {
       kicker: 'گەڕانی ڕاستەوخۆ', title: 'بە ڕاستەوخۆ بەدوای کەسێکدا بگەڕێ',
@@ -140,7 +154,7 @@
       agent_adult: 'ماڵپەڕەکانی گەورەساڵانیش لەخۆبگرە.',
       search: 'بگەڕێ', stop: 'ڕاگرتن',
       engine_browser: 'لە وێبگەڕەکەتدا کار دەکات: {n} ماڵپەڕ و {m} گەڕان بە ناو',
-      engine_local: 'پشکنینی تەواو لەسەر ئەم کۆمپیوتەرە: Sherlock و WhatsMyName و Maigret، لەگەڵ ڕێکخستن',
+      engine_local: 'پشکنینی تەواو لەسەر ئەم کۆمپیوتەرە: Sherlock و WhatsMyName و Maigret لەگەڵ ڕێکخستن. هەر پرۆفایلێک بدۆزرێتەوە دەکرێتەوە و دەخوێنرێتەوە',
       note_browser: 'بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوا. وێبگەڕەکەت ڕاستەوخۆ لە هەر ماڵپەڕێک دەپرسێت. ئاسەوار هیچ ڕاژەکارێکی نییە و هیچ شتێک پاشەکەوت ناکرێت.',
       note_local: 'بۆ پشکنینی شوێنپێی دیجیتاڵی خۆت، لێکۆڵینەوەی پێویست و توێژینەوەی ڕەوا. هەموو پشکنینەکان لەم کۆمپیوتەرەوە دەکرێن و هیچ شتێک پاشەکەوت ناکرێت.',
       need_input: 'ناوێک یان لانیکەم یەک ناوی بەکارهێنەر بنووسە.',
@@ -181,6 +195,13 @@
       who_accounts: 'هەژمارە تۆمارکراوەکان:', who_wiki: 'ویکیپیدیا', who_wd: 'ویکیدراوە',
       why_wikidata: 'لە ویکیدراوە بۆ {w} تۆمارکراوە', why_linked: 'لە {w}ەوە بەستراوە', chip_wd: 'لە ویکیدراوەوە',
       round2: 'هەروەها ناوی بەکارهێنەری هەژمارە بەستراوەکان دەپشکنرێن: {users}', manual_found: 'دۆزرایەوە',
+      read_n: '{n} پرۆفایل خوێنرایەوە',
+      dossier: 'ئەوەی پرۆفایلەکان دەیڵێن',
+      dossier_sub: 'لەو {n} هەژمارەوە کۆکراوەتەوە کە پلەی بەرز یان مامناوەندیان هەیە. پێش ئەوەی پشتی پێ ببەستیت، خۆت پرۆفایلەکە بکەرەوە.',
+      d_names: 'ناوەکان', d_places: 'شوێنەکان', d_orgs: 'کار', d_webs: 'ماڵپەڕەکان', d_users: 'ناوە بەکارهێنەرەکان', d_photos: 'وێنەکان',
+      networks: 'تۆڕە کۆمەڵایەتییە سەرەکییەکان',
+      networks_sub: 'بۆ هەر ناوێکی بەکارهێنەر بە خۆکار دەپشکنرێن. نیشانەی ڕاست واتە هەژمارێک وەڵامی دایەوە. ناوی هێڵ بەسەرداهاتوو واتە هەژمار نییە. نیشانەی پرسیار واتە تۆڕەکە پشکنینی خۆکاری ڕەتکردەوە، بۆیە تەنها بە کردنەوەی بەستەرەکەی دەزانرێت.',
+      net_none: 'هیچ هەژمارێک بەم ناوە نییە', net_refused: 'پشکنینی خۆکار ڕەتکرایەوە', net_wait: 'لە پشکنیندایە',
     },
   };
 
@@ -679,6 +700,94 @@
     return m && host.includes('.') ? { site: `Mastodon · ${host}`, username: m[1], url } : null;
   }
 
+  /** The main network (a MANUAL label) a checked row belongs to, by its address or, for a mirror, its name; else null. */
+  function networkOf(row) {
+    let host = '';
+    try { host = new URL(row.url).hostname.toLowerCase(); } catch { /* by name only */ }
+    const name = String(row.site || '').toLowerCase().replace(/\s*\(.*$/, '').trim();
+    for (const [label] of MANUAL) {
+      const link = LINK_SITES.find((l) => l[2] === label);
+      if ((host && link && link[0].test(host)) || name === label.toLowerCase() || (label === 'X' && name === 'twitter')) return label;
+    }
+    return null;
+  }
+
+  /**
+   * What the full check learned about the main networks: Map 'username|Network' -> { state, url }, where state is
+   * 'found', 'none' (no such account) or 'refused' (blocked, unreliable or no answer). A clear answer beats a refusal.
+   */
+  function networkStatus(rows) {
+    const rank = { found: 3, none: 2, refused: 1 };
+    const out = new Map();
+    for (const r of rows || []) {
+      const label = networkOf(r);
+      if (!label) continue;
+      const state = r.status === 'CLAIMED' ? 'found' : r.status === 'AVAILABLE' || r.status === 'ILLEGAL' ? 'none' : 'refused';
+      const key = `${String(r.username).toLowerCase()}|${label}`;
+      const cur = out.get(key);
+      if (!cur || rank[state] > rank[cur.state]) out.set(key, { state, url: r.url });
+    }
+    return out;
+  }
+
+  /**
+   * A profile read from a page by serve.mjs, as the cards show it, or null when it says nothing. Accounts the page
+   * declares as the same person are kept; other links to social networks only when they carry a username being
+   * searched (`users`, lower case), because a page's links may be anyone's.
+   */
+  function pageProfile(raw, users = new Set()) {
+    if (!raw || typeof raw !== 'object') return null;
+    const p = { page: true };
+    for (const k of ['name', 'bio', 'location', 'org']) if (typeof raw[k] === 'string' && raw[k].trim()) p[k] = raw[k].trim();
+    for (const k of ['avatar', 'web']) if (safeUrl(raw[k])) p[k] = safeUrl(raw[k]);
+    const links = [];
+    const seen = new Set();
+    const add = (href, declared) => {
+      const url = safeUrl(href);
+      if (!url || seen.has(url)) return;
+      const a = accountFromUrl(url);
+      if (!declared && !(a && users.has(a.username.toLowerCase()))) return;
+      seen.add(url);
+      links.push([a ? a.site : new URL(url).hostname.replace(/^www\./, ''), url]);
+    };
+    for (const u of Array.isArray(raw.links) ? raw.links : []) add(u, true);
+    for (const u of Array.isArray(raw.mentions) ? raw.mentions : []) add(u, false);
+    if (links.length) p.links = links.slice(0, 12);
+    return emptyProfile(p) ? null : p;
+  }
+  const emptyProfile = (p) => !p || !(p.name || p.bio || p.avatar || p.location || p.org || p.web || (p.links || []).length);
+
+  /** What the accounts rated high or medium say, counted: names, places, work, websites, usernames and photos. */
+  function summarize(recs) {
+    const good = recs.filter((r) => r.state === 'found' && (r.conf === 'high' || r.conf === 'medium'));
+    const tally = (values, max) => {
+      const by = new Map();
+      for (const v of values) {
+        const s = String(v ?? '').replace(/\s+/g, ' ').trim();
+        if (!s) continue;
+        const k = norm(s);
+        const e = by.get(k) || [s.slice(0, 80), 0];
+        e[1]++;
+        by.set(k, e);
+      }
+      return [...by.values()].sort((a, b) => b[1] - a[1]).slice(0, max);
+    };
+    const photos = [];
+    const webs = [];
+    for (const r of good) {
+      const src = safeUrl(r.profile?.avatar);
+      if (src && src.startsWith('https:') && !r.adult && photos.length < 8 && !photos.some((p) => p.src === src)) photos.push({ src, url: safeUrl(r.profile?.url) || safeUrl(r.url), site: r.site });
+      const web = safeUrl(r.profile?.web);
+      if (web && webs.length < 5 && !webs.includes(web)) webs.push(web);
+    }
+    return {
+      accounts: good.length,
+      names: tally(good.map((r) => r.profile?.name).filter((n, i) => norm(String(n || '')) !== norm(String(good[i].username || ''))), 6),
+      places: tally(good.map((r) => r.profile?.location), 5), orgs: tally(good.map((r) => r.profile?.org), 5),
+      users: tally(good.filter((r) => r.site !== 'Website').map((r) => r.username), 8), webs, photos,
+    };
+  }
+
   // ------------------------------------------------------------------------------------------ names
 
   const ARABIC = /[\u0600-\u06FF]/;
@@ -822,7 +931,8 @@
     // The name is scored above; a description word only counts where the person wrote about themselves.
     const hay = norm([p.bio, p.location, p.org, p.web, ...(p.links || []).map((l) => l[1])].filter(Boolean).join(' '));
     const kws = ctx.kw.filter((k) => wordIn(hay, k)).slice(0, 4);
-    score += Math.min(kws.length, 3) * 1.5;
+    // Text read from a page may be the site's own words rather than the person's, so it counts for less.
+    score += p.page ? Math.min(kws.length, 2) : Math.min(kws.length, 3) * 1.5;
     for (const k of kws) why.push(['why_kw', k]);
     if (p.bare) { // only an address answered: nothing to compare yet
       if (p.wd || p.linked) return { conf: score >= 4.5 ? 'high' : 'medium', why, score };
@@ -851,6 +961,7 @@
     I18N, SITES, PEOPLE, MANUAL, BY_NAME, safeUrl, htmlText, mdText, norm, translitWord, nameParts, nameVariants,
     handlesIn, knownList, keywords, nameMatch, assess, shellWord, csvCell, fmtTime, MAX_BROWSER, MAX_LOCAL,
     WD_PROPS, bestValues, wdPerson, wdUsername, pickPerson, sameName, accountFromUrl, mastodonUrl,
+    networkOf, networkStatus, pageProfile, summarize,
   };
   if (typeof document === 'undefined') { // loaded by the tests
     globalThis.AtharSearchCore = core;
@@ -965,7 +1076,7 @@
   o.psub = h('p', { class: 'as-hint' });
   o.people = h('section', { class: 'as-block', hidden: true }, h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'people' })), o.psub, o.pcards);
   o.manualBody = h('div', { class: 'as-manual' });
-  o.manual = h('section', { class: 'as-block' }, h('h3', { 'data-s': 'manual' }), h('p', { class: 'as-hint', 'data-s': 'manual_sub' }), o.manualBody);
+  o.manual = h('section', { class: 'as-block' }, h('h3', { 'data-s': LOCAL ? 'networks' : 'manual' }), h('p', { class: 'as-hint', 'data-s': LOCAL ? 'networks_sub' : 'manual_sub' }), o.manualBody);
   o.deeperBody = h('div', { class: 'as-deeper' });
   o.deeper = h('section', { class: 'as-block' }, LOCAL ? null : h('h3', { 'data-s': 'deeper' }), LOCAL ? null : h('p', { class: 'as-hint', 'data-s': 'deeper_sub' }), o.deeperBody);
   o.wcards = h('div', { class: 'as-cards' });
@@ -973,7 +1084,10 @@
   o.who = h('section', { class: 'as-block as-who', hidden: true },
     h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'who' })), h('p', { class: 'as-hint', 'data-s': 'who_sub' }), o.wnote, o.wcards);
   o.round2 = h('p', { class: 'as-hint', hidden: true });
-  o.out = h('div', { class: 'as-out', hidden: true }, o.progress, o.accounts, o.round2, o.who, o.people, o.manual, o.deeper);
+  o.dsub = h('p', { class: 'as-hint' });
+  o.dbody = h('div', { class: 'as-dossier' });
+  o.dossier = h('section', { class: 'as-block', hidden: true }, h('h3', { 'data-s': 'dossier' }), o.dsub, o.dbody);
+  o.out = h('div', { class: 'as-out', hidden: true }, o.progress, o.dossier, o.accounts, o.round2, o.who, o.people, o.manual, o.deeper);
 
   mount.classList.add('as');
   mount.replaceChildren(
@@ -1054,6 +1168,7 @@
       users, name, desc, parts, known, kw: keywords(desc, parts), ctl: new AbortController(), started: Date.now(),
       found: new Map(), people: [], missing: [], limited: [], dropped: 0, done: 0, total: 0, eta: null, phase: 'running',
       engineCounts: null, peopleSites: [], took: null, error: null, adult: f.adult.checked, who: null, round2: [],
+      net: new Map(), netDone: false, generic: new Map(), read: 0,
     };
   }
 
@@ -1067,7 +1182,7 @@
     const avatar = safeUrl(p.avatar);
     const title = (p.name && String(p.name).trim()) || (p.bare && rec.wd ? rec.wd.person : '') || rec.username || p.username || rec.site;
     const ava = h('div', { class: 'as-ava', 'aria-hidden': 'true' }, h('span', { text: (rec.site || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 1).toUpperCase() }));
-    if (avatar && avatar.startsWith('https:')) {
+    if (avatar && avatar.startsWith('https:') && !rec.adult) { // pictures from adult sites are not loaded
       const img = h('img', { src: avatar, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
       img.addEventListener('error', () => img.remove());
       ava.append(img);
@@ -1143,8 +1258,12 @@
       bits.push(tr('checking', { n: fmtNum(run.done), total: fmtNum(run.total) }), tr('found_n', { n: found }));
       const possible = [...run.found.values()].filter((r) => r.state === 'potential').length;
       if (possible) bits.push(tr('possible_n', { n: possible }));
+      if (run.read) bits.push(tr('read_n', { n: run.read }));
       if (run.eta != null && run.done > 4) bits.push(tr('eta', { t: fmtTime(run.eta) }));
-    } else if (run.phase === 'done') bits.push(tr('done', { t: fmtTime(run.took) }), tr('found_n', { n: found }));
+    } else if (run.phase === 'done') {
+      bits.push(tr('done', { t: fmtTime(run.took) }), tr('found_n', { n: found }));
+      if (run.read) bits.push(tr('read_n', { n: run.read }));
+    }
     else if (run.phase === 'stopped') bits.push(tr('stopped'), tr('found_n', { n: found }));
     else if (run.phase === 'failed') bits.push(run.error === 'lost' ? tr('lost') : tr('failed', { msg: run.error }));
     o.ptext.textContent = bits.join(' · ');
@@ -1171,6 +1290,28 @@
     o.dropped.hidden = !run.dropped;
     o.dropped.textContent = tr('dropped', { n: run.dropped });
     renderFilters();
+    renderDossier();
+  }
+
+  /** What the accounts rated high or medium say when put side by side. */
+  function renderDossier() {
+    const d = summarize([...run.found.values()]);
+    const rows = [['d_names', d.names], ['d_places', d.places], ['d_orgs', d.orgs], ['d_users', d.users]].filter(([, list]) => list.length);
+    o.dossier.hidden = !d.accounts || !(rows.length || d.photos.length || d.webs.length);
+    if (o.dossier.hidden) return;
+    o.dsub.textContent = tr('dossier_sub', { n: d.accounts });
+    const link = (href, ...kids) => h('a', { href, target: '_blank', rel: 'noopener noreferrer nofollow' }, ...kids);
+    o.dbody.replaceChildren(
+      d.photos.length ? h('div', { class: 'as-drow' }, h('b', { text: tr('d_photos') }), h('div', { class: 'as-dphotos' }, d.photos.map((p) => {
+        const img = h('img', { src: p.src, alt: p.site, title: p.site, loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
+        const a = p.url ? link(p.url, img) : h('span', null, img);
+        img.addEventListener('error', () => a.remove());
+        return a;
+      }))) : '',
+      ...rows.map(([key, list]) => h('div', { class: 'as-drow' }, h('b', { text: tr(key) }),
+        h('div', { class: 'as-dvals' }, list.map(([v, n]) => h('span', { class: key === 'd_users' ? 'ltr' : null, dir: key === 'd_users' ? null : 'auto' }, v, n > 1 ? h('i', { text: `×${n}` }) : null))))),
+      d.webs.length ? h('div', { class: 'as-drow' }, h('b', { text: tr('d_webs') }),
+        h('div', { class: 'as-dvals' }, d.webs.map((u) => link(u, u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 60))))) : '');
   }
 
   function renderPeople() {
@@ -1188,9 +1329,14 @@
     const row = (u) => h('div', { class: 'as-mrow' }, h('b', { class: 'ltr', text: u }),
       h('div', { class: 'as-mlinks' }, MANUAL.map(([label, fn]) => {
         const rec = done(u, label);
+        const net = LOCAL && !rec ? run.net.get(`${u.toLowerCase()}|${label}`) : null;
+        const found = rec || (net && net.state === 'found');
+        if (net && net.state === 'none') return h('span', { class: 'as-mnone', title: tr('net_none'), text: label });
+        if (LOCAL && !found && !run.netDone) return h('span', { class: 'as-mwait', title: tr('net_wait'), text: label });
         return h('a', {
-          href: (rec && safeUrl(rec.url)) || fn(u), target: '_blank', rel: 'noopener noreferrer nofollow', class: rec ? 'as-mfound' : null, title: rec ? tr('manual_found') : null,
-        }, rec ? svg(ICON.check) : null, label);
+          href: (rec && safeUrl(rec.url)) || (net && found && safeUrl(net.url)) || fn(u), target: '_blank', rel: 'noopener noreferrer nofollow',
+          class: found ? 'as-mfound' : LOCAL ? 'as-mask' : null, title: found ? tr('manual_found') : LOCAL ? tr('net_refused') : null,
+        }, found ? svg(ICON.check) : null, label, !found && LOCAL ? h('i', { text: '?' }) : null);
       })));
     const rows = users.slice(0, 4).map(row);
     if (users.length > 4) {
@@ -1198,7 +1344,7 @@
       const more = h('button', { type: 'button', class: 'copy', onclick: () => { rest.hidden = false; more.remove(); } }, tr('more', { n: users.length }));
       rows.push(rest, more);
     }
-    const byName = run.name ? h('div', { class: 'as-mrow' }, h('b', { text: tr('by_name') }),
+    const byName = run.name && !LOCAL ? h('div', { class: 'as-mrow' }, h('b', { text: tr('by_name') }),
       h('div', { class: 'as-mlinks' }, BY_NAME.map(([label, fn]) => h('a', { href: fn(run.name, run.kw), target: '_blank', rel: 'noopener noreferrer nofollow', text: label })))) : null;
     o.manualBody.replaceChildren(byName || '', ...rows);
   }
@@ -1214,10 +1360,10 @@
     const prompt = [tr('agent_name', { guide: GUIDE, name: run.name || run.users[0] }), run.desc ? tr('agent_desc', { desc: run.desc.replace(/\s+/g, ' ') }) : '',
       run.users.length ? tr('agent_users', { users: run.users.join(', ') }) : '', run.adult ? tr('agent_adult') : ''].filter(Boolean).join(' ');
     const nsfw = run.adult ? ' --nsfw' : '';
-    o.deeperBody.replaceChildren(
+    o.deeperBody.replaceChildren(...[
       LOCAL ? null : snippet('deeper_serve', `git clone https://github.com/MrKanhan/athar\nnode athar/skills/athar/scripts/serve.mjs${nsfw}`),
       LOCAL || !run.users.length ? null : snippet('deeper_cli', `node athar/skills/athar/scripts/check.mjs ${users}${nsfw} --out results.csv`),
-      snippet('deeper_agent', prompt));
+      snippet('deeper_agent', prompt)].filter(Boolean));
   }
 
   function renderAll() {
@@ -1260,6 +1406,8 @@
     const prof = (r) => ({
       site: r.site, username: r.username, url: safeUrl(r.profile?.url) || safeUrl(r.url), confidence: r.conf, ...(r.adult ? { adult: true } : {}),
       name: r.profile?.name || '', location: r.profile?.location || '', bio: r.profile?.bio || '',
+      ...(r.profile?.org ? { work: r.profile.org } : {}), ...(safeUrl(r.profile?.web) ? { website: safeUrl(r.profile.web) } : {}),
+      ...((r.profile?.links || []).length ? { links: r.profile.links.map((l) => safeUrl(l[1])).filter(Boolean) } : {}),
       reasons: r.why.map(([k, w]) => I18N.en[k].replace('{w}', w || '')),
     });
     const stamp = new Date().toISOString();
@@ -1271,6 +1419,7 @@
         query: { name: run.name, description: run.desc, usernames: run.users },
         identity: run.who?.best ? { wikidata: run.who.best.id, name: run.who.best.label, description: run.who.best.description, certain: run.who.strong } : null,
         accounts: found.map(prof), people: run.people.filter((r) => r.match === 2).map(prof),
+        ...(LOCAL ? { networks: [...run.net].map(([k, v]) => ({ username: k.slice(0, k.lastIndexOf('|')), network: k.slice(k.lastIndexOf('|') + 1), result: v.state })) } : {}),
         not_found: run.missing.map((r) => ({ site: r.site, username: r.username })),
         could_not_check: run.limited.map((r) => ({ site: r.site, username: r.username })),
       }, null, 2);
@@ -1545,9 +1694,7 @@
     };
     await Promise.all([peopleSearch(signal), pool(tasks, work, signal)]);
     // A second round: usernames learned from links on matching profiles, checked on the same sites.
-    const seen = new Set(run.users.map((u) => u.toLowerCase()));
-    const fresh = [...new Set([...run.found.values()].filter((r) => r.linked && r.state === 'found').map((r) => String(r.username)))]
-      .filter((u) => /^[A-Za-z0-9._-]{2,40}$/.test(u) && !seen.has(u.toLowerCase())).slice(0, 4);
+    const fresh = linkedUsernames(4);
     if (!fresh.length || signal.aborted) return;
     run.round2 = fresh;
     run.users.push(...fresh);
@@ -1559,6 +1706,13 @@
     renderDeeper();
     renderProgress();
     await pool(more, work, signal);
+  }
+
+  /** Usernames on accounts linked from matching profiles that have not been searched yet. */
+  function linkedUsernames(max) {
+    const seen = new Set(run.users.map((u) => u.toLowerCase()));
+    return [...new Set([...run.found.values()].filter((r) => r.linked && r.state === 'found').map((r) => String(r.username)))]
+      .filter((u) => /^[A-Za-z0-9._-]{2,40}$/.test(u) && !seen.has(u.toLowerCase())).slice(0, max);
   }
 
   function renderRound2() {
@@ -1576,20 +1730,52 @@
     if (p && !signal.aborted) addFound(rec.site, rec.username, p, rec.url);
   }
 
-  async function runLocal() {
-    const { signal } = run.ctl;
+  /** A profile serve.mjs read from a hit's page. What a site says on every page (its own name, slogan or logo) is dropped. */
+  function addProfile(ev) {
+    const rec = run.found.get(`${String(ev.username).toLowerCase()}|${ev.site}`);
+    if (!rec || (rec.profile && !rec.profile.bare && !rec.profile.page)) return; // gone, or already read from the site's API
+    const users = new Set([...run.users.map((u) => u.toLowerCase()), ...run.known]);
+    const p = pageProfile(ev.profile, users);
+    if (!p) return;
+    run.read++;
+    const stock = run.generic.get(ev.site) || { name: new Set(), bio: new Set(), avatar: new Set() };
+    run.generic.set(ev.site, stock);
+    const changed = new Set();
+    for (const k of ['name', 'bio', 'avatar']) {
+      if (!p[k] || (k === 'name' && nameMatch(p[k], run.parts))) continue;
+      for (const other of run.found.values()) {
+        if (other !== rec && other.site === ev.site && other.profile?.page && other.profile[k] === p[k]) {
+          stock[k].add(p[k]);
+          delete other.profile[k];
+          changed.add(other);
+        }
+      }
+      if (stock[k].has(p[k])) delete p[k];
+    }
+    for (const other of changed) {
+      if (emptyProfile(other.profile)) other.profile = { bare: true };
+      score(other);
+      place(other);
+    }
+    if (emptyProfile(p)) { renderProgress(); return; }
+    addFound(ev.site, ev.username, p, rec.url, rec.state, rec.adult);
+  }
+
+  /** One pass of the full check for `users`. Resolves to true when it ran to its end (or was stopped by the server). */
+  async function enginePass(users, signal) {
     const lists = { quick: { source: 'sherlock' }, std: { source: 'all' }, deep: { source: 'all', top: 2000 }, all: { source: 'all', top: 0 } }[f.lists.value] || {};
     run.phase = 'loading';
+    run.done = 0;
+    run.eta = null;
     renderProgress();
-    const people = peopleSearch(signal);
     let res;
     try {
       res = await fetch('/api/search', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ usernames: run.users, ...lists, nsfw: run.adult }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ usernames: users, ...lists, nsfw: run.adult }),
       });
     } catch (e) {
       if (!signal.aborted) throw new Error('lost');
-      return;
+      return false;
     }
     if (!res.ok) {
       let msg = `HTTP ${res.status}`;
@@ -1600,10 +1786,17 @@
     const dec = new TextDecoder();
     let buf = '';
     let doneEvent = null;
+    // A main network keeps its usual name, so a hit joins the account already listed from Wikidata or a link.
+    const labels = new Map();
+    const label = (r) => {
+      if (!labels.has(r.site)) labels.set(r.site, networkOf(r) || r.site);
+      return labels.get(r.site);
+    };
     const handle = (ev) => {
       if (ev.type === 'start') { run.phase = 'running'; run.total = ev.total + ev.calibration; } else if (ev.type === 'hit') {
-        addFound(ev.site, ev.username, null, ev.url, 'potential', ev.adult);
-      } else if (ev.type === 'progress') {
+        addFound(label(ev), ev.username, null, ev.url, 'potential', ev.adult);
+      } else if (ev.type === 'profile') addProfile({ ...ev, site: labels.get(ev.site) || ev.site });
+      else if (ev.type === 'progress') {
         run.phase = 'running';
         run.done = ev.n;
         run.total = ev.total;
@@ -1625,18 +1818,18 @@
         }
       }
     } catch (e) {
-      if (signal.aborted) return;
+      if (signal.aborted) return false;
       throw e.name === 'TypeError' ? new Error('lost') : e;
     }
     if (!doneEvent) {
       if (!signal.aborted) throw new Error('lost');
-      return;
+      return false;
     }
     const claimed = new Set();
     for (const r of doneEvent.rows) {
       if (r.status === 'CLAIMED') {
-        claimed.add(`${r.username.toLowerCase()}|${r.site}`);
-        addFound(r.site, r.username, null, r.url, 'found', r.adult);
+        claimed.add(`${r.username.toLowerCase()}|${label(r)}`);
+        addFound(label(r), r.username, null, r.url, 'found', r.adult);
       } else if (r.status === 'AVAILABLE') run.missing.push({ site: r.site, username: r.username, url: r.url });
       else if (r.status === 'WAF' || r.status === 'UNKNOWN') run.limited.push({ site: r.site, username: r.username, url: r.url });
     }
@@ -1647,10 +1840,36 @@
         run.dropped++;
       }
     }
-    run.engineCounts = { missing: doneEvent.counts.AVAILABLE || 0, limited: (doneEvent.counts.WAF || 0) + (doneEvent.counts.UNKNOWN || 0) };
+    for (const [key, v] of networkStatus(doneEvent.rows)) run.net.set(key, v);
+    const before = run.engineCounts || { missing: 0, limited: 0 };
+    run.engineCounts = {
+      missing: before.missing + (doneEvent.counts.AVAILABLE || 0), limited: before.limited + (doneEvent.counts.WAF || 0) + (doneEvent.counts.UNKNOWN || 0),
+    };
     if (doneEvent.interrupted) run.phase = 'stopped';
+    // Now that calibration has confirmed them, the accounts that matching profiles link to count too.
+    for (const rec of [...run.found.values()]) if (rec.state === 'found' && rec.profile && !rec.profile.bare) harvest(rec);
     renderSummary();
-    await Promise.all([people, ...[...run.found.values()].map((rec) => enrich(rec, signal))]);
+    const mine = new Set(users.map((u) => u.toLowerCase()));
+    await Promise.all([...run.found.values()].filter((rec) => mine.has(String(rec.username).toLowerCase())).map((rec) => enrich(rec, signal)));
+    return !doneEvent.interrupted;
+  }
+
+  async function runLocal() {
+    const { signal } = run.ctl;
+    const people = peopleSearch(signal);
+    const finished = await enginePass(run.users, signal);
+    await people;
+    // A second round: usernames learned from accounts that matching profiles link to, on every site as well.
+    const fresh = finished && !signal.aborted ? linkedUsernames(3) : [];
+    if (fresh.length) {
+      run.round2 = fresh;
+      run.users.push(...fresh);
+      renderRound2();
+      renderManual();
+      renderDeeper();
+      await enginePass(fresh, signal);
+    }
+    run.netDone = true;
   }
 
   async function start() {
@@ -1698,6 +1917,7 @@
       }
     }
     run.took = (Date.now() - run.started) / 1000;
+    run.netDone = true;
     f.go.disabled = false;
     f.stop.hidden = true;
     renderAll();
@@ -1860,6 +2080,20 @@
 .as-mrow b.ltr{font-family:var(--mono)}
 .as-mlinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600}
 .as-manual>.copy{align-self:flex-start}
+.as-mlinks .as-mnone{color:var(--faint);text-decoration:line-through;font-weight:500}
+.as-mlinks .as-mwait{color:var(--faint);font-weight:500}
+.as-mlinks a.as-mask{color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.as-mlinks a.as-mask i{font-style:normal;font-size:11px;font-weight:800;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn)}
+.as-dossier{display:flex;flex-direction:column;gap:12px;margin-top:12px;background:var(--card);border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.as-drow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px;align-items:center}
+.as-drow>b{font-size:13.5px;color:var(--muted)}
+.as-dvals{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14px}
+.as-dvals>span,.as-dvals>a{background:var(--bg2);border-radius:99px;padding:3px 11px;font-weight:600;overflow-wrap:anywhere;display:inline-flex;gap:6px;align-items:baseline}
+.as-dvals>span.ltr{font-family:var(--mono);font-size:13px}
+.as-dvals i{font-style:normal;color:var(--muted);font-size:12px;font-weight:700}
+.as-dphotos{display:flex;flex-wrap:wrap;gap:8px}
+.as-dphotos a,.as-dphotos span{width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--bg2);display:block;border:1px solid var(--line)}
+.as-dphotos img{width:100%;height:100%;object-fit:cover;display:block}
 .as-deeper{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
 .as-slabel{display:block;font-size:14px;margin-bottom:6px}
 .as-deeper .snipbox{margin-top:0}
@@ -1868,6 +2102,7 @@
   .as-grid{grid-template-columns:1fr}
   .as-cards{grid-template-columns:1fr}
   .as-mrow{grid-template-columns:1fr}
+  .as-drow{grid-template-columns:1fr}
   .as .as-progress{top:calc(var(--top,64px) + 4px)}
   .as-export span{display:none}
 }`;

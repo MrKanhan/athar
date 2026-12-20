@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.4.0 (2026-12-20)
+
+On your computer, the live search now opens every profile it finds and reads it, so each account is rated instead of only listed.
+
+### Every profile is read
+
+- `serve.mjs` opens the page of each hit while the check runs and reads what the page publishes about its owner: Open Graph and Twitter card tags, schema.org JSON-LD, and `rel="me"` links. The card gets the **name, bio, photo, place and work**, and the account is rated **high**, **medium** or **low** like the ones read from a public API. Before, a hit outside those 28 sites was only "not verified".
+- What a site says on every page is not the person: the title, description and picture of the site's home page are read once per site and dropped from its profiles, as are login walls, error pages, stock images and titles that only repeat the username.
+- Words read from a page count for less than words from a site's API when matching your description.
+- **Linked accounts.** Accounts a profile declares as the same person (`sameAs`, `rel="me"`) become results, rated by how well that profile matches. Other links on a page are kept only when they carry a username being searched.
+- **Second round** on your computer too: usernames learned from linked accounts are checked on every site (up to 3).
+- Pages in other encodings (windows-1251 and the like) are read correctly. Sites already known to "find" made-up names are not opened.
+- `--no-profiles` turns the reading off. Nothing is signed in to, and no block is worked around: a page that refuses a plain request is left alone.
+
+### What the profiles say
+
+- A summary above the results puts the accounts rated high or medium side by side: the names, places, work, websites and usernames they show, with counts, and their photos.
+- The JSON download carries each profile's work, website and linked accounts.
+
+### Main social networks, checked automatically
+
+- On your computer, **Check these by hand** is now **Main social networks**: for every username, Instagram, X, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, Snapchat and Pinterest show a tick (an account answered), a crossed-out name (no such account) or a question mark (the network turned the automated check away, so only its link can tell). The JSON download lists these results.
+- Pictures from adult sites are not loaded into the page.
+
 ## 1.3.1 (2026-12-15)
 
 ### Fixes

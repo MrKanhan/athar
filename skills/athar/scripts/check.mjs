@@ -14,7 +14,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.4.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
 export const FALLBACK = 'https://raw.githubusercontent.com/sherlock-project/sherlock/master/sherlock_project/resources/data.json';
 export const EXCLUSIONS = 'https://raw.githubusercontent.com/sherlock-project/sherlock/refs/heads/exclusions/false_positive_exclusions.txt';
@@ -755,7 +755,7 @@ export function progressLine({ n, total, rate, eta, hits }) {
 
 /**
  * Run a whole check: calibration, every username on every site, prefix rechecks for separated hits, settle.
- * Callbacks: onStart({users, sites, calibration}), onHit(row), onProgress(p). `stop` (AbortSignal) interrupts.
+ * Callbacks: onStart({users, sites, calibration}), onHit(row, {unreliable}), onProgress(p). `stop` (AbortSignal) interrupts.
  * Resolves to {rows, interrupted, unverified, total}.
  */
 export async function runCheck(users, sites, { workers = 20, timeout = 20, proxy = null, stop, onStart, onHit, onProgress, interval } = {}) {
@@ -780,8 +780,8 @@ export async function runCheck(users, sites, { workers = 20, timeout = 20, proxy
   const rechecks = []; // [row, random name, job]
   const handled = new Set();
   const queueRecheck = (r) => {
-    onHit?.(r);
     const sh = shape(r.username);
+    onHit?.(r, { unreliable: calibrationClaimed(calib, r.site, sh) }); // already known to "find" made-up names too
     if (sh && !calibrationClaimed(calib, r.site, sh)) { // no separator, or site already unreliable
       const ru = randomLike(r.username, sites[r.site], true);
       if (ru && ru !== r.username) rechecks.push([r, ru, pool.submit((signal) => probe(r.site, sites[r.site], ru, args, signal))]);

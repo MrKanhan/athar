@@ -85,7 +85,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.4.0';
 export const MANIFEST = 'https://data.sherlockproject.xyz';
 export const FALLBACK = 'https://raw.githubusercontent.com/sherlock-project/sherlock/master/sherlock_project/resources/data.json';
 export const EXCLUSIONS = 'https://raw.githubusercontent.com/sherlock-project/sherlock/refs/heads/exclusions/false_positive_exclusions.txt';
@@ -826,7 +826,7 @@ export function progressLine({ n, total, rate, eta, hits }) {
 
 /**
  * Run a whole check: calibration, every username on every site, prefix rechecks for separated hits, settle.
- * Callbacks: onStart({users, sites, calibration}), onHit(row), onProgress(p). `stop` (AbortSignal) interrupts.
+ * Callbacks: onStart({users, sites, calibration}), onHit(row, {unreliable}), onProgress(p). `stop` (AbortSignal) interrupts.
  * Resolves to {rows, interrupted, unverified, total}.
  */
 export async function runCheck(users, sites, { workers = 20, timeout = 20, proxy = null, stop, onStart, onHit, onProgress, interval } = {}) {
@@ -851,8 +851,8 @@ export async function runCheck(users, sites, { workers = 20, timeout = 20, proxy
   const rechecks = []; // [row, random name, job]
   const handled = new Set();
   const queueRecheck = (r) => {
-    onHit?.(r);
     const sh = shape(r.username);
+    onHit?.(r, { unreliable: calibrationClaimed(calib, r.site, sh) }); // already known to "find" made-up names too
     if (sh && !calibrationClaimed(calib, r.site, sh)) { // no separator, or site already unreliable
       const ru = randomLike(r.username, sites[r.site], true);
       if (ru && ru !== r.username) rechecks.push([r, ru, pool.submit((signal) => probe(r.site, sites[r.site], ru, args, signal))]);
@@ -1196,7 +1196,7 @@ if (isMain()) {
   } else relaunch();
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" f6347c4641f8228bf893a6a072dc797b8c40417accaa690eb5bfa195eb48f0d6 "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/check.mjs" f250199d2f4bf22b5487e5f4e92c4b409c2f01a38bf4506f6569e12d2584588d "error: $WORK/check.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Run it. With the default lists it takes about 1.5 minutes per variant on a home connection (20–25 minutes for 12). Tell the user the estimate before you start, and offer `--source sherlock` (~450 sites, about twice as fast) for a quick first pass. That is longer than many shell tools' default timeout, so run it **in the background** and read progress from the log. **Never kill it** (no `kill`, `taskkill` or tool-side stop); wait for it to finish. If the user wants to stop early, they press Ctrl-C themselves, and the finished rows are still written.
@@ -1981,7 +1981,7 @@ import { parseArgs } from 'node:util';
 
 import { SOURCES, UA, closeAgents, decodeText, request } from './check.mjs';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.4.0';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_TEMPLATE = path.join(HERE, '..', 'assets', 'template.html');
 const OBJECTS = ['subject', 'method'];
@@ -2230,7 +2230,7 @@ if (isMain()) {
   });
 }
 EOF
-node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" 042d246534c69280d691f987285b6609b6d95297d34775ce4b7ffe21b594ad9a "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
+node -e 'let b=require(`fs`).readFileSync(process.argv[1]);if(b[0]==239&&b[1]==187&&b[2]==191)b=b.subarray(3);const s=b.toString(`latin1`).split(`\r\n`).join(`\n`).replace(/\n+$/,``)+`\n`;require(`crypto`).createHash(`sha256`).update(s,`latin1`).digest(`hex`)==process.argv[2]||(console.error(process.argv[3]),process.exit(1))' "$WORK/render_report.mjs" 6f7cc6220c05eee89d510accf7610a13b77f72e215021417c4a087ced3e47153 "error: $WORK/render_report.mjs was not written verbatim; write it again exactly as shown in this guide"
 ```
 
 Render only if every check line printed nothing. The renderer needs `check.mjs` from step 3 next to it; write that file first if you skipped step 3. If the check ran through `--proxy`, pass the same `--proxy` here, because the photo download uses it.

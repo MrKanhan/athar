@@ -9,7 +9,7 @@ import { read, runSync, serve, SKILL, tmpDir } from './helpers.mjs';
 
 process.env.NO_PROXY = '*'; // the fixture sites are on 127.0.0.1
 
-const { allowedRequest, parseSearch, RequestError, startServer } = await import('../skills/athar/scripts/serve.mjs');
+const { allowedRequest, fetchProfile, nameFromTitle, parseSearch, readHome, readProfile, RequestError, startServer } = await import('../skills/athar/scripts/serve.mjs');
 const { VERSION } = await import('../skills/athar/scripts/check.mjs');
 
 /** A request to the search server: resolves to { status, headers, body }. */
@@ -63,6 +63,78 @@ describe('parseSearch', () => {
   });
 });
 
+describe('readProfile', () => {
+  const page = (head, body = '') => `<!doctype html><html><head>${head}</head><body>${body}</body></html>`;
+
+  test('reads Open Graph tags, and the name out of the title', () => {
+    const p = readProfile(page(`<title>Alice Example (@alice) | Photos</title>
+      <meta property="og:site_name" content="Photos"><meta property="og:title" content="Alice Example (@alice) | Photos">
+      <meta property="og:description" content="Painter &amp; teacher in Erbil"><meta property="og:image" content="/img/u/alice.jpg">`),
+    'https://photos.example/alice', 'alice', 'Photos');
+    assert.deepEqual(p, { name: 'Alice Example', bio: 'Painter & teacher in Erbil', avatar: 'https://photos.example/img/u/alice.jpg' });
+  });
+
+  test('reads a schema.org person, with the accounts it declares', () => {
+    const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: {
+      '@type': 'Person', name: 'Alice Example', description: 'Writes about maps', image: { url: 'https://cdn.example/a.png' }, jobTitle: 'Cartographer',
+      worksFor: { name: 'Atlas Ltd' }, address: { addressLocality: 'Erbil', addressCountry: { name: 'Iraq' } }, url: 'https://alice.example/',
+      sameAs: ['https://github.com/alice', 'https://site.example/alice'] } };
+    const p = readProfile(page(`<title>alice</title><script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+      '<a rel="me nofollow" href="https://mastodon.social/@alice">m</a><a href="https://x.com/someoneelse">x</a><footer><a href="https://x.com/thesite">x</a></footer>'),
+    'https://site.example/alice', 'alice');
+    assert.deepEqual(p, {
+      name: 'Alice Example', bio: 'Writes about maps', avatar: 'https://cdn.example/a.png', location: 'Erbil, Iraq', org: 'Cartographer, Atlas Ltd',
+      web: 'https://alice.example/', links: ['https://github.com/alice', 'https://mastodon.social/@alice'], mentions: ['https://x.com/someoneelse'],
+    });
+  });
+
+  test('error pages, login walls and pages that say nothing are not profiles', () => {
+    assert.equal(readProfile(page('<title>Page not found</title><meta property="og:description" content="x">'), 'https://a.example/u/bob', 'bob'), null);
+    assert.equal(readProfile(page('<title>Log in to Example</title>'), 'https://a.example/u/bob', 'bob'), null);
+    assert.equal(readProfile(page('<title>Bob</title><meta name="description" content="hello">'), 'https://a.example/login?next=/u/bob', 'bob'), null);
+    assert.equal(readProfile(page('<title>bob | Example</title>'), 'https://example.com/u/bob', 'bob', 'Example'), null, 'only the username and the site name');
+    assert.equal(readProfile('', 'https://a.example/u/bob', 'bob'), null);
+    const stock = readProfile(page('<title>Bob Stone - Example</title><meta property="og:image" content="https://example.com/static/logo.png">'), 'https://example.com/u/bob', 'bob');
+    assert.deepEqual(stock, { name: 'Bob Stone' }, 'a stock image is not a photo');
+  });
+
+  test('what the home page says too is the site, not the person', () => {
+    const head = '<title>Chatly - Group Chat For Everyone</title><meta name="description" content="Chatly is great for hanging out.">'
+      + '<meta property="og:image" content="https://chatly.example/card.png">';
+    const home = readHome(page(head), 'https://chatly.example/');
+    assert.equal(readProfile(page(head), 'https://chatly.example/u/bob', 'bob', 'Chatly', home), null);
+    const real = page('<title>Bob Stone | Chatly - Group Chat For Everyone</title><meta name="description" content="Chatly is great for hanging out.">'
+      + '<meta property="og:description" content="Guitarist from Leeds"><meta property="og:image" content="https://chatly.example/avatars/9.png">');
+    assert.deepEqual(readProfile(real, 'https://chatly.example/u/bob', 'bob', 'Chatly', home),
+      { name: 'Bob Stone', bio: 'Guitarist from Leeds', avatar: 'https://chatly.example/avatars/9.png' });
+  });
+
+  test('a site introducing itself is not a bio; other encodings are read', async (t) => {
+    const html = '<html><head><title>bob</title><meta name="description" content="Payly is a digital wallet for everyone."></head></html>';
+    assert.equal(readProfile(html, 'https://payly.example/bob', 'bob', 'Payly'), null);
+    const site = await serve(t, (req, res) => {
+      if (req.url === '/') { res.writeHead(404); res.end(); return; }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=windows-1251' });
+      res.end(Buffer.from('<title>bob</title><meta property="og:description" content="\xcf\xf0\xe8\xe2\xe5\xf2">', 'latin1'));
+    });
+    assert.deepEqual(await fetchProfile(`${site}/u/bob`, { username: 'bob', timeout: 5 }), { bio: 'Привет' });
+  });
+
+  test('names in titles', () => {
+    assert.equal(nameFromTitle("billgates's Applets - IFTTT", 'billgates', ['IFTTT']), '');
+    assert.equal(nameFromTitle('Billgates GIFs | Example', 'billgates', ['Example']), '');
+    assert.equal(nameFromTitle('Madonna Ciccone | Example', 'madonna', ['Example']), 'Madonna Ciccone');
+    assert.equal(nameFromTitle('Bill Gates @billgates | Example', 'billgates', ['Example']), 'Bill Gates');
+    assert.equal(nameFromTitle('Presentations by billgates', 'billgates'), '');
+    assert.equal(nameFromTitle('Eugene Monta&amp;ntilde;o | Example', 'eugene', ['Example']), 'Eugene Montaño');
+    assert.equal(nameFromTitle('Bill Gates (@BillGates) / X', 'BillGates', ['X']), 'Bill Gates');
+    assert.equal(nameFromTitle('Bill Gates - YouTube', 'billgates', ['YouTube']), 'Bill Gates');
+    assert.equal(nameFromTitle('billgates | Example Forum', 'billgates', ['Example Forum']), '');
+    assert.equal(nameFromTitle("Profile of Jane Doe | Example", 'jd', ['example.com', 'example']), 'Jane Doe');
+    assert.equal(nameFromTitle('Example', 'jd', ['Example']), '');
+  });
+});
+
 describe('allowedRequest', () => {
   const req = (host, origin, method = 'POST') => ({ method, headers: { host, ...(origin ? { origin } : {}) } });
   test('only its own page may search', () => {
@@ -108,6 +180,29 @@ describe('server', () => {
     assert.deepEqual(done.rows.map((row) => [row.username, row.status]), [['alice', 'CLAIMED'], ['bob', 'AVAILABLE']]);
     assert.deepEqual(done.counts, { AVAILABLE: 1, CLAIMED: 1 });
     assert.ok(done.rows.every((row) => row.site === 'StatusSite' && row.adult === false), 'adult sites only when asked for');
+  });
+
+  test('opens each hit and reads its profile', async (t) => {
+    const site = await serve(t, (req, res) => {
+      const name = decodeURIComponent(new URL(req.url, 'http://x').pathname.split('/').pop());
+      res.writeHead(name === 'alice' ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(name === 'alice' ? '<html><head><title>Alice Example | Fixture</title><meta property="og:description" content="Painter in Erbil"></head></html>' : 'No such user');
+    });
+    const data = path.join(tmpDir(t), 'sites.json');
+    fs.writeFileSync(data, JSON.stringify({ Fixture: { url: `${site}/u/{}`, urlMain: site, errorType: 'status_code' } }));
+    const search = async (options) => {
+      const server = await startServer({ port: 0, data: [data], workers: 4, timeout: 5, ...options });
+      t.after(server.close);
+      const origin = server.url.replace(/\/$/, '');
+      const r = await call(server.url, '/api/search', {
+        method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: ['alice', 'bob'] }),
+      });
+      return r.body.trim().split('\n').map((l) => JSON.parse(l));
+    };
+    const events = await search({});
+    assert.deepEqual(events.filter((e) => e.type === 'profile'), [{ type: 'profile', username: 'alice', site: 'Fixture', profile: { name: 'Alice Example', bio: 'Painter in Erbil' } }]);
+    assert.equal(events.at(-1).type, 'done', 'profiles arrive before the final rows');
+    assert.equal((await search({ profiles: false })).filter((e) => e.type === 'profile').length, 0);
   });
 
   test('adult sites are added and marked when asked for', async (t) => {

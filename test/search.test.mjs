@@ -57,6 +57,60 @@ describe('usernames from a name', () => {
   });
 });
 
+describe('profiles read from pages', () => {
+  test('declared accounts are kept; other links only for a username being searched', () => {
+    const p = S.pageProfile({
+      name: ' Alice Example ', bio: 'Painter', avatar: 'https://cdn.example/a.png', web: 'javascript:alert(1)',
+      links: ['https://github.com/alice-dev', 'https://alice.example/'], mentions: ['https://x.com/alice', 'https://x.com/thesite', 'https://instagram.com/explore'],
+    }, new Set(['alice']));
+    assert.deepEqual(plain(p), {
+      page: true, name: 'Alice Example', bio: 'Painter', avatar: 'https://cdn.example/a.png',
+      links: [['GitHub', 'https://github.com/alice-dev'], ['alice.example', 'https://alice.example/'], ['X', 'https://x.com/alice']],
+    });
+    assert.equal(S.pageProfile({ mentions: ['https://x.com/thesite'] }, new Set(['alice'])), null);
+    assert.equal(S.pageProfile(null), null);
+  });
+
+  test('words on a page count for less than words from a site API', () => {
+    const parts = S.nameParts('Bill Gates');
+    const ctx = { parts, kw: ['microsoft', 'founder', 'seattle'], known: new Set() };
+    const bio = 'Microsoft founder from Seattle';
+    assert.equal(S.assess({ bio }, ctx).conf, 'high');
+    assert.equal(S.assess({ bio, page: true }, ctx).conf, 'low');
+    assert.equal(S.assess({ name: 'Bill Gates', bio, page: true }, ctx).conf, 'high');
+  });
+
+  test('the main networks: a clear answer beats a refusal', () => {
+    const rows = [
+      { username: 'Alice', site: 'Twitter', url: 'https://x.com/Alice', status: 'CLAIMED' },
+      { username: 'alice', site: 'Instagram', url: 'https://www.instagram.com/alice/', status: 'WAF' },
+      { username: 'alice', site: 'Instagram', url: 'https://mirror.example/alice', status: 'AVAILABLE' },
+      { username: 'alice', site: 'TikTok', url: 'https://www.tiktok.com/@alice', status: 'UNRELIABLE' },
+      { username: 'alice', site: 'Some Forum', url: 'https://forum.example/u/alice', status: 'CLAIMED' },
+    ];
+    assert.deepEqual(plain([...S.networkStatus(rows)]), [
+      ['alice|X', { state: 'found', url: 'https://x.com/Alice' }], ['alice|Instagram', { state: 'none', url: 'https://mirror.example/alice' }],
+      ['alice|TikTok', { state: 'refused', url: 'https://www.tiktok.com/@alice' }],
+    ]);
+  });
+
+  test('the summary counts what the matching accounts say', () => {
+    const rec = (conf, username, profile, extra = {}) => ({ state: 'found', conf, site: 'S', username, url: 'https://s.example/u', profile, ...extra });
+    const d = S.summarize([
+      rec('high', 'alice', { name: 'Alice Example', location: 'Erbil', avatar: 'https://cdn.example/a.png', web: 'https://alice.example/' }),
+      rec('medium', 'Alice', { name: 'alice example', location: 'Erbil, Iraq', avatar: 'https://cdn.example/a.png' }),
+      rec('medium', 'alice_x', { name: 'A. Example', avatar: 'https://cdn.example/x.png' }, { adult: true }),
+      rec('low', 'alice', { name: 'Someone Else', location: 'Paris' }),
+    ]);
+    assert.equal(d.accounts, 3);
+    assert.deepEqual(plain(d.names), [['Alice Example', 2], ['A. Example', 1]]);
+    assert.deepEqual(plain(d.places), [['Erbil', 1], ['Erbil, Iraq', 1]]);
+    assert.deepEqual(plain(d.users), [['alice', 2], ['alice_x', 1]]);
+    assert.deepEqual(plain(d.webs), ['https://alice.example/']);
+    assert.deepEqual(plain(d.photos.map((p) => p.src)), ['https://cdn.example/a.png'], 'one of each, none from adult sites');
+  });
+});
+
 describe('scoring', () => {
   const parts = S.nameParts('Bill Gates');
   const ctx = { parts, kw: S.keywords('Microsoft co-founder, lives in Seattle. @thisisbillgates', parts), known: new Set(['thisisbillgates']) };

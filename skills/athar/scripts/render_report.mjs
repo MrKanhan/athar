@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 
 import { SOURCES, UA, closeAgents, decodeText, request } from './check.mjs';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.4.0';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_TEMPLATE = path.join(HERE, '..', 'assets', 'template.html');
 const OBJECTS = ['subject', 'method'];

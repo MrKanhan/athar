@@ -72,8 +72,11 @@
       dossier_sub: 'Put together from the {n} accounts rated high or medium. Open a profile yourself before you rely on it.',
       d_names: 'Names', d_places: 'Places', d_orgs: 'Work', d_webs: 'Websites', d_users: 'Usernames', d_photos: 'Photos',
       networks: 'Main social networks',
-      networks_sub: 'Checked automatically for every username. A tick is an account that answered. A crossed-out name has no such account. A question mark means the network turned the automated check away, so its link is the only way to know.',
+      networks_sub: 'Checked automatically for every username. A tick is an account that answered. A crossed-out name has no such account. A question mark means the network turned the automated check away, or answered without showing a profile, so its link is the only way to know.',
       net_none: 'no account with this username', net_refused: 'the automated check was turned away', net_wait: 'being checked',
+      net_unsure: 'the page answered but showed no profile',
+      jump: 'Jump to', j_search: 'Search', j_summary: 'Summary', j_accounts: 'Accounts', j_who: 'Who', j_people: 'People', j_networks: 'Networks',
+      find_ph: 'Find a site, name or username', find_none: 'No account here matches “{q}”.',
     },
     ar: {
       kicker: 'بحث مباشر', title: 'ابحث عن شخص مباشرةً',
@@ -136,8 +139,11 @@
       dossier_sub: 'جُمع من الحسابات ذات الثقة العالية أو المتوسطة وعددها {n}. افتح الملف الشخصي بنفسك قبل الاعتماد عليه.',
       d_names: 'الأسماء', d_places: 'الأماكن', d_orgs: 'العمل', d_webs: 'المواقع', d_users: 'أسماء المستخدمين', d_photos: 'الصور',
       networks: 'شبكات التواصل الرئيسية',
-      networks_sub: 'تُفحص تلقائيًا لكل اسم مستخدم. علامة الصح تعني حسابًا استجاب. الاسم المشطوب يعني أنه لا يوجد حساب. علامة الاستفهام تعني أن الشبكة رفضت الفحص الآلي، فلا سبيل للتأكد إلا بفتح رابطها.',
+      networks_sub: 'تُفحص تلقائيًا لكل اسم مستخدم. علامة الصح تعني حسابًا استجاب. الاسم المشطوب يعني أنه لا يوجد حساب. علامة الاستفهام تعني أن الشبكة رفضت الفحص الآلي أو أجابت دون أن تُظهر ملفًا شخصيًا، فلا سبيل للتأكد إلا بفتح رابطها.',
       net_none: 'لا يوجد حساب بهذا الاسم', net_refused: 'رُفض الفحص الآلي', net_wait: 'قيد الفحص',
+      net_unsure: 'أجابت الصفحة لكنها لم تُظهر ملفًا شخصيًا',
+      jump: 'انتقل إلى', j_search: 'البحث', j_summary: 'الملخص', j_accounts: 'الحسابات', j_who: 'من هو', j_people: 'أشخاص', j_networks: 'الشبكات',
+      find_ph: 'ابحث عن موقع أو اسم أو اسم مستخدم', find_none: 'لا يوجد هنا حساب يطابق «{q}».',
     },
     ckb: {
       kicker: 'گەڕانی ڕاستەوخۆ', title: 'بە ڕاستەوخۆ بەدوای کەسێکدا بگەڕێ',
@@ -200,8 +206,11 @@
       dossier_sub: 'لەو {n} هەژمارەوە کۆکراوەتەوە کە پلەی بەرز یان مامناوەندیان هەیە. پێش ئەوەی پشتی پێ ببەستیت، خۆت پرۆفایلەکە بکەرەوە.',
       d_names: 'ناوەکان', d_places: 'شوێنەکان', d_orgs: 'کار', d_webs: 'ماڵپەڕەکان', d_users: 'ناوە بەکارهێنەرەکان', d_photos: 'وێنەکان',
       networks: 'تۆڕە کۆمەڵایەتییە سەرەکییەکان',
-      networks_sub: 'بۆ هەر ناوێکی بەکارهێنەر بە خۆکار دەپشکنرێن. نیشانەی ڕاست واتە هەژمارێک وەڵامی دایەوە. ناوی هێڵ بەسەرداهاتوو واتە هەژمار نییە. نیشانەی پرسیار واتە تۆڕەکە پشکنینی خۆکاری ڕەتکردەوە، بۆیە تەنها بە کردنەوەی بەستەرەکەی دەزانرێت.',
+      networks_sub: 'بۆ هەر ناوێکی بەکارهێنەر بە خۆکار دەپشکنرێن. نیشانەی ڕاست واتە هەژمارێک وەڵامی دایەوە. ناوی هێڵ بەسەرداهاتوو واتە هەژمار نییە. نیشانەی پرسیار واتە تۆڕەکە پشکنینی خۆکاری ڕەتکردەوە یان وەڵامی دایەوە بەبێ پیشاندانی پرۆفایل، بۆیە تەنها بە کردنەوەی بەستەرەکەی دەزانرێت.',
       net_none: 'هیچ هەژمارێک بەم ناوە نییە', net_refused: 'پشکنینی خۆکار ڕەتکرایەوە', net_wait: 'لە پشکنیندایە',
+      net_unsure: 'پەڕەکە وەڵامی دایەوە بەڵام پرۆفایلی پیشان نەدا',
+      jump: 'بچۆ بۆ', j_search: 'گەڕان', j_summary: 'پوختە', j_accounts: 'هەژمارەکان', j_who: 'کێیە', j_people: 'کەسەکان', j_networks: 'تۆڕەکان',
+      find_ph: 'بەدوای ماڵپەڕ، ناو یان ناوی بەکارهێنەردا بگەڕێ', find_none: 'هیچ هەژمارێک لێرە لەگەڵ «{q}» ناگونجێت.',
     },
   };
 
@@ -1055,10 +1064,21 @@
     f.error);
 
   const o = {};
+  // The status bar stays in view while the page scrolls: progress, a way to stop, and jumps to each part of the results.
+  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const jumpTo = (el) => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  const JUMPS = [['j_search', () => f.form], ['j_summary', () => o.dossier], ['j_accounts', () => o.accounts], ['j_who', () => o.who],
+    ['j_people', () => o.people], ['j_networks', () => o.manual]];
   o.bar = h('i');
-  o.ptext = h('div', { class: 'as-ptext' });
-  o.progress = h('div', { class: 'card as-progress', 'aria-live': 'polite' }, h('div', { class: 'as-bar' }, o.bar), o.ptext);
+  o.ptext = h('div', { class: 'as-ptext', 'aria-live': 'polite' });
+  o.stop2 = h('button', { type: 'button', class: 'as-pstop', hidden: true, onclick: () => stopRun() }, svg(ICON.stop), h('span', { 'data-s': 'stop' }));
+  o.jumpBtns = JUMPS.map(([key, target]) => h('button', { type: 'button', onclick: () => jumpTo(target()) }, h('span', { 'data-s': key }), h('i')));
+  o.jump = h('nav', { class: 'as-jump', 'data-s-label': 'jump' }, o.jumpBtns);
+  o.progress = h('div', { class: 'card as-progress' }, h('div', { class: 'as-bar' }, o.bar),
+    h('div', { class: 'as-pmain' }, h('div', { class: 'as-prow' }, o.ptext, o.stop2), o.jump));
   o.filters = h('div', { class: 'seg as-filters', role: 'group' });
+  o.find = h('input', { type: 'search', class: 'as-find', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search', 'data-s-ph': 'find_ph', 'data-s-label': 'find_ph', dir: 'auto', oninput: () => applyFind() });
+  o.findNone = h('p', { class: 'as-empty', hidden: true });
   o.export = h('div', { class: 'as-export' },
     h('span', { 'data-s': 'download' }),
     h('button', { type: 'button', class: 'copy', onclick: () => download('json') }, svg(ICON.down), 'JSON'),
@@ -1070,8 +1090,9 @@
   o.limited = h('details', { class: 'as-more' }, h('summary'), h('p', { class: 'as-hint', 'data-s': 'limited_hint' }), h('div', { class: 'as-list' }));
   o.dropped = h('p', { class: 'as-hint', hidden: true });
   o.accounts = h('section', { class: 'as-block' },
-    h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'accounts' }), o.filters, o.export),
-    o.cards, o.showAll, o.empty, o.missing, o.limited, o.dropped);
+    h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'accounts' }), o.export),
+    h('div', { class: 'as-tools' }, o.filters, o.find),
+    o.cards, o.findNone, o.showAll, o.empty, o.missing, o.limited, o.dropped);
   o.pcards = h('div', { class: 'as-cards' });
   o.psub = h('p', { class: 'as-hint' });
   o.people = h('section', { class: 'as-block', hidden: true }, h('div', { class: 'as-bhead' }, h('h3', { 'data-s': 'people' })), o.psub, o.pcards);
@@ -1222,6 +1243,37 @@
     el.dataset.rank = rank;
     const after = [...o.cards.children].find((c) => Number(c.dataset.rank) > rank);
     o.cards.insertBefore(el, after || null);
+    const q = norm(o.find.value.trim());
+    if (q) el.classList.toggle('as-nomatch', !norm(el.textContent).includes(q));
+  }
+
+  /** Show only the cards that mention what was typed in the find box: a site, a name, a username, a word of a bio. */
+  function applyFind() {
+    const typed = o.find.value.trim();
+    const q = norm(typed);
+    if (q) o.cards.classList.remove('as-capped'); // look through every card, not the first 24
+    let shown = 0;
+    for (const el of o.cards.children) {
+      const ok = !q || norm(el.textContent).includes(q);
+      el.classList.toggle('as-nomatch', !ok);
+      if (ok) shown++;
+    }
+    o.findNone.hidden = !q || shown > 0;
+    o.findNone.textContent = tr('find_none', { q: typed });
+    renderFilters();
+  }
+
+  /** The jumps in the status bar: one for each part of the results that is on the page, with its count. */
+  function renderJump() {
+    const n = { j_accounts: counts().all, j_people: run.people.filter((r) => r.match === 2).length };
+    JUMPS.forEach(([key, target], i) => {
+      o.jumpBtns[i].hidden = Boolean(target().hidden);
+      o.jumpBtns[i].lastChild.textContent = n[key] ? fmtNum(n[key]) : '';
+    });
+  }
+
+  function stopRun() {
+    if (run) { run.phase = 'stopped'; run.ctl.abort(); }
   }
 
   function counts() {
@@ -1267,6 +1319,7 @@
     else if (run.phase === 'stopped') bits.push(tr('stopped'), tr('found_n', { n: found }));
     else if (run.phase === 'failed') bits.push(run.error === 'lost' ? tr('lost') : tr('failed', { msg: run.error }));
     o.ptext.textContent = bits.join(' · ');
+    renderJump();
   }
 
   function renderSummary() {
@@ -1328,15 +1381,20 @@
       && (r.site === label || r.site.toLowerCase().startsWith(`${label.toLowerCase()} `)));
     const row = (u) => h('div', { class: 'as-mrow' }, h('b', { class: 'ltr', text: u }),
       h('div', { class: 'as-mlinks' }, MANUAL.map(([label, fn]) => {
-        const rec = done(u, label);
-        const net = LOCAL && !rec ? run.net.get(`${u.toLowerCase()}|${label}`) : null;
-        const found = rec || (net && net.state === 'found');
-        if (net && net.state === 'none') return h('span', { class: 'as-mnone', title: tr('net_none'), text: label });
-        if (LOCAL && !found && !run.netDone) return h('span', { class: 'as-mwait', title: tr('net_wait'), text: label });
-        return h('a', {
-          href: (rec && safeUrl(rec.url)) || (net && found && safeUrl(net.url)) || fn(u), target: '_blank', rel: 'noopener noreferrer nofollow',
-          class: found ? 'as-mfound' : LOCAL ? 'as-mask' : null, title: found ? tr('manual_found') : LOCAL ? tr('net_refused') : null,
-        }, found ? svg(ICON.check) : null, label, !found && LOCAL ? h('i', { text: '?' }) : null);
+        const link = (href, cls, title, ...kids) => h('a', { href, target: '_blank', rel: 'noopener noreferrer nofollow', class: cls, title }, ...kids);
+        if (!LOCAL) {
+          const rec = done(u, label);
+          return link((rec && safeUrl(rec.url)) || fn(u), rec ? 'as-mfound' : null, rec ? tr('manual_found') : null, rec ? svg(ICON.check) : null, label);
+        }
+        // On this computer the check answers. A tick needs more than a page that answered: a profile that was read, or
+        // an account published for the person. Some networks answer the same for every name.
+        const rec = [...run.found.values()].find((r) => r.state === 'found' && r.site === label && String(r.username).toLowerCase() === u.toLowerCase());
+        const net = run.net.get(`${u.toLowerCase()}|${label}`);
+        if (rec && (rec.wd || rec.linked || (rec.profile && !rec.profile.bare))) return link(safeUrl(rec.url) || fn(u), 'as-mfound', tr('manual_found'), svg(ICON.check), label);
+        if (!rec && net && net.state === 'none') return h('span', { class: 'as-mnone', title: tr('net_none'), text: label });
+        if (!rec && !net && !run.netDone) return h('span', { class: 'as-mwait', title: tr('net_wait'), text: label });
+        const answered = rec || (net && net.state === 'found');
+        return link((rec && safeUrl(rec.url)) || (net && safeUrl(net.url)) || fn(u), 'as-mask', tr(answered ? 'net_unsure' : 'net_refused'), label, h('i', { text: '?' }));
       })));
     const rows = users.slice(0, 4).map(row);
     if (users.length > 4) {
@@ -1419,7 +1477,9 @@
         query: { name: run.name, description: run.desc, usernames: run.users },
         identity: run.who?.best ? { wikidata: run.who.best.id, name: run.who.best.label, description: run.who.best.description, certain: run.who.strong } : null,
         accounts: found.map(prof), people: run.people.filter((r) => r.match === 2).map(prof),
-        ...(LOCAL ? { networks: [...run.net].map(([k, v]) => ({ username: k.slice(0, k.lastIndexOf('|')), network: k.slice(k.lastIndexOf('|') + 1), result: v.state })) } : {}),
+        ...(LOCAL ? { networks: [...run.net].map(([k, v]) => ({ username: k.slice(0, k.lastIndexOf('|')), network: k.slice(k.lastIndexOf('|') + 1),
+          result: v.state === 'found' && !found.some((r) => `${String(r.username).toLowerCase()}|${r.site}` === k && (r.wd || r.linked || !r.profile?.bare)) ? 'unconfirmed' : v.state,
+        })) } : {}),
         not_found: run.missing.map((r) => ({ site: r.site, username: r.username })),
         could_not_check: run.limited.map((r) => ({ site: r.site, username: r.username })),
       }, null, 2);
@@ -1880,13 +1940,17 @@
     run = newRun(users);
     const mine = run;
     o.cards.replaceChildren();
+    o.find.value = '';
+    o.findNone.hidden = true;
     o.cards.dataset.filter = 'all';
     o.cards.classList.add('as-capped');
     o.out.hidden = false;
     f.go.disabled = true;
     f.stop.hidden = false;
+    o.stop2.hidden = false;
     renderAll();
-    o.progress.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // On a phone the form fills the screen: bring the results up. On a wide screen, only as far as needed.
+    o.progress.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: matchMedia('(max-width:720px)').matches ? 'start' : 'nearest' });
     try {
       if (mine.name.length >= 3 && mine.parts.length) { // first, who the name may belong to; their published accounts join in
         mine.phase = 'identity';
@@ -1920,11 +1984,12 @@
     run.netDone = true;
     f.go.disabled = false;
     f.stop.hidden = true;
+    o.stop2.hidden = true;
     renderAll();
   }
 
   f.form.addEventListener('submit', (e) => { e.preventDefault(); start(); });
-  f.stop.addEventListener('click', () => { if (run) { run.phase = 'stopped'; run.ctl.abort(); } });
+  f.stop.addEventListener('click', stopRun);
 
   // ------------------------------------------------------------------------------------------ language
 
@@ -1995,7 +2060,7 @@
 .as-chip.as-chip-wd{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 55%,transparent)}
 .as-mlinks a.as-mfound{color:var(--ok,#15803d);display:inline-flex;align-items:center;gap:3px}
 .as-mlinks a.as-mfound svg.i{width:14px;height:14px}
-.as-who .as-cards{align-items:start}
+.as-who .as-cards{align-items:start;margin-top:12px}
 .as-person.as-best{border-color:color-mix(in srgb,var(--ok,#15803d) 55%,var(--line))}
 .as-person .as-links a{white-space:nowrap}
 .as-chips{display:contents}
@@ -2017,17 +2082,36 @@
 .as-error{margin:0;color:var(--bad);font-weight:700}
 .as-out{margin-top:22px;display:flex;flex-direction:column;gap:22px}
 .as-out[hidden],.as-block[hidden]{display:none}
-.as .as-progress{padding:16px 18px;gap:10px;position:sticky;top:calc(var(--top,64px) + 8px);z-index:5}
-.as-bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.as .as-progress{padding:0;gap:0;position:sticky;top:calc(var(--top,64px) + 8px);z-index:5;overflow:hidden;border-radius:16px;scroll-margin-top:calc(var(--top,64px) + 8px);
+  background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.as-bar{height:4px;background:var(--bg2);overflow:hidden}
+.as-pmain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px}
+.as-prow{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 300px}
+.as-pstop{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad);border-radius:99px;padding:5px 13px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer}
+.as-pstop[hidden]{display:none}
+.as-pstop svg.i{width:13px;height:13px}
+.as-jump{display:flex;gap:6px;flex:0 1 auto;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.as-jump::-webkit-scrollbar,.as-filters::-webkit-scrollbar,.as-dphotos::-webkit-scrollbar{display:none}
+.as-jump button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:99px;padding:5px 13px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.as-jump button:hover{border-color:var(--brand);color:var(--brand)}
+.as-jump button[hidden]{display:none}
+.as-jump i{font-style:normal;font-size:12px;color:var(--muted)}
+.as-jump i:empty{display:none}
+.as-block,.as .as-form{scroll-margin-top:calc(var(--top,64px) + 84px)}
 .as-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s ease}
 .as-progress[data-phase=loading] .as-bar i,.as-progress[data-phase=running] .as-bar i{background-size:200% 100%;animation:as-flow 1.4s linear infinite;background-image:linear-gradient(90deg,var(--brand),var(--brand2),var(--brand))}
 .as-progress[data-phase=loading] .as-bar i{width:100%!important;opacity:.45}
 .as-progress[data-phase=failed] .as-ptext{color:var(--bad)}
 @keyframes as-flow{to{background-position:-200% 0}}
-.as-ptext{font-weight:700;font-size:14.5px}
-.as-block{display:flex;flex-direction:column}
+.as-ptext{font-weight:700;font-size:14px;line-height:1.4;min-width:0;flex:1}
+.as .as-block{display:flex;flex-direction:column;padding:0}
 .as-block h3{font-size:20px;margin:0;letter-spacing:-.01em}
-.as-bhead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.as-bhead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.as-tools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:14px}
+.as .as-filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;overscroll-behavior-x:contain}
+.as .as-filters button{flex:none;white-space:nowrap;min-height:38px}
+.as .as-find{flex:1 1 220px;width:auto;min-height:44px;padding:8px 14px}
+.as-card.as-nomatch{display:none!important}
 .as-bhead h3{margin-inline-end:auto}
 .as-filters button{min-width:0;font-weight:700}
 .as-export{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
@@ -2098,12 +2182,50 @@
 .as-slabel{display:block;font-size:14px;margin-bottom:6px}
 .as-deeper .snipbox{margin-top:0}
 .as-deeper pre{white-space:pre-wrap}
+.as-engine{align-items:flex-start;line-height:1.45;flex:1 1 260px;min-width:0}
+.as-dot{margin-top:6px}
+.as-bio{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.as-links{gap:6px;align-items:center}
+.as-links a{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.as-links a:hover{text-decoration:none;border-color:var(--brand)}
+.as-mlinks{gap:6px 8px;font-size:13.5px}
+.as-mlinks>a,.as-mlinks>span{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-weight:600}
+.as-mlinks>a:hover{text-decoration:none;border-color:var(--brand)}
+.as-mlinks>a.as-mfound{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.as-mlinks>.as-mnone,.as-mlinks>.as-mwait{background:transparent;border-style:dashed;color:var(--faint);font-weight:500}
+.as-mlinks>a.as-mask{color:var(--text)}
+@media (pointer:coarse){
+  .as-chip button{width:32px;height:32px}
+  .as-addbtn{width:42px;height:42px}
+  .as .as-addin{min-height:42px}
+  .as-mlinks>a,.as-mlinks>span{min-height:38px}
+}
 @media (max-width:720px){
+  .as-actions{gap:10px}
+  .as-actions .as-go{flex:1 1 0;min-width:0}
+  .as-engine{flex:1 1 100%}
+  .as-add{flex:1 1 100%}
+  .as .as-addin{flex:1;width:auto}
+  .as-card{padding:14px;gap:12px;border-radius:14px}
+  .as-ava{width:44px;height:44px;border-radius:12px;font-size:17px}
+  .as-acts .copy{flex:1 1 0;justify-content:center;min-height:42px}
+  .as-showall{align-self:stretch;justify-content:center;min-height:46px}
+  .as-block h3{font-size:18px}
+  .as-pmain{padding:8px 12px;gap:6px}
+  .as-prow{flex-basis:100%}
+  .as-ptext{font-size:13px}
+  .as-jump button{min-height:34px;padding:4px 12px}
+  .as-block,.as .as-form{scroll-margin-top:calc(var(--top,64px) + 112px)}
+  .as-dossier{padding:14px}
+  .as-dphotos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .as-dphotos a,.as-dphotos span{flex:none}
+  .as-mrow{padding:12px}
+  .as-out{gap:18px}
   .as-grid{grid-template-columns:1fr}
   .as-cards{grid-template-columns:1fr}
   .as-mrow{grid-template-columns:1fr}
   .as-drow{grid-template-columns:1fr}
-  .as .as-progress{top:calc(var(--top,64px) + 4px)}
+  .as .as-progress{top:calc(var(--top,64px) + 4px);border-radius:14px}
   .as-export span{display:none}
 }`;
   }

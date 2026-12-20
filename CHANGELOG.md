@@ -21,8 +21,17 @@ On your computer, the live search now opens every profile it finds and reads it,
 
 ### Main social networks, checked automatically
 
-- On your computer, **Check these by hand** is now **Main social networks**: for every username, Instagram, X, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, Snapchat and Pinterest show a tick (an account answered), a crossed-out name (no such account) or a question mark (the network turned the automated check away, so only its link can tell). The JSON download lists these results.
+- On your computer, **Check these by hand** is now **Main social networks**: for every username, Instagram, X, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, Snapchat and Pinterest show a tick, a crossed-out name (no such account) or a question mark (only its link can tell). A tick needs a profile that was read, or an account published for the person: a page that merely answered is not enough, because some networks answer the same for every name. A question mark means the network turned the automated check away or answered without showing a profile. The JSON download lists these results.
 - Pictures from adult sites are not loaded into the page.
+
+### Easier to use, especially on a phone
+
+- The **status bar** stays in view while you scroll: progress, a **Stop** button, and jumps to each part of the results (summary, accounts, who it is, people, networks) with their counts. It is a slim bar now, not a card that covers a fifth of a phone screen.
+- A **find box** above the accounts narrows them to a site, a name, a username or a word of a bio.
+- The confidence filters scroll sideways instead of wrapping. Network results and linked accounts are chips large enough to tap. On a phone the Search button spans the form, card buttons share the row, and a long bio is cut at four lines.
+- When a search starts on a phone, the page moves to the results.
+- The local page no longer shows "nullnull" under the results.
+- On the website, the parts of the results no longer sit a screen apart: the page's section spacing was being added to each of them.
 
 ## 1.3.1 (2026-12-15)
 

@@ -53,7 +53,7 @@ Agent:  confirms the brief → proposes 12 username variants → checks them on 
 
 Type a name and what you know about the person, and watch the accounts come in.
 
-<img src="docs/screenshots/search-site-en.png" alt="Live search on the website: a name, a description and known usernames, then profiles arriving with a confidence score" width="100%">
+<img src="docs/screenshots/search-site-en.png" alt="Live search on the website: a name, a description and known usernames, then a summary of what the profiles say and the accounts with a confidence score" width="100%">
 
 | | On the website | On your computer |
 |---|---|---|
@@ -72,18 +72,21 @@ Both work the same way:
 2. **Who it is.** Athar looks the name up on Wikidata and Wikipedia, and uses your description to pick the right person among namesakes. When the person is listed there, the official accounts on their Wikidata item (X, Instagram, Facebook, TikTok, YouTube, LinkedIn, Reddit, Threads, Bluesky, Mastodon, Telegram, Twitch, GitHub, website and more) are added at once, rated **high**, and their usernames join the search. This works for Arabic and Kurdish names too.
 3. **Results as they arrive.** Each profile shows its photo, name, bio, location and linked accounts, with a **high**, **medium** or **low** score and the reasons: the name matches, a word from your description appears, or it is a username you gave. Accounts linked from a matching profile are added too, and new usernames among them are checked in a second round. On your computer, possible hits appear at once and are confirmed or dropped when calibration ends, and `serve.mjs` opens each hit's page and reads what it publishes about its owner (Open Graph tags, schema.org data, `rel="me"` links), leaving out what the site says on every page.
 4. **What the profiles say.** A summary of the accounts rated high or medium: the names, places, work, websites and usernames they show, and their photos.
-5. **People with this name**, found by searching the name on GitHub, Stack Overflow, Bluesky, Mastodon, Lemmy and Hugging Face.
-6. **Main social networks.** On your computer, Instagram, X, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, Snapchat and Pinterest are answered by the check itself for every username: an account was found, there is none, or the network turned the automated check away and only its link can tell. On the website these are one-click links to check by hand, and networks where an account was already found are marked **found**.
-7. **Take it with you.** JSON and CSV downloads, plus a ready command and agent prompt for the full check with verification and a report.
+5. **Finding your way.** A bar that stays in view shows the progress, a Stop button and jumps to each part of the results. A find box narrows the accounts to a site, a name or a username.
+6. **People with this name**, found by searching the name on GitHub, Stack Overflow, Bluesky, Mastodon, Lemmy and Hugging Face.
+7. **Main social networks.** On your computer, Instagram, X, TikTok, Facebook, YouTube, Threads, LinkedIn, Reddit, Twitch, Telegram, Snapchat and Pinterest are answered by the check itself for every username: an account was found and its profile read, there is none, or the network turned the automated check away (or answered without showing a profile) and only its link can tell. On the website these are one-click links to check by hand, and networks where an account was already found are marked **found**.
+8. **Take it with you.** JSON and CSV downloads, plus a ready command and agent prompt for the full check with verification and a report.
 
 <p><img src="docs/screenshots/search-who-en.png" alt="Who it is: the 1955 Bill Gates picked from the description, with the accounts listed for him on Wikidata, next to two namesakes" width="100%"><br><sub>Who it is: the description picks the right Bill Gates, and the accounts listed for him are added to the results.</sub></p>
 
 <table>
   <tr>
     <td width="62%"><img src="docs/screenshots/search-local-en.png" alt="The live search on your computer with serve.mjs, here with the quick Sherlock list"><br><sub>On your computer: <code>serve.mjs</code>, here the quick list. Choose standard or deep for all three lists.</sub></td>
-    <td width="38%"><img src="docs/screenshots/search-mobile-ar.png" alt="The live search on a phone, in Arabic"><br><sub>On a phone, in Arabic</sub></td>
+    <td width="38%"><img src="docs/screenshots/search-mobile-ar.png" alt="The live search on a phone, in Arabic"><br><sub>On a phone, in Arabic: the bar with the progress and the jumps stays in view</sub></td>
   </tr>
 </table>
+
+<p><img src="docs/screenshots/search-networks-en.png" alt="Main social networks, checked automatically for every username: a tick for an account found, a crossed-out name for none, a question mark where the network turned the check away" width="100%"><br><sub>Main social networks on your computer: found, no account, or a question mark where the network turned the automated check away.</sub></p>
 
 `serve.mjs` listens on 127.0.0.1 only and answers only its own page: other websites, other host names and plain form posts are refused. Options: `--port`, `--no-open`, `--source`, `--top`, `--nsfw` (tick adult sites when the page opens), `--no-profiles` (do not open the profiles found), `--data`, `--proxy`, `--workers`, `--timeout`.
 

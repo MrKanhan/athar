@@ -129,6 +129,7 @@ describe('readProfile', () => {
     assert.equal(nameFromTitle('Eugene Monta&amp;ntilde;o | Example', 'eugene', ['Example']), 'Eugene Montaño');
     assert.equal(nameFromTitle('Bill Gates (@BillGates) / X', 'BillGates', ['X']), 'Bill Gates');
     assert.equal(nameFromTitle('Bill Gates - YouTube', 'billgates', ['YouTube']), 'Bill Gates');
+    assert.equal(nameFromTitle('Профиль Bill Gates | Example', 'billgates', ['Example']), 'Bill Gates');
     assert.equal(nameFromTitle('billgates | Example Forum', 'billgates', ['Example Forum']), '');
     assert.equal(nameFromTitle("Profile of Jane Doe | Example", 'jd', ['example.com', 'example']), 'Jane Doe');
     assert.equal(nameFromTitle('Example', 'jd', ['Example']), '');

@@ -151,7 +151,7 @@ export function nameFromTitle(title, username = '', siteNames = []) {
     let seg = part.trim();
     if (!seg || GENERIC.test(seg) || isSite(seg)) continue;
     seg = seg.replace(/\s*[([{]\s*@?[\w.-]{1,40}\s*[)\]}]\s*/g, ' ') // (@handle)
-      .replace(/^(?:profile (?:of|for)|about|view|meet|posts by|user|member)\s+/i, '').replace(/\s+on\s+[\p{L}\p{N}.]{2,30}$/iu, '')
+      .replace(/^(?:profile (?:of|for)|about|view|meet|posts by|user|member|профиль|profil(?: de| von)?|perfil(?: de)?|profilo(?: di)?)\s+/i, '').replace(/\s+on\s+[\p{L}\p{N}.]{2,30}$/iu, '')
       .replace(/[’']s\s+(?:profile|page|blog|posts|channel|collection|portfolio|site|website|links)\b.*$/i, '')
       .replace(/^@+/, '').replace(/\s+/g, ' ').trim();
     if (!seg || seg.length > 70 || GENERIC.test(seg) || isSite(seg) || NOT_A_PROFILE.test(seg)) continue;
